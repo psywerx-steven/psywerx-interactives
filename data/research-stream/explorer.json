@@ -1,8 +1,134 @@
 {
   "schemaVersion": "psywerx-research-explorer-v1",
-  "generatedAt": "2026-11-29",
-  "totalItems": 842,
+  "generatedAt": "2026-11-30",
+  "totalItems": 849,
   "items": [
+    {
+      "itemId": "research-e30a5af151cab120ecfd",
+      "streamTitle": "AI self-grading reliability varied despite relatively high answer scores",
+      "streamSummary": "Six AI products varied substantially in self-grading fidelity on a small exploratory benchmark, even after seeing reference answers.",
+      "attribution": "Pandit, Pandit and Pandit — Scientific Reports (accepted descriptive benchmark; November 30, 2026)",
+      "sourceUrl": "https://doi.org/10.1038/s41598-026-79907-y",
+      "sourcePublishedAt": "2026-11-30",
+      "dateAdded": "2026-11-30",
+      "latestSeenBriefDate": "2026-11-30",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can models reliably assess their own answers after being provided an answer key?",
+      "whatTheyDid": "Pandit and colleagues tested six commercial AI products in February 2026 on ten cross-domain questions across three runs. Authors graded answers and then supplied ground truth for model self-grading.",
+      "whatTheyFound": "Mean scores ranged from 7.00 to 9.17 out of ten, including partial credit. Self-grading was less consistent: some systems misgraded correct answers or overestimated performance. The small purposive item set, author grading and older product versions limit generalization; this was not blind confidence calibration.",
+      "whatItMeans": "For PSYWERX automated quality assurance, compare self-grading with independent answer keys and externally specified acceptance checks. A model's own report of passing is not sufficient evidence."
+    },
+    {
+      "itemId": "research-a92f286ee428e64b6a51",
+      "streamTitle": "Chronotype study did not establish a general memory synchrony effect",
+      "streamSummary": "A 104-person memory study using actigraphy-derived chronotypes did not find a significant chronotype-by-encoding-time interaction for initial retrieval.",
+      "attribution": "Yin, Carlson and Wheeler — npj Biological Timing and Sleep (human laboratory study; November 30, 2026)",
+      "sourceUrl": "https://doi.org/10.1038/s44323-026-00117-w",
+      "sourcePublishedAt": "2026-11-30",
+      "dateAdded": "2026-11-30",
+      "latestSeenBriefDate": "2026-11-30",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Does learning at a time aligned with biological preference reliably improve memory?",
+      "whatTheyDid": "Yin and colleagues tested 104 young adults at 8 AM or 8 PM, with initial and one-week delayed retrieval and wrist actigraphy used to classify 66 morning-oriented and 38 evening-oriented participants.",
+      "whatTheyFound": "The interaction between chronotype and encoding time for initial retrieval accuracy was not statistically significant. Evening-oriented participants slept less on average. Unequal subgroup sizes, exclusions based on initial accuracy and a non-preregistered analysis constrain interpretation.",
+      "whatItMeans": "For PSYWERX training evaluation, record learning time, sleep and later retention separately before adopting chronotype-based scheduling. This study does not establish that matching instruction to chronotype improves learning."
+    },
+    {
+      "itemId": "research-9afd436cc2dbe84a93cc",
+      "streamTitle": "Professional identity related differently to dimensions of teacher burnout",
+      "streamSummary": "A cross-sectional study of 875 pre-service teachers found dimension-dependent associations between professional identity and burnout, with limited moderation evidence.",
+      "attribution": "Zha, Bei, Zhu and Qiao — Scientific Reports (accepted survey study; November 30, 2026)",
+      "sourceUrl": "https://doi.org/10.1038/s41598-026-81484-z",
+      "sourcePublishedAt": "2026-11-30",
+      "dateAdded": "2026-11-30",
+      "latestSeenBriefDate": "2026-11-30",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Does professional identification relate to exhaustion, cynicism and efficacy in the same way?",
+      "whatTheyDid": "Zha and colleagues surveyed 875 pre-service teachers, applying regression, moderation and fuzzy-set comparative analysis informed by conservation of resources theory.",
+      "whatTheyFound": "Stronger professional identity correlated with lower exhaustion and cynicism; the efficacy dimension showed a different pattern involving reverse scoring. Teacher support showed a main association and only a weak dimension-specific moderation trend. The sample was concentrated among female first-year trainees in northern China; cross-sectional associations do not establish causality.",
+      "whatItMeans": "For PSYWERX practitioner education, measure exhaustion, cynicism and perceived competence separately rather than assuming a single identity-to-performance pathway. Test support interventions prospectively."
+    },
+    {
+      "itemId": "research-9afca386023944a6f94e",
+      "streamTitle": "Cross-model question difficulty outperformed a selected factual-error detector",
+      "streamSummary": "A two-panel model audit found cross-model question difficulty was a strong baseline for error detection; entropy was an imperfect warning signal.",
+      "attribution": "Kawiak, Kwaśniewicz, Wójcik and Danek — Scientific Reports (accepted model audit; November 30, 2026)",
+      "sourceUrl": "https://doi.org/10.1038/s41598-026-82438-1",
+      "sourcePublishedAt": "2026-11-30",
+      "dateAdded": "2026-11-30",
+      "latestSeenBriefDate": "2026-11-30",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can apparent error-detection ability reflect question difficulty rather than detection of a particular wrong answer?",
+      "whatTheyDid": "Kawiak and colleagues compared short factual responses from panels of open-weight models with a baseline based on other models' errors on the same question. A separate preregistered audit examined 24 measures across 18 models.",
+      "whatTheyFound": "In the main 17-model panel, median AUROC was 0.855 for the question-difficulty baseline versus 0.784 for the selected detector. Only final-output entropy met the prespecified effect threshold across all models in the second audit; it did not survive one coarse difficulty control but persisted with deterministic decoding. These selected samples do not establish a truth detector.",
+      "whatItMeans": "For PSYWERX research agents, benchmark error flags against question-difficulty baselines and independently verify claims against primary evidence. Agreement and low entropy are not proof of truth."
+    },
+    {
+      "itemId": "research-5edc376c69e5b9653b01",
+      "streamTitle": "Scarborough Shoal patrol reports illustrate contested event classification",
+      "streamSummary": "Chinese and Philippine authorities offered differing descriptions of November 29 activity near Scarborough Shoal; the underlying classification remains disputed.",
+      "attribution": "Jing Villamente — Daily Tribune (reporting official statements; November 30, 2026)",
+      "sourceUrl": "https://tribune.net.ph/2026/11/30/afp-calls-out-china-over-alleged-scarborough-shoal-patrols",
+      "sourcePublishedAt": "2026-11-30",
+      "dateAdded": "2026-11-30",
+      "latestSeenBriefDate": "2026-11-30",
+      "primaryCategory": "operations-strategy",
+      "categories": [
+        "operations-strategy"
+      ],
+      "questionAndWhy": "How can analysts distinguish observed presence from competing claims about the character of military activity?",
+      "whatTheyDid": "Daily Tribune reported statements from Chinese military and coast guard authorities about November 29 patrols and a November 30 rebuttal by the Philippine armed forces spokesperson.",
+      "whatTheyFound": "China described readiness and law-enforcement patrols. The Philippine spokesperson acknowledged observing vessels but disputed that coordinated exercises or readiness patrols occurred. The report does not independently resolve the competing descriptions or measure audience responses.",
+      "whatItMeans": "For PSYWERX information-environment case records, distinguish physical observations, attributed official claims and independently verified event classifications. Do not infer strategic effects from competing statements alone."
+    },
+    {
+      "itemId": "research-b61a0baf13a250ac9411",
+      "streamTitle": "Fuzzy community detection quantified ambiguity in uncertain social ties",
+      "streamSummary": "A fuzzy-network preprint offers membership ambiguity measures, with mixed partition performance and sensitivity to missing-data coding.",
+      "attribution": "Porreca and Maturo — arXiv preprint (network methodology; November 22, 2026)",
+      "sourceUrl": "https://arxiv.org/abs/2611.29342",
+      "sourcePublishedAt": "2026-11-22",
+      "dateAdded": "2026-11-30",
+      "latestSeenBriefDate": "2026-11-30",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can uncertain or imprecisely rated network ties be reflected in community assignments rather than discarded?",
+      "whatTheyDid": "Porreca and Maturo ran Louvain community detection across crisp realizations of fuzzy ties and integrated co-assignment frequencies. They tested stochastic block model simulations and two departmental collaboration networks.",
+      "whatTheyFound": "The approach did not improve partitions over matched symmetric perturbations, but its ambiguity measure identified structurally ambiguous actors in some simulations. Membership scores improved under certain asymmetric tie conditions. Real-network partitions depended on treatment of directed ratings and nonresponse.",
+      "whatItMeans": "PSYWERX social-network models could represent uncertain ties explicitly and compare membership stability across plausible network realizations. The method measures structural ambiguity, not influence or causal effects."
+    },
+    {
+      "itemId": "research-039d604594c098c1fc3e",
+      "streamTitle": "Repeated EEG-fMRI dataset links ongoing experience and task behavior",
+      "streamSummary": "An open 24-person repeated-session EEG-fMRI dataset links continuous task behavior and detailed experience sampling to enable reproducibility research.",
+      "attribution": "Shareef-Trudeau, Braun, Bounyarith et al. — Scientific Data (accepted data descriptor; November 14, 2026)",
+      "sourceUrl": "https://doi.org/10.1038/s41597-026-08722-x",
+      "sourcePublishedAt": "2026-11-14",
+      "dateAdded": "2026-11-30",
+      "latestSeenBriefDate": "2026-11-30",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can simultaneous brain recordings and repeated subjective reports support within-person tests of attention and thought measurement reliability?",
+      "whatTheyDid": "Shareef-Trudeau and colleagues released BIDS-organized data from 24 healthy adults completing continuous performance and resting-state tasks on two days. Experience sampling covered 13 thought dimensions with 468 ratings per participant.",
+      "whatTheyFound": "The resource combines EEG, fMRI, task responses and repeated experience reports, totaling approximately 1.33 hours of simultaneous recordings per participant. It enables reliability analysis but does not itself establish a validated decoder of thought or causal behavioral mechanisms.",
+      "whatItMeans": "For PSYWERX consented attention research, the dataset supports cross-session comparisons of subjective and neural measures alongside observed task performance. Validate any inferred cognitive construct independently; do not treat brain signals as direct access to private beliefs."
+    },
     {
       "itemId": "research-2d958cc4b68785e712d6",
       "streamTitle": "Japan information-defense analysis proposes sovereign capacity with shared standards",
@@ -5601,22 +5727,21 @@
     },
     {
       "itemId": "research-f427b5956ea6573f4acd",
-      "streamTitle": "Sensation seeking and impulsivity showed opposite uncertainty patterns",
-      "streamSummary": "A preregistered task with 527 analyzed adults found sensation-seeking related to greater tolerance of uncertain stimulation, whereas impulsivity related to greater avoidance. These model-based patterns need real-world replication.",
-      "attribution": "Wong et al. — Communications Psychology",
+      "streamTitle": "Sensation seeking distinguished stimulation value from uncertainty",
+      "streamSummary": "Two experiments suggest sensation seeking changes how expected stimulation and uncertainty jointly enter choice, distinct from impulsivity.",
+      "attribution": "Wong, Hauser, Chandrasekaran et al. — Communications Psychology (human experiments; October 23, 2026)",
       "sourceUrl": "https://doi.org/10.1038/s44271-026-00525-5",
       "sourcePublishedAt": "2026-10-23",
       "dateAdded": "2026-10-24",
-      "latestSeenBriefDate": "2026-10-24",
+      "latestSeenBriefDate": "2026-11-30",
       "primaryCategory": "behavioral-science",
       "categories": [
-        "behavioral-science",
-        "technology-modeling"
+        "behavioral-science"
       ],
-      "questionAndWhy": "Are sensation-seeking and impulsivity different ways of responding to uncertain stimulation?",
-      "whatTheyDid": "Researchers reanalyzed earlier reward-and-stimulation experiments and ran a preregistered choice task with 527 analyzed UK and US adults. They separately modeled reward, the expected chance of stimulation, uncertainty about stimulation, and choice repetition.",
-      "whatTheyFound": "Higher sensation-seeking was linked to broader sampling and less avoidance of uncertain stimulation; higher impulsivity showed the opposite uncertainty association. Modeling also showed that stimulation value modified those relationships. Some exploratory tests were uncorrected for multiple comparisons.",
-      "whatItMeans": "Do not combine sensation-seeking and impulsivity into one general risk trait. The controlled task isolates computational explanations but does not establish how people behave in gambling, politics, or other real settings."
+      "questionAndWhy": "Are people who seek stimulation attracted to its expected value, its uncertainty, or both?",
+      "whatTheyDid": "Wong and colleagues reanalyzed an operant sensation-seeking dataset and conducted a preregistered online experiment separating expected stimulation from uncertainty in reward-guided choices.",
+      "whatTheyFound": "Higher sensation seeking was associated with broader sampling and poorer reward performance, with uncertainty weighting varying by expected stimulation. The pattern differed from impulsivity and was not reducible to random choice. Trait associations do not establish a causal effect of personality on real-world risk taking.",
+      "whatItMeans": "For PSYWERX decision research, vary expected reward and uncertainty independently in exploration tasks. Avoid treating sensation seeking and impulsivity as interchangeable predictors. Included as a foundational recent study rather than breaking news."
     },
     {
       "itemId": "research-a490ab27a3d2109442a5",
@@ -15882,6 +16007,27 @@
     }
   ],
   "briefs": [
+    {
+      "briefDate": "2026-11-30",
+      "briefType": "daily",
+      "totalItems": 8,
+      "categoryCounts": {
+        "behavioral-science": 3,
+        "technology-modeling": 4,
+        "operations-strategy": 1,
+        "application-analysis": 0
+      },
+      "itemIds": [
+        "research-a92f286ee428e64b6a51",
+        "research-9afd436cc2dbe84a93cc",
+        "research-f427b5956ea6573f4acd",
+        "research-5edc376c69e5b9653b01",
+        "research-9afca386023944a6f94e",
+        "research-e30a5af151cab120ecfd",
+        "research-b61a0baf13a250ac9411",
+        "research-039d604594c098c1fc3e"
+      ]
+    },
     {
       "briefDate": "2026-11-29",
       "briefType": "daily",
