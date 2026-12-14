@@ -1,8 +1,152 @@
 {
   "schemaVersion": "psywerx-research-explorer-v1",
-  "generatedAt": "2026-12-13",
-  "totalItems": 916,
+  "generatedAt": "2026-12-14",
+  "totalItems": 924,
   "items": [
+    {
+      "itemId": "research-c629d1e878c0a896ce39",
+      "streamTitle": "SSPICE integrates survey routing and consistency checks",
+      "streamSummary": "An R package combines questionnaire routing, record-level checks and auditable correction proposals; real-survey performance remains to be established.",
+      "attribution": "Pierpaolo Massoli — arXiv (research software preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.18994",
+      "sourcePublishedAt": "2026-12-11",
+      "dateAdded": "2026-12-14",
+      "latestSeenBriefDate": "2026-12-14",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can questionnaire data pipelines detect invalid answers and document proposed corrections when questions depend on earlier responses?",
+      "whatTheyDid": "The R package SSPICE encodes routing dependencies and logical constraints, uses donor-based stochastic corrections and provides diagnostics and independent verification. A synthetic questionnaire illustrates comparison with minimum-change optimization.",
+      "whatTheyFound": "The implementation demonstrates a workflow for checking admissibility, comparing correction costs and documenting unresolved cases. The abstract does not establish superior runtime or accuracy on real surveys.",
+      "whatItMeans": "Test SSPICE on questionnaire datasets with known skip patterns and deliberately planted errors. Preserve original values and distinguish structurally inapplicable responses from missing answers; admissibility does not prove a correction is true."
+    },
+    {
+      "itemId": "research-9f09ffaf35eea6934760",
+      "streamTitle": "Evolving external memory improved frozen-model benchmark accuracy",
+      "streamSummary": "An external-memory optimization method improved benchmark accuracy and transferred some benefits between frozen models.",
+      "attribution": "Vieira, Carvalho and Aguiar — arXiv (technical preprint, extended AAAI-27 paper)",
+      "sourceUrl": "https://arxiv.org/abs/2612.19018",
+      "sourcePublishedAt": "2026-12-11",
+      "dateAdded": "2026-12-14",
+      "latestSeenBriefDate": "2026-12-14",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can the organization and contents of external AI memory be optimized without updating model weights?",
+      "whatTheyDid": "HarnessKG evolves knowledge hypergraphs, selecting candidate memory revisions using validation performance on medical, chemical and legal tasks.",
+      "whatTheyFound": "The authors report higher accuracy than no-memory prompting and the best observed retrieval-method accuracy on each tested benchmark. Transferring selected graphs unchanged also improved another frozen model's average accuracy. Generalization beyond the benchmarks is unknown.",
+      "whatItMeans": "Test versioned external memory for research workflows against static retrieval, with held-out questions and source-level auditing. Transfer to behavioral evidence synthesis is untested."
+    },
+    {
+      "itemId": "research-9b02c731ba32c529453e",
+      "streamTitle": "Public-data resilience requires distinguishing three types of failure",
+      "streamSummary": "A practitioner commentary classifies public-data failures to support evidence-continuity planning; intervention effectiveness is not established.",
+      "attribution": "Jonathan Gilmour — Nature Computational Science (World View commentary)",
+      "sourceUrl": "https://doi.org/10.1038/s43588-026-01108-4",
+      "sourcePublishedAt": "2026-12-11",
+      "dateAdded": "2026-12-14",
+      "latestSeenBriefDate": "2026-12-14",
+      "primaryCategory": "operations-strategy",
+      "categories": [
+        "operations-strategy"
+      ],
+      "questionAndWhy": "How can institutions anticipate disruptions to public evidence that supports collective decisions?",
+      "whatTheyDid": "A World View article draws on crisis-data response experience and references cases of interrupted reporting and a federal data-termination tracker.",
+      "whatTheyFound": "The author distinguishes data that were never collected, data that disappeared and data that cannot be accessed. This is a practitioner framework, not a comparative evaluation of resilience interventions.",
+      "whatItMeans": "Use the distinctions in an institutional evidence-continuity audit: record unmeasured indicators, discontinued datasets and access restrictions separately. Evaluate preservation and restoration measures independently."
+    },
+    {
+      "itemId": "research-88033422823d1c23d4a2",
+      "streamTitle": "Open-ended AI exploration produced uneven downstream benefits",
+      "streamSummary": "A formal mathematics benchmark measured exploration utility and idea diversity, finding uneven benefits across models and theories.",
+      "attribution": "Reguyal and Goodman — arXiv (AI evaluation preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.19017",
+      "sourcePublishedAt": "2026-12-11",
+      "dateAdded": "2026-12-14",
+      "latestSeenBriefDate": "2026-12-14",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can research agents be evaluated on exploration and idea generation rather than only fixed problem solving?",
+      "whatTheyDid": "The authors created algebraic-theory tasks, tested whether exploration documents helped solve subsequent problems and used automated reasoning to compare idea diversity.",
+      "whatTheyFound": "Exploration improved later problem solving unevenly across theories and models. There was a shared core of useful ideas alongside less common ones. The formal mathematical setting does not validate open-ended empirical research.",
+      "whatItMeans": "Test whether independently evaluated research notes improve later evidence-review tasks, and distinguish novelty from downstream usefulness. Transfer to behavioral science is a hypothesis."
+    },
+    {
+      "itemId": "research-415fe9a6020f8378be72",
+      "streamTitle": "Distributional forests estimated context-specific prediction uncertainty",
+      "streamSummary": "A distributional-forest method adapts prediction intervals to heterogeneous residual uncertainty under theoretical assumptions.",
+      "attribution": "Craig, Näf and Panigrahi — arXiv (statistical methods preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.19021",
+      "sourcePublishedAt": "2026-12-11",
+      "dateAdded": "2026-12-14",
+      "latestSeenBriefDate": "2026-12-14",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can prediction intervals reflect varying forecast reliability across cases rather than average coverage alone?",
+      "whatTheyDid": "The authors use one distributional random forest to estimate local residual-distribution similarity and recalibrate intervals around a base predictor. They evaluate simulations, benchmarks and a cancer dataset.",
+      "whatTheyFound": "The method achieved more reliable local coverage than tested alternatives and narrower intervals where predictions were accurate. The conditional coverage guarantee is asymptotic, not a finite-sample guarantee for every individual.",
+      "whatItMeans": "Test local interval calibration for behavioral forecasts using held-out observed outcomes, especially in sparsely represented contexts. Transfer from the reported benchmarks is untested."
+    },
+    {
+      "itemId": "research-68e9231f1df3032659a1",
+      "streamTitle": "Simulation information geometry exposed dependence on observation resolution",
+      "streamSummary": "A simulation-based information-geometry method links model identifiability and reduction to what observations retain.",
+      "attribution": "Transtrum, Kagan, Huang and Yusufaly — arXiv (simulation methods preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.18983",
+      "sourcePublishedAt": "2026-12-09",
+      "dateAdded": "2026-12-14",
+      "latestSeenBriefDate": "2026-12-14",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can analysts identify weakly constrained parameters and reduced models when simulator likelihoods are intractable?",
+      "whatTheyDid": "The authors estimate Fisher information from execution traces, measurement-noise models or simulated observable sensitivities, and compare estimates with exact references in eight simulators.",
+      "whatTheyFound": "Estimates converged as predicted in the reference cases. A stochastic reaction example showed that recording coarse counts rather than full event histories changed the identifiable reduced-model boundary. These are computational demonstrations, not human findings.",
+      "whatItMeans": "For behavioral agent-based or discrete-event simulations, test which parameter combinations remain distinguishable under realistic observation schedules before calibrating or simplifying models. Behavioral transfer is untested."
+    },
+    {
+      "itemId": "research-f58ada3bd2de57f21880",
+      "streamTitle": "Visual task context changed neural tuning more than noise correlations",
+      "streamSummary": "A human cortical-recording study found tuning changes contributed more than noise-correlation changes to task-related representational improvement.",
+      "attribution": "You, Li, Cheng et al. — Nature Communications (accepted neural-recording research)",
+      "sourceUrl": "https://doi.org/10.1038/s41467-026-80340-y",
+      "sourcePublishedAt": "2026-12-08",
+      "dateAdded": "2026-12-14",
+      "latestSeenBriefDate": "2026-12-14",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Which neural changes account for improved visual representations under different attentional demands?",
+      "whatTheyDid": "The authors developed a population-geometry framework and applied it to human cortical recordings across tasks with differing attention requirements.",
+      "whatTheyFound": "Changes in tuning accounted for most representational improvements; noise-correlation changes had small or sometimes negative effects in the analysis. The accepted abstract does not specify sample size; the decomposition is model-dependent.",
+      "whatItMeans": "In perceptual training research, distinguish changes in feature representation from changes in variability rather than treating improved performance as a single mechanism. Transfer to complex monitoring tasks is untested."
+    },
+    {
+      "itemId": "research-b8132faadfca19632c29",
+      "streamTitle": "Confidence and accuracy diverged on partially synthetic media",
+      "streamSummary": "A 554-person experiment found poor accuracy and inverted confidence calibration for hybrid media.",
+      "attribution": "Eldadi, Tenenbaum, Cooke and Loeb — arXiv (human experiment preprint; newly listed December 14, submission dated September 13)",
+      "sourceUrl": "https://arxiv.org/abs/2612.18759",
+      "sourcePublishedAt": "2026-09-13",
+      "dateAdded": "2026-12-14",
+      "latestSeenBriefDate": "2026-12-14",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "How accurately can people identify media that combines authentic and generated content?",
+      "whatTheyDid": "In a human classification experiment, 554 participants classified 27 images and videos, yielding 14,958 judgments across authentic, generated and hybrid categories.",
+      "whatTheyFound": "Hybrid judgments had lower odds of correctness than authentic judgments (OR 0.47); confidence discrimination was below chance (AUROC 0.37). Fully generated content also had low accuracy but retained metacognitive discrimination. The stimulus set is limited.",
+      "whatItMeans": "For defensive media-literacy research, measure confidence calibration separately from classification accuracy and test verification aids on varied, consented stimulus sets."
+    },
     {
       "itemId": "research-1665c988e8db81829604",
       "streamTitle": "UK used a multilateral forum to rebut a disputed transcript",
@@ -17213,6 +17357,27 @@
     }
   ],
   "briefs": [
+    {
+      "briefDate": "2026-12-14",
+      "briefType": "daily",
+      "totalItems": 8,
+      "categoryCounts": {
+        "behavioral-science": 2,
+        "technology-modeling": 5,
+        "operations-strategy": 1,
+        "application-analysis": 0
+      },
+      "itemIds": [
+        "research-b8132faadfca19632c29",
+        "research-f58ada3bd2de57f21880",
+        "research-9b02c731ba32c529453e",
+        "research-9f09ffaf35eea6934760",
+        "research-88033422823d1c23d4a2",
+        "research-415fe9a6020f8378be72",
+        "research-68e9231f1df3032659a1",
+        "research-c629d1e878c0a896ce39"
+      ]
+    },
     {
       "briefDate": "2026-12-13",
       "briefType": "daily",
