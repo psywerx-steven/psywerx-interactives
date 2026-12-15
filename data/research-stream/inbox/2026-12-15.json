@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "psywerx-research-items-v1",
+  "briefDate": "2026-12-15",
+  "briefType": "daily",
+  "items": [
+    {
+      "sourceItemNumber": 1,
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "How consistently do researchers define and measure AI reliance and its relationship to critical thinking?",
+      "whatTheyDid": "The review identified 69 empirical studies through August 2026 and catalogued definitions, measurement instruments and tested relationships.",
+      "whatTheyFound": "Over half did not define reliance; only 15 of 43 questionnaire studies disclosed their items. Most relied on self-report, and studies of critical thinking were overwhelmingly cross-sectional. Reverse direction and longitudinal mechanisms were rarely examined.",
+      "whatItMeans": "Separate frequency of use, appropriate reliance and dependence in research instruments; combine observed task behavior with longitudinal reasoning measures. The review does not establish that AI causes cognitive decline.",
+      "streamTitle": "AI reliance research suffers from inconsistent measurement",
+      "streamSummary": "A review of 69 studies identifies inconsistent definitions, limited instrument transparency and weak evidence about causal direction.",
+      "attribution": "Babaei, Nosratabadi and Omidmand — arXiv (systematic review preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.20512",
+      "sourcePublishedAt": "2026-12-13",
+      "sourceKey": "https://arxiv.org/abs/2612.20512",
+      "sourceVerified": true,
+      "briefDate": "2026-12-15",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 2,
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "How do academic workers decide where AI belongs in their existing research and teaching practices?",
+      "whatTheyDid": "Semistructured interviews examined 17 faculty members, graduate students, staff and librarians across disciplines.",
+      "whatTheyFound": "Interviewees combined AI with scholarly resources and human colleagues. They checked sources but described constraints from time and expertise; they limited AI use when correction costs, responsibility or writing voice mattered. The small qualitative sample cannot establish prevalence or causal effects.",
+      "whatItMeans": "Design research workflows that support source inspection and explicit boundaries on delegation; evaluate whether those features improve verification rather than assuming they do.",
+      "streamTitle": "Academic workers negotiated boundaries on AI delegation",
+      "streamSummary": "Interviews with 17 academic workers describe verification constraints and reasons for limiting delegation.",
+      "attribution": "Ziyang Xu — arXiv (qualitative interview study preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.20210",
+      "sourcePublishedAt": "2026-12-12",
+      "sourceKey": "https://arxiv.org/abs/2612.20210",
+      "sourceVerified": true,
+      "briefDate": "2026-12-15",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 3,
+      "primaryCategory": "operations-strategy",
+      "categories": [
+        "operations-strategy"
+      ],
+      "questionAndWhy": "How can European institutions coordinate defensive responses to foreign information manipulation beyond individual incidents?",
+      "whatTheyDid": "The Commission and High Representative released a Blueprint under the European Democracy Shield, outlining measures and mapping available policy and institutional support.",
+      "whatTheyFound": "The official announcement identifies six work areas: institutional organization, threat awareness, public communication, resilience, disruption and international cooperation. It emphasizes sustained trust and coordination. It reports policy objectives, not independently demonstrated effects.",
+      "whatItMeans": "Use the six areas as a starting point for a defensive capability inventory, with separate measures of implementation, response quality and public trust. The announcement does not establish efficacy.",
+      "streamTitle": "EU releases coordinated information-resilience blueprint",
+      "streamSummary": "A December 14 policy announcement sets out six areas of action for defensive information integrity; outcomes remain unevaluated.",
+      "attribution": "European Commission and High Representative — official policy announcement",
+      "sourceUrl": "https://cyprus.representation.ec.europa.eu/news/commission-and-high-representative-present-blueprint-counter-foreign-information-manipulation-and-2026-12-14_en",
+      "sourcePublishedAt": "2026-12-14",
+      "sourceKey": "https://cyprus.representation.ec.europa.eu/news/commission-and-high-representative-present-blueprint-counter-foreign-information-manipulation-and-2026-12-14_en",
+      "sourceVerified": true,
+      "briefDate": "2026-12-15",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 4,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How reliably can AI agents complete tasks when other actors concurrently change a shared environment?",
+      "whatTheyDid": "CloudGym evaluated 102 cases across 19 AWS services and 65 resource types, introducing concurrent actions and checking outcomes against specified resolution policies.",
+      "whatTheyFound": "The strongest tested model passed 34.3% of shared-environment cases versus 97.1% in isolation. The benchmark measures agent coordination in cloud management, not human coordination or general agent competence.",
+      "whatItMeans": "Test research agents on competing file updates, stale state and conflicting tasks using independently checked final artifacts. Transfer from cloud management is an untested hypothesis.",
+      "streamTitle": "Concurrent activity sharply reduced agent benchmark success",
+      "streamSummary": "CloudGym found a large performance gap between isolated and shared-environment execution.",
+      "attribution": "Li, Liu, Ding et al. — arXiv (technical benchmark preprint; listed December 15)",
+      "sourceUrl": "https://arxiv.org/abs/2612.19067",
+      "sourcePublishedAt": "2026-09-30",
+      "sourceKey": "https://arxiv.org/abs/2612.19067",
+      "sourceVerified": true,
+      "briefDate": "2026-12-15",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 5,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can a staged AI review process identify defects in mathematics examination questions, and does an independent generated solution help?",
+      "whatTheyDid": "EXAMCHECKER tested two models in ten runs per model, using 24 published problems and eight variants of one problem, with and without an additional AI solution.",
+      "whatTheyFound": "The cloud model caught all four planted mathematical defects in every run; the local model sometimes missed two. Adding an independent generated solution did not improve overall performance. Some correct rationales accompanied wrong verdicts. The reported zero false-positive rate excludes uncertain and missing judgments.",
+      "whatItMeans": "For AI-assisted evidence appraisal, score final verdicts separately from plausible rationales and include abstentions in coverage metrics. Transfer from mathematics review is untested.",
+      "streamTitle": "Correct AI rationales did not guarantee correct review verdicts",
+      "streamSummary": "A staged examination-review benchmark found inconsistent verdicts and no overall gain from adding an AI-generated solution.",
+      "attribution": "Mori, Nogata and Saito — arXiv (AI assessment benchmark preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.19215",
+      "sourcePublishedAt": "2026-12-11",
+      "sourceKey": "https://arxiv.org/abs/2612.19215",
+      "sourceVerified": true,
+      "briefDate": "2026-12-15",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 6,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can ordered exposure groups be balanced using one score instead of a full vector of estimated assignment probabilities?",
+      "whatTheyDid": "The authors establish a theoretical balancing result for a scalar transformation of generalized propensity scores and illustrate stratification in four observational datasets.",
+      "whatTheyFound": "The scalar preserved the balancing property under the ordinal propensity framework. In the four datasets its rank correlation with the proportional-odds index was perfect, and maximum standardized mean differences after stratification were below 0.2; residual imbalance varied.",
+      "whatItMeans": "Evaluate this approach for ordered intervention intensity in nonrandomized studies. Check overlap and remaining imbalance; balancing observed covariates does not eliminate unmeasured confounding.",
+      "streamTitle": "A scalar propensity score supports ordinal exposure comparisons",
+      "streamSummary": "A theoretical result and four observational examples support a single-score representation for balancing measured covariates across ordered exposures.",
+      "attribution": "DeSantis, Hossain, Lange and Maroufy — arXiv (statistical methodology preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.19322",
+      "sourcePublishedAt": "2026-12-11",
+      "sourceKey": "https://arxiv.org/abs/2612.19322",
+      "sourceVerified": true,
+      "briefDate": "2026-12-15",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 7,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can longitudinal intervention studies account for both stable unobserved differences and assignment influenced by prior outcomes?",
+      "whatTheyDid": "The authors derive two-window estimators for cumulative exposure histories under block or staggered adoption, and illustrate them with simulations and two replications.",
+      "whatTheyFound": "Early outcomes help estimate stable confounding, while recent pre-intervention outcomes are balanced and comparison groups reweighted as adoption proceeds. Under specified assumptions the estimator is asymptotically unbiased. Persistent carryover complicates treatment reversal and requires additional restrictions.",
+      "whatItMeans": "Test this design for phased program rollouts with sufficiently long baseline histories. Document adoption timing and carryover; the method is not a substitute for defensible identification assumptions.",
+      "streamTitle": "Two-window panel estimation addresses competing assignment mechanisms",
+      "streamSummary": "A causal panel method combines early and recent baseline observations to address two sources of assignment bias under explicit assumptions.",
+      "attribution": "Wang and Xu — arXiv (econometric methods preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.19704",
+      "sourcePublishedAt": "2026-12-12",
+      "sourceKey": "https://arxiv.org/abs/2612.19704",
+      "sourceVerified": true,
+      "briefDate": "2026-12-15",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 8,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How does degraded eye-tracking data affect attention rankings and the EEG evidence linked to viewed objects?",
+      "whatTheyDid": "The researchers reanalyzed gaze and EEG recordings from 42 people viewing six brochure pages, perturbing gaze across 73 conditions while holding EEG features fixed.",
+      "whatTheyFound": "At 20% gaze loss, 36.67% of assessed top-three rankings changed and average EEG support retention fell to 67.87%. Relative-alpha drift averaged 0.39 percentage points on retained support. The findings come from controlled data perturbations in one dataset.",
+      "whatItMeans": "For visual-attention research, report gaze completeness and sensitivity of rankings together with the amount of EEG evidence retained. Test robustness on the actual research interface before interpreting rankings.",
+      "streamTitle": "Eye-tracking loss changed rankings and reduced EEG support",
+      "streamSummary": "A perturbation study of 42 participants shows how gaze quality can affect attention rankings and linked physiological evidence.",
+      "attribution": "Zhao and Rivas — arXiv (measurement study, reported accepted at CSCI 2026)",
+      "sourceUrl": "https://arxiv.org/abs/2612.19643",
+      "sourcePublishedAt": "2026-12-12",
+      "sourceKey": "https://arxiv.org/abs/2612.19643",
+      "sourceVerified": true,
+      "briefDate": "2026-12-15",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    }
+  ]
+}
