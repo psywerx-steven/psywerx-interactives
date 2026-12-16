@@ -1,8 +1,170 @@
 {
   "schemaVersion": "psywerx-research-explorer-v1",
-  "generatedAt": "2026-12-15",
-  "totalItems": 932,
+  "generatedAt": "2026-12-16",
+  "totalItems": 941,
   "items": [
+    {
+      "itemId": "research-f4f28db5b9c496ba996f",
+      "streamTitle": "Shared simulation samples reduced uncertainty in some sensitivity indices",
+      "streamSummary": "A methodological preprint reports variance reductions for first-order and Shapley sensitivity indices, but not a net benefit for total-order indices.",
+      "attribution": "Demange-Chryst and Boucharif — arXiv (statistical methods preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.24598",
+      "sourcePublishedAt": "2026-12-15",
+      "dateAdded": "2026-12-16",
+      "latestSeenBriefDate": "2026-12-16",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can analysts estimate multiple global sensitivity measures using fewer expensive simulator evaluations?",
+      "whatTheyDid": "The authors combine importance sampling with index-specific control variates, derive an idealized zero-variance result for nonnegative outputs and evaluate practical rank and nearest-neighbor estimators numerically.",
+      "whatTheyFound": "Under a fixed computational budget, first-order Sobol indices and Shapley effects became less variable. Approximation bias offset the benefit for total-order Sobol indices. The theoretical ideal assumes unavailable oracle control variates; behavioral simulators were not evaluated.",
+      "whatItMeans": "Benchmark this approach on expensive agent-based or cognitive simulations when ranking influential parameters. Compare bias and precision against conventional estimators, especially for interaction-sensitive total-order indices."
+    },
+    {
+      "itemId": "research-ea647ac463c40400322b",
+      "streamTitle": "Mediated-effect probabilities required stronger identification assumptions",
+      "streamSummary": "A mediation-method preprint derives identification bounds and reports substantial difficulties achieving nominal interval coverage.",
+      "attribution": "Davood Tofighi — arXiv (causal methodology preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.23807",
+      "sourcePublishedAt": "2026-12-15",
+      "dateAdded": "2026-12-16",
+      "latestSeenBriefDate": "2026-12-16",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can a mediation analysis estimate how often an intervention changes an outcome favorably through a mediator rather than only estimating an average change?",
+      "whatTheyDid": "The author defines a tie-adjusted probability of favorable mediated change, derives bounds for continuous and discrete settings, and evaluates interval coverage in seven numerical designs and a birth-record example.",
+      "whatTheyFound": "The probability was not generally identified by assumptions at fixed mediator values. The numerical delta method met the coverage criterion in none of seven designs; the standard bootstrap did so in two. The applied upper bounds were near 0.5. This is a methods demonstration, not behavioral evidence.",
+      "whatItMeans": "For intervention studies with ordinal or skewed outcomes, consider bounds on favorable mediated shifts alongside average indirect effects. Verify assumptions and interval coverage in the actual behavioral design; transfer is untested."
+    },
+    {
+      "itemId": "research-e23c0a1d1fae3ac481dd",
+      "streamTitle": "Stress and prosocial effort did not follow a simple self-focus pattern",
+      "streamSummary": "A 510-person repeated-measures study found no exam-period effect and context-dependent associations between perceived stress and effort allocation.",
+      "attribution": "Elzinga, Cutler, Vogel et al. — Communications Psychology (accepted human study)",
+      "sourceUrl": "https://doi.org/10.1038/s44271-026-00564-y",
+      "sourcePublishedAt": "2026-12-15",
+      "dateAdded": "2026-12-16",
+      "latestSeenBriefDate": "2026-12-16",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Does sustained academic stress change willingness to work for oneself or others?",
+      "whatTheyDid": "In a repeated-measures study, 510 young adults chose between resting for a small reward and physical effort for larger rewards for themselves or a peer, at two points in the academic year.",
+      "whatTheyFound": "Contrary to the preregistered prediction, exam periods were not associated with effort choices. Higher perceived stress correlated with less effort overall, and at larger rewards the reduction was stronger for self-benefiting effort. General effort changes tracked subjective but not objective achievement. Perceived stress was not experimentally assigned.",
+      "whatItMeans": "Distinguish stress exposure, perceived stress and reward sensitivity in models of cooperation. Test these relationships in other settings before inferring team performance under pressure."
+    },
+    {
+      "itemId": "research-e139963eeb2e5affb7e4",
+      "streamTitle": "EU and NATO representatives discussed hybrid-threat coordination",
+      "streamSummary": "An official December 15 report documents an EU–NATO coordination meeting, not measured changes in response effectiveness.",
+      "attribution": "European External Action Service — official meeting report",
+      "sourceUrl": "https://www.eeas.europa.eu/eeas/ambassadors-eus-political-and-security-committee-and-natos-north-atlantic-council-held-informal_en",
+      "sourcePublishedAt": "2026-12-15",
+      "dateAdded": "2026-12-16",
+      "latestSeenBriefDate": "2026-12-16",
+      "primaryCategory": "operations-strategy",
+      "categories": [
+        "operations-strategy"
+      ],
+      "questionAndWhy": "How are European and transatlantic institutions coordinating responses to hybrid threats across organizational boundaries?",
+      "whatTheyDid": "On December 15 the EU Political and Security Committee and NATO North Atlantic Council representatives held an informal exchange on hybrid threats.",
+      "whatTheyFound": "The EEAS reported discussions of coordination, situational awareness and resilience, including election interference, cyber activity and sabotage attributed to Russia. This establishes the reported meeting and agenda, not independent attribution or improved readiness.",
+      "whatItMeans": "Use the case to distinguish coordination intentions from outcomes; assess whether institutions have compatible reporting definitions, information-sharing procedures and evidence of improved joint response in defensive exercises."
+    },
+    {
+      "itemId": "research-a5875e68ecfe6ba1f312",
+      "streamTitle": "Visualization task generator computes reference answers from underlying data",
+      "streamSummary": "A visualization research prototype generates questions and deterministic reference answers from 462 compatible task combinations.",
+      "attribution": "Bujack, Nguyen, Lo et al. — arXiv (research software proof-of-concept preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.24802",
+      "sourcePublishedAt": "2026-12-15",
+      "dateAdded": "2026-12-16",
+      "latestSeenBriefDate": "2026-12-16",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can researchers create scalable visualization-comprehension tests with independently verifiable answers?",
+      "whatTheyDid": "Scalar Task Studio combines formally specified operations, selection, aggregation and action stages into executable tasks for two-dimensional scalar colormaps.",
+      "whatTheyFound": "The proof of concept supports 462 compatible stage combinations and exports stimuli, questions, parameters and deterministic reference answers. It demonstrates generation capability, not improved human comprehension or broad visualization validity.",
+      "whatItMeans": "Use the approach to construct reproducible analyst-display comprehension tests, checking correctness against source data rather than an AI grader. Extend to network or causal displays only after validating the operators and task relevance."
+    },
+    {
+      "itemId": "research-926e3cb85fc9f6c75918",
+      "streamTitle": "AI-assisted research proposals received greater blinded expert preference",
+      "streamSummary": "Blinded evaluations favored AI-assisted proposals, but the study distinguishes presentational and substantive changes and reports fragile subgroup associations.",
+      "attribution": "Zhou, Ji, Wang, Xu and Li — arXiv (mixed-methods preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.23752",
+      "sourcePublishedAt": "2026-12-15",
+      "dateAdded": "2026-12-16",
+      "latestSeenBriefDate": "2026-12-16",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Does AI assistance improve research design itself or simply improve how a design is communicated?",
+      "whatTheyDid": "A mixed-methods preprint studied 30 researchers, with 25 blinded domain experts assessing 29 paired proposals; the authors also examined interactions, interviews and reviewer comments.",
+      "whatTheyFound": "Experts significantly preferred AI-assisted designs. The authors distinguished clearer articulation from substantive exploration and refinement. Exploratory associations with seniority and disclosure of existing designs were uneven; the disclosure result was sensitive to analytical choices. Expert preference does not establish eventual research validity.",
+      "whatItMeans": "Score clarity and methodological quality separately when assessing AI-assisted behavioral research designs; follow proposals through actual study execution to test substantive benefit."
+    },
+    {
+      "itemId": "research-741cd99be8502b6ffb62",
+      "streamTitle": "Learned spatial regularities helped suppress threat-associated distractions",
+      "streamSummary": "Two visual-search experiments found reliable location-based suppression but no reliable overall enhancement from threat association.",
+      "attribution": "Nian, Tan, Zhang et al. — npj Science of Learning (accepted laboratory experiments)",
+      "sourceUrl": "https://doi.org/10.1038/s41539-026-00466-y",
+      "sourcePublishedAt": "2026-12-14",
+      "dateAdded": "2026-12-16",
+      "latestSeenBriefDate": "2026-12-16",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Can learned expectations about distractor locations override attentional priority acquired through threat conditioning?",
+      "whatTheyDid": "Two laboratory experiments paired or did not pair initially neutral visual cues with electric shock, then used the cues as distractors in a visual search task with unequal location probabilities.",
+      "whatTheyFound": "Responses were faster when distractors appeared at frequent locations and slower when targets appeared there. Threat association did not consistently increase suppression. Exploratory trial-level effects varied with experience and predictability; the accepted abstract does not give sample sizes.",
+      "whatItMeans": "Test whether predictable nuisance signals in monitoring displays improve search while impairing detection of real targets at those locations. Transfer to operational displays is untested."
+    },
+    {
+      "itemId": "research-5e454a7a15aa85c4e44e",
+      "streamTitle": "Coding-agent diagnostic probes did not outperform matched execution",
+      "streamSummary": "A small coding benchmark found no gain from model-selected probes over matched execution, while preselected discriminating probes helped.",
+      "attribution": "Junyi Yang — arXiv (exploratory benchmark preprint, revised December 11)",
+      "sourceUrl": "https://arxiv.org/abs/2612.09483",
+      "sourcePublishedAt": "2026-12-06",
+      "dateAdded": "2026-12-16",
+      "latestSeenBriefDate": "2026-12-16",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can an AI agent choose an executable test that genuinely distinguishes competing explanations for a failure?",
+      "whatTheyDid": "An exploratory preprint compared four review conditions on 24 synthetic tasks across 12 mirrored families, using two Qwen checkpoints and shared provisional diagnoses; two historical Python cases illustrated extension.",
+      "whatTheyFound": "Model-chosen execution verified 15 of 24 and 23 of 24 patch choices, respectively, matching non-distinguishing execution. Both models chose discriminating probes in only 11 tasks. Preselected discriminating tests yielded 18 and 24 verified choices. The small synthetic benchmark limits generalization.",
+      "whatItMeans": "For AI-assisted analysis, score evidence-selection quality separately from interpretation and final correctness. Test whether prespecified discriminating checks improve research workflows; transfer from coding is untested."
+    },
+    {
+      "itemId": "research-52142e77b878dee970a9",
+      "streamTitle": "Full-workday benchmark exposed gaps in autonomous organizational work",
+      "streamSummary": "A 56-environment benchmark found uneven success on simulated full-workday responsibilities; 13 of 18 models scored below 20%.",
+      "attribution": "Ma, Leng, Huang et al. — arXiv (organizational agent benchmark preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.04464",
+      "sourcePublishedAt": "2026-12-02",
+      "dateAdded": "2026-12-16",
+      "latestSeenBriefDate": "2026-12-16",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can AI agents satisfy multiple interdependent organizational responsibilities across a simulated workday?",
+      "whatTheyDid": "ORGWorld tested 18 models in 56 simulated nine-hour workdays with nine business systems, a handbook and 15 simulated colleagues per environment. Success required completing all obligations without prohibited actions.",
+      "whatTheyFound": "The highest reported success rate was 69.6%, the next 55.4%, and 13 models scored below 20%. The simulated colleagues and tasks are benchmark constructs, not observed human organizations or proof of real deployment reliability.",
+      "whatItMeans": "Evaluate research agents on complete multi-stage workflows with explicit obligations, deadlines, dependency tracking and independently checked artifacts rather than isolated subtasks."
+    },
     {
       "itemId": "research-f2c44e6923fe42e1b6d6",
       "streamTitle": "EU releases coordinated information-resilience blueprint",
@@ -17501,6 +17663,28 @@
     }
   ],
   "briefs": [
+    {
+      "briefDate": "2026-12-16",
+      "briefType": "daily",
+      "totalItems": 9,
+      "categoryCounts": {
+        "behavioral-science": 3,
+        "technology-modeling": 5,
+        "operations-strategy": 1,
+        "application-analysis": 0
+      },
+      "itemIds": [
+        "research-e23c0a1d1fae3ac481dd",
+        "research-741cd99be8502b6ffb62",
+        "research-926e3cb85fc9f6c75918",
+        "research-e139963eeb2e5affb7e4",
+        "research-5e454a7a15aa85c4e44e",
+        "research-52142e77b878dee970a9",
+        "research-f4f28db5b9c496ba996f",
+        "research-ea647ac463c40400322b",
+        "research-a5875e68ecfe6ba1f312"
+      ]
+    },
     {
       "briefDate": "2026-12-15",
       "briefType": "daily",
