@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "psywerx-research-items-v1",
+  "briefDate": "2026-12-20",
+  "briefType": "daily",
+  "items": [
+    {
+      "sourceItemNumber": 1,
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "How widely did unreliable news websites reach Americans during the 2024 election?",
+      "whatTheyDid": "Preregistered analyses combined surveys and six million browsing visits from 1,069 US adults with expert domain classifications.",
+      "whatTheyFound": "Non-AI unreliable sites reached 16.5% versus 26.1% in 2020 and 44.3% in 2016. Among visitors, mean visits rose from 22.8 to 46.0 since 2020. AI-generated sites reached 6.5% in 2024 but accounted for little unreliable browsing. Domain-level exposure is not belief or persuasion.",
+      "whatItMeans": "For information-integrity research, distinguish reach, repeated exposure and actual belief change; assess platform and domain coverage before interpreting population trends.",
+      "streamTitle": "Exposure to unreliable news became more concentrated",
+      "streamSummary": "A national browsing panel found falling reach but rising intensity of unreliable-site exposure.",
+      "attribution": "Dahlke, Moore and Hancock — Nature Communications (accepted observational research)",
+      "sourceUrl": "https://doi.org/10.1038/s41467-026-80223-2",
+      "sourcePublishedAt": "2026-12-19",
+      "sourceKey": "doi:10.1038/s41467-026-80223-2",
+      "sourceVerified": true,
+      "briefDate": "2026-12-20",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 2,
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Do public judgments of responsibility change as automation becomes familiar?",
+      "whatTheyDid": "Eight US and Chinese vignette experiments in 2022–23 (5,358 participants) replicated earlier designs; four Chinese survey waves (4,898 respondents) and 401,493 Weibo posts tracked attitudes.",
+      "whatTheyFound": "Participants blamed the primary driver more regardless of whether it was human or machine, unlike the earlier US pattern. Chinese survey and social-media evidence indicated declining optimism. Vignettes measure judgments, not actual conduct; historical comparisons cannot isolate the cause of change.",
+      "whatItMeans": "Repeat responsibility-attribution assessments as technology and roles evolve; test whether the control-based pattern extends to other human-machine teams.",
+      "streamTitle": "Blame for automated driving shifted toward the party in control",
+      "streamSummary": "Replicated experiments show changing blame attribution, with separate evidence of declining optimism in China.",
+      "attribution": "Mei, Chu, Cai et al. — Nature Communications (vignette experiments and observational trends)",
+      "sourceUrl": "https://doi.org/10.1038/s41467-026-81148-6",
+      "sourcePublishedAt": "2026-12-18",
+      "sourceKey": "doi:10.1038/s41467-026-81148-6",
+      "sourceVerified": true,
+      "briefDate": "2026-12-20",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 3,
+      "primaryCategory": "operations-strategy",
+      "categories": [
+        "operations-strategy"
+      ],
+      "questionAndWhy": "How can institutions rehearse collective decisions when cyber incidents affect civilian services?",
+      "whatTheyDid": "RUSI observers reported on NATO's late-November exercise involving over 2,000 participants and interviewed cyber specialists. The exercise included energy, transport and communications scenarios.",
+      "whatTheyFound": "The account describes coordination across military, government and private-sector organizations in 29 member states. It documents exercise scope and practitioner observations, not quantified readiness gains.",
+      "whatItMeans": "For defensive crisis exercises, score shared situational awareness, escalation decisions and handoff quality across organizations rather than participation alone.",
+      "streamTitle": "Cyber Coalition exercises cross-sector crisis coordination",
+      "streamSummary": "Firsthand reporting on NATO's exercise highlights cross-sector decision and coordination challenges.",
+      "attribution": "Joshi and Sullivan — RUSI Global Security Briefing (firsthand exercise reporting)",
+      "sourceUrl": "https://www.rusi.org/podcasts/global-security-briefing/episode-136-inside-natos-2026-cyber-coalition-exercise",
+      "sourcePublishedAt": "2026-12-16",
+      "sourceKey": "https://www.rusi.org/podcasts/global-security-briefing/episode-136-inside-natos-2026-cyber-coalition-exercise",
+      "sourceVerified": true,
+      "briefDate": "2026-12-20",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 4,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Do AI reasoning verifiers recognize actual errors or exploit benchmark structure?",
+      "whatTheyDid": "The authors compared text-free and trained scorers, then designed a first-error metric matching corpus, step position and solution length.",
+      "whatTheyFound": "A corpus-only scorer reached pooled AUROC 0.9228 versus 0.9151 for a trained 31B verifier. The matched metric forces such shortcuts to chance; two trained verifiers retained 0.7723 and 0.7304. Results depend on benchmark construction and labeling.",
+      "whatItMeans": "Audit research-review classifiers against metadata-only baselines and evaluate first substantive errors, not merely aggregate classification scores. Transfer to evidence review is untested.",
+      "streamTitle": "Reasoning-verifier scores can reward dataset shortcuts",
+      "streamSummary": "A benchmark analysis exposes inflated verifier scores from corpus and position cues.",
+      "attribution": "Ashe, Rochman, Nallapareddy and Ravichandran — arXiv (technical benchmark preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.29403",
+      "sourcePublishedAt": "2026-12-17",
+      "sourceKey": "https://arxiv.org/abs/2612.29403",
+      "sourceVerified": true,
+      "briefDate": "2026-12-20",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 5,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can an agent produce literature surveys with references grounded in retrieved records?",
+      "whatTheyDid": "The skill used an append-only search ledger, scripted reference rendering and evidence files; three benchmarks covered 150 topics.",
+      "whatTheyFound": "After audit, defective references fell to 1.4% versus 7.8% for a comparison. No references were invented by the skill. In 12% of sampled numeric sentences the cited figure meant something different; content-score advantages depended on judge and baseline length.",
+      "whatItMeans": "Use deterministic citation rendering plus human checks of what each cited statistic actually measures; do not mistake reference validity for claim validity.",
+      "streamTitle": "Reference ledgers improved citation integrity but not semantic verification",
+      "streamSummary": "A survey-generation benchmark reports fewer citation defects but persistent errors in numerical interpretation.",
+      "attribution": "Ju, Zhang, Geng et al. — arXiv (benchmark preprint; listed December 18)",
+      "sourceUrl": "https://arxiv.org/abs/2612.29140",
+      "sourcePublishedAt": "2026-10-08",
+      "sourceKey": "https://arxiv.org/abs/2612.29140",
+      "sourceVerified": true,
+      "briefDate": "2026-12-20",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 6,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can causal analysts efficiently find mediating variable sets that identify intervention effects despite hidden treatment-outcome confounding?",
+      "whatTheyDid": "The authors reduce a generalized graphical front-door criterion to separation tests and derive algorithms for finding and enumerating sets under inclusion constraints.",
+      "whatTheyFound": "Testing and finding a minimal set take linear time in the graph size under the stated conditions. The algorithms also extend to several partially specified graph classes. Results are mathematical and assume the graph and criterion are appropriate.",
+      "whatItMeans": "Use the algorithm to screen candidate measurement sets in nonrandomized behavioral intervention studies, then examine whether the assumed graph is defensible; identification is not empirical validation.",
+      "streamTitle": "Generalized front-door adjustment sets can be found efficiently",
+      "streamSummary": "A graph algorithm expands practical search for front-door identification sets.",
+      "attribution": "van der Zander, Mohammadi and Liśkiewicz — arXiv (causal methods preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.29405",
+      "sourcePublishedAt": "2026-12-17",
+      "sourceKey": "https://arxiv.org/abs/2612.29405",
+      "sourceVerified": true,
+      "briefDate": "2026-12-20",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 7,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "At what level do combinations of continuous conditions become sufficient for an outcome?",
+      "whatTheyDid": "SuF-QCA searches shared rank thresholds within combinations, accounts for the search using permutation tests, and translates thresholds back to original scales. Simulations and an entrepreneurship dataset illustrate the method.",
+      "whatTheyFound": "Simulated structure recovery was 77% versus 25% for standard fuzzy-set QCA, and 43% versus 10% under measurement error. At N=300, 2.5% of null datasets produced terms. Empirical resampling distinguished stable from unstable terms; causal sufficiency still requires assumptions.",
+      "whatItMeans": "Compare threshold stability and exception rates when studying combinations of organizational conditions; validate on held-out cases before using thresholds in decision models.",
+      "streamTitle": "Configurational analysis estimates sufficiency thresholds",
+      "streamSummary": "A new QCA method estimates sufficiency frontiers rather than fixing all calibration thresholds beforehand.",
+      "attribution": "Yuki Toyoda — arXiv (organizational methods preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.29227",
+      "sourcePublishedAt": "2026-12-17",
+      "sourceKey": "https://arxiv.org/abs/2612.29227",
+      "sourceVerified": true,
+      "briefDate": "2026-12-20",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 8,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Why might a team with a shared goal fail to converge on effective collaboration?",
+      "whatTheyDid": "The paper represents partners as adapting through models of each other and decomposes joint learning dynamics into movement toward equilibrium and rotational components.",
+      "whatTheyFound": "Disagreement in partner models can produce cycles or divergence under the formal assumptions, even with aligned goals. An agent-side correction is derived for larger update steps. This is a theoretical result, not a new human experiment.",
+      "whatItMeans": "In teaming simulations, distinguish stable convergence, correction of mistaken partner models and continued responsiveness; test whether observed human-agent interactions exhibit these dynamics.",
+      "streamTitle": "Mutual adaptation can destabilize human-machine teams",
+      "streamSummary": "A mathematical teaming framework separates convergence from mutual-model accuracy and responsiveness.",
+      "attribution": "Matthew Gombolay — arXiv (formal human-machine teaming preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.29398",
+      "sourcePublishedAt": "2026-12-17",
+      "sourceKey": "https://arxiv.org/abs/2612.29398",
+      "sourceVerified": true,
+      "briefDate": "2026-12-20",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 9,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can researchers compare dynamic social interpretations using a common annotated stimulus resource?",
+      "whatTheyDid": "Naturalistic Social Mind combines fMRI from 40 Mandarin-speaking adults viewing eight videos with over 120,000 time-aligned annotations of people, relationships, context and narrative.",
+      "whatTheyFound": "Technical checks support data quality and human annotation agreement. Tested multimodal AI annotations fell short of human consensus; encoding analyses found explanatory information beyond audiovisual features. Fixed stimulus order and a small homogeneous sample limit generalization.",
+      "whatItMeans": "Use this open reference dataset to benchmark social-scene coding and compare computational representations against human consensus; annotations are not direct access to participants' mental states.",
+      "streamTitle": "Social cognition dataset aligns video annotations with brain responses",
+      "streamSummary": "An open dataset links theory-based annotations of social scenes to neuroimaging and model evaluation.",
+      "attribution": "Zhang, Wen, Tao et al. — Scientific Data (data descriptor)",
+      "sourceUrl": "https://doi.org/10.1038/s41597-026-09130-x",
+      "sourcePublishedAt": "2026-12-18",
+      "sourceKey": "doi:10.1038/s41597-026-09130-x",
+      "sourceVerified": true,
+      "briefDate": "2026-12-20",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    }
+  ]
+}
