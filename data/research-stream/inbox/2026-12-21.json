@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "psywerx-research-items-v1",
+  "briefDate": "2026-12-21",
+  "briefType": "daily",
+  "items": [
+    {
+      "sourceItemNumber": 1,
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Does AI literacy relate to engagement independently of motivation and self-regulation?",
+      "whatTheyDid": "A cross-sectional survey of 565 early-childhood education undergraduates at four universities in Jiangxi, China, was analyzed using structural equation models and a neural network.",
+      "whatTheyFound": "AI literacy had no significant direct association with engagement; indirect statistical paths involved motivation and self-regulation. Self-regulation had the largest normalized predictive importance in the neural network. Cross-sectional self-report cannot establish causal mediation.",
+      "whatItMeans": "Evaluate AI literacy and self-regulated learning separately in practitioner education; test their contributions to observed learning in longitudinal or randomized studies.",
+      "streamTitle": "AI literacy had no direct association with learning engagement",
+      "streamSummary": "A 565-student survey found indirect associations through motivational and self-regulatory factors but no direct literacy-engagement association.",
+      "attribution": "Yingying Zhao — Scientific Reports (cross-sectional survey)",
+      "sourceUrl": "https://doi.org/10.1038/s41598-026-73472-0",
+      "sourcePublishedAt": "2026-12-18",
+      "sourceKey": "doi:10.1038/s41598-026-73472-0",
+      "sourceVerified": true,
+      "briefDate": "2026-12-21",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 2,
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Can young users translate understanding of personalization into effective control of their social media feeds?",
+      "whatTheyDid": "Swiss mixed-method workshops involved 18 children aged 10–14 and 12 older adolescents aged 16–20. Participants discussed filter bubbles, attempted to diversify prepared Instagram feeds and completed awareness measures.",
+      "whatTheyFound": "Children's awareness improved but they struggled to locate controls and some attempted corrections unintentionally reinforced unwanted patterns. Older participants used dedicated controls more effectively. Small workshops do not establish population-wide effects.",
+      "whatItMeans": "Evaluate defensive media-literacy education using observed ability to change unwanted recommendations, not awareness questionnaires alone.",
+      "streamTitle": "Awareness of recommender systems did not ensure practical control",
+      "streamSummary": "A 30-participant workshop study distinguishes awareness of personalization from practical ability to manage it.",
+      "attribution": "Bekavac, Palmieri, Strecker-Bischoff, Mayer and Tamò-Larrieux — arXiv (mixed-methods study, reported accepted at CHI 2027)",
+      "sourceUrl": "https://arxiv.org/abs/2612.30589",
+      "sourcePublishedAt": "2026-12-18",
+      "sourceKey": "https://arxiv.org/abs/2612.30589",
+      "sourceVerified": true,
+      "briefDate": "2026-12-21",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 3,
+      "primaryCategory": "operations-strategy",
+      "categories": [
+        "operations-strategy"
+      ],
+      "questionAndWhy": "How can an international organization connect immediate humanitarian response with longer-term prevention and recovery?",
+      "whatTheyDid": "UNDP launched a Geneva Crisis Hub on December 17, announcing relocation of more than 20 posts and intended links with humanitarian, peacebuilding, research and financing organizations.",
+      "whatTheyFound": "The December 18 announcement describes plans for risk assessment, earlier action and integrated country support. Full operation is expected in the first half of 2027; coordination and recovery improvements have not yet been demonstrated.",
+      "whatItMeans": "Use the case to evaluate organizational adaptation through decision latency, cross-agency handoffs and implementation of shared risk assessments rather than staffing changes alone.",
+      "streamTitle": "UNDP reorganizes crisis coordination around a Geneva hub",
+      "streamSummary": "UNDP announced a new crisis hub linking humanitarian and development work; its outcomes remain unevaluated.",
+      "attribution": "United Nations Development Programme — official announcement",
+      "sourceUrl": "https://www.undp.org/geneva/news/undp-expands-its-presence-geneva-launch-new-crisis-hub-resilience",
+      "sourcePublishedAt": "2026-12-18",
+      "sourceKey": "https://www.undp.org/geneva/news/undp-expands-its-presence-geneva-launch-new-crisis-hub-resilience",
+      "sourceVerified": true,
+      "briefDate": "2026-12-21",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 4,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can computer-use agents execute authorized tasks while external controls verify completion and handle interruptions?",
+      "whatTheyDid": "NOCA implements a sandboxed agent with external authority checks, recorded observations, action tracking and reconciliation of uncertain outcomes. Developers evaluated multiple computer-use benchmarks.",
+      "whatTheyFound": "On OSWorld 1.0 the framework earned 90.8% mean partial credit over 360 tasks; OSWorld 2.1 yielded 83.0% partial credit but only 44.4% full success over 108 tasks. Developer benchmarks do not establish security in all deployments.",
+      "whatItMeans": "For research automation, require artifact readback and external authorization, and reconcile uncertain writes before retrying. Evaluate full completion separately from partial progress.",
+      "streamTitle": "Computer-use agent separates task completion from model claims",
+      "streamSummary": "An open agent framework couples externally enforced permissions and evidence-based completion with reported computer-use benchmark results.",
+      "attribution": "Li, Pillai, Nayak et al. — arXiv (technical benchmark preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.29645",
+      "sourcePublishedAt": "2026-12-17",
+      "sourceKey": "https://arxiv.org/abs/2612.29645",
+      "sourceVerified": true,
+      "briefDate": "2026-12-21",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 5,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How well do language models reproduce survey answers when evaluated on unfamiliar respondents and questions?",
+      "whatTheyDid": "S2Bench evaluates 13 models across four respondent/question generalization settings using 15 survey families, 234 waves and nearly 400 million response triples.",
+      "whatTheyFound": "Best accuracy varied from 40% to 52% across settings. Population statistics improved accuracy while worsening distributional divergence; gains from model scaling tapered. Task-specific models deteriorated on unseen questions. These are survey-response benchmarks, not causal or behavioral validation.",
+      "whatItMeans": "For research evaluation, hold out both respondents and questions, assess distribution fidelity separately from accuracy, and do not substitute synthetic answers for observed human outcomes.",
+      "streamTitle": "Survey-grounded benchmark exposes limits of simulated responses",
+      "streamSummary": "A large survey-grounded benchmark reports limited response prediction and tradeoffs between accuracy and distributional fidelity.",
+      "attribution": "Li, Wang, Li et al. — arXiv (AI evaluation preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.30427",
+      "sourcePublishedAt": "2026-12-18",
+      "sourceKey": "https://arxiv.org/abs/2612.30427",
+      "sourceVerified": true,
+      "briefDate": "2026-12-21",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 6,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can practitioners build social simulations when they do not yet know which contextual factors matter?",
+      "whatTheyDid": "Researchers collaborated with emergency preparedness professionals for 28 months, iteratively developing and reviewing social simulations.",
+      "whatTheyFound": "Provisional runs surfaced assumptions and additional dependencies, including relationships, physical conditions, institutional procedures and historical knowledge. LLM agents made context easier to enact but incomplete specifications created additional grounding needs. The case does not demonstrate predictive validity.",
+      "whatItMeans": "Use iterative practitioner review to identify missing assumptions before calibration; maintain a record of contextual revisions and independently test the resulting model against observed outcomes.",
+      "streamTitle": "Provisional simulations expose missing context during model development",
+      "streamSummary": "A longitudinal collaboration describes recursive modeling as a way to discover consequential context in emergency preparedness simulations.",
+      "attribution": "Li, Monteiro, Das and Shirado — arXiv (longitudinal collaboration study, reported accepted at CHI 2027)",
+      "sourceUrl": "https://arxiv.org/abs/2612.30558",
+      "sourcePublishedAt": "2026-12-18",
+      "sourceKey": "https://arxiv.org/abs/2612.30558",
+      "sourceVerified": true,
+      "briefDate": "2026-12-21",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 7,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can inexpensive auxiliary measurements improve estimates when expert labels or survey responses are available only for a probability sample?",
+      "whatTheyDid": "The authors derive a generalized difference estimator for M-estimands under strongly Rayleigh sampling designs and fit a working prediction model to minimize design-based asymptotic variance. Simulations and real datasets illustrate the approach.",
+      "whatTheyFound": "The fitting criterion improved precision, especially with misspecified working models. The results rely on the known sampling design and asymptotic conditions; arbitrary convenience samples are not covered.",
+      "whatItMeans": "Test the estimator for research-corpus audits with probability-sampled human labels and auxiliary automated scores; report sampling design and uncertainty rather than treating machine labels as ground truth.",
+      "streamTitle": "Design-aware prediction improves precision in sampled-population estimates",
+      "streamSummary": "A design-based statistical method uses auxiliary predictions to improve precision without requiring the working model to be correct under its stated conditions.",
+      "attribution": "Sinai, Lei, Luo and Zheng — arXiv (statistical methodology preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.29917",
+      "sourcePublishedAt": "2026-12-18",
+      "sourceKey": "https://arxiv.org/abs/2612.29917",
+      "sourceVerified": true,
+      "briefDate": "2026-12-21",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 8,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can meta-analysts estimate missing means and standard deviations when studies report only quantiles?",
+      "whatTheyDid": "The authors fit candidate distributions using order-statistic likelihoods, quantify uncertainty with a refitting bootstrap and evaluate four simulations and 14 medical datasets.",
+      "whatTheyFound": "Five-number summaries generally provided more reliable reconstruction; no estimator dominated across all scenarios. Interval coverage was generally satisfactory for means at sample size 500 with five-number summaries. Estimates depend on the chosen distribution.",
+      "whatItMeans": "Test this method on skewed behavioral outcomes when primary studies omit means or standard deviations; propagate reconstruction uncertainty and compare results with alternative assumptions. Transfer remains untested.",
+      "streamTitle": "Quantile-based reconstruction supports evidence synthesis with incomplete reporting",
+      "streamSummary": "A likelihood framework reconstructs moments from reported quantiles with model-dependent uncertainty and no universally best estimator.",
+      "attribution": "Diao and Gamalo — arXiv (statistical methods preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.29603",
+      "sourcePublishedAt": "2026-12-17",
+      "sourceKey": "https://arxiv.org/abs/2612.29603",
+      "sourceVerified": true,
+      "briefDate": "2026-12-21",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 9,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can analysts inspect how local process differences propagate through organizational decision workflows?",
+      "whatTheyDid": "HumAInFlow provides a no-code environment for specifying and simulating socio-technical processes and comparing baseline runs with altered steps and candidate mitigations.",
+      "whatTheyFound": "The prototype supports inspection of intermediate results, routing and final outcomes. Its demonstration establishes functionality, not real-world fairness improvement or validated human behavior.",
+      "whatItMeans": "Pilot the tool on consented organizational workflow reviews to compare proposed procedural safeguards; validate assumptions and compare simulated results with actual process data.",
+      "streamTitle": "No-code process simulator supports fairness-oriented comparisons",
+      "streamSummary": "A no-code prototype makes process-level fairness scenarios and downstream outcome comparisons inspectable.",
+      "attribution": "Broccia, Lelii, Cirillo, Spagnolo and Ferrari — arXiv (software demonstration preprint; listed December 21)",
+      "sourceUrl": "https://arxiv.org/abs/2612.29467",
+      "sourcePublishedAt": "2026-10-29",
+      "sourceKey": "https://arxiv.org/abs/2612.29467",
+      "sourceVerified": true,
+      "briefDate": "2026-12-21",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    }
+  ]
+}
