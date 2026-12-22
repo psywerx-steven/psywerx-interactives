@@ -1,8 +1,170 @@
 {
   "schemaVersion": "psywerx-research-explorer-v1",
-  "generatedAt": "2026-12-21",
-  "totalItems": 985,
+  "generatedAt": "2026-12-22",
+  "totalItems": 994,
   "items": [
+    {
+      "itemId": "research-f5700a6ec6c35e09df52",
+      "streamTitle": "Prediction priorities can change the next experimental choice",
+      "streamSummary": "A formal and simulation study shows that outcome priorities can alter experimental selection and trade off prediction errors.",
+      "attribution": "Cooper and Velasquez — arXiv (causal experimental-design methods preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.35324",
+      "sourcePublishedAt": "2026-12-21",
+      "dateAdded": "2026-12-22",
+      "latestSeenBriefDate": "2026-12-22",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "When does changing the prediction objective alter the best experiment to run next?",
+      "whatTheyDid": "The authors derive a stability test for Gaussian responses on a known causal graph and evaluate simulated experimental menus and synthetic work orders.",
+      "whatTheyFound": "At equal priorities the test certified stability in 52 of 64 menus versus 33 for a margin test; altered priorities could reverse 45 choices. Goal-directed selection reduced error on requested outputs but increased average error across all outputs. These are simulated results.",
+      "whatItMeans": "Specify which behavioral outcomes a study must predict before selecting data collection or experimental designs; test robustness to alternative priorities and graph assumptions."
+    },
+    {
+      "itemId": "research-f34fc4df6f0ded28c4f7",
+      "streamTitle": "Phone reminders shortened use but did not prevent checking",
+      "streamSummary": "A small field study found shorter phone use during encounters without a reduction in checking occurrence.",
+      "attribution": "Meinhardt, Dragic, Lehle, Ppali and Rukzio — arXiv (field study, reported CHI 2027)",
+      "sourceUrl": "https://arxiv.org/abs/2612.35157",
+      "sourcePublishedAt": "2026-12-21",
+      "dateAdded": "2026-12-22",
+      "latestSeenBriefDate": "2026-12-22",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Can a phone-use reminder improve face-to-face interaction without eliminating phone checking?",
+      "whatTheyDid": "A two-week within-person field study of 20 participants used Bluetooth encounter detection and displayed reminders during phone use in the intervention condition.",
+      "whatTheyFound": "Bayesian analyses found no change in whether participants checked their phones, but a lower proportion of encounter time spent using them once checking began. Participants reported less distraction and greater conversational intimacy. The small study limits generalization.",
+      "whatItMeans": "Distinguish initiation, duration and interpersonal outcomes when assessing interruption-management interventions; test durability after reminders are removed."
+    },
+    {
+      "itemId": "research-f1c345bd812731ba5705",
+      "streamTitle": "Understanding evidence does not settle whether it applies personally",
+      "streamSummary": "A community study identifies the challenge of judging the applicability of aggregate evidence to individual households.",
+      "attribution": "Nakarmi, Du, Reddy et al. — arXiv (participatory qualitative study, reported accepted at CHI 2027)",
+      "sourceUrl": "https://arxiv.org/abs/2612.34618",
+      "sourcePublishedAt": "2026-12-21",
+      "dateAdded": "2026-12-22",
+      "latestSeenBriefDate": "2026-12-22",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "How do people judge whether aggregate scientific evidence applies to their own circumstances?",
+      "whatTheyDid": "A community collaboration in Newark surveyed 90 residents, held focus groups with seven and facilitated discussions with 17 other respondents using water-test data from 100 households.",
+      "whatTheyFound": "Participants accepted, challenged or withheld household-level conclusions from aggregate evidence. Practical responses were constrained by affordability, housing and infrastructure control. Qualitative findings do not establish intervention efficacy.",
+      "whatItMeans": "In public risk communication, explicitly distinguish the population covered by a finding from individuals to whom it may not apply; assess comprehension and feasible actions separately."
+    },
+    {
+      "itemId": "research-edfe1956444a7f087719",
+      "streamTitle": "Analytics agents can prioritize consequential clarification",
+      "streamSummary": "A prototype selects questions by comparing expected clarification benefits with interaction cost.",
+      "attribution": "Zhao, Xie, Gao et al. — arXiv (prototype evaluation, reported accepted at PacificVis 2027)",
+      "sourceUrl": "https://arxiv.org/abs/2612.34785",
+      "sourcePublishedAt": "2026-12-21",
+      "dateAdded": "2026-12-22",
+      "latestSeenBriefDate": "2026-12-22",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can an analytics agent clarify consequential ambiguity before executing a workflow?",
+      "whatTheyDid": "ClarifyVA generates alternative analysis plans and chooses questions using estimated clarification value relative to interaction cost. Evaluation included controlled tasks, cases and a user study.",
+      "whatTheyFound": "The authors report improved outcome accuracy and clarification quality, greater perceived alignment and lower workload. The abstract does not provide user-study sample size or effect sizes; general deployment reliability remains unestablished.",
+      "whatItMeans": "Test whether targeted clarification reduces incorrect estimands, transformations or chart choices in research workflows while tracking interruption cost."
+    },
+    {
+      "itemId": "research-891ce80b36f47444314d",
+      "streamTitle": "Multiple-imputation diagnostics reveal asymmetric uncertainty",
+      "streamSummary": "A statistical method checks the symmetric approximation used in conventional imputation pooling and offers an alternative.",
+      "attribution": "Phillips, Christodoulou and Steinsaltz — arXiv (statistical methodology preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.35262",
+      "sourcePublishedAt": "2026-12-21",
+      "dateAdded": "2026-12-22",
+      "latestSeenBriefDate": "2026-12-22",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "When is conventional pooling after multiple imputation inappropriate for asymmetric uncertainty?",
+      "whatTheyDid": "The authors derive posterior moment relationships, propose a diagnostic and approximate Bayesian pooling, and evaluate simulations and an applied dataset.",
+      "whatTheyFound": "Both methods generally achieved nominal two-sided coverage in simulations, but some one-sided intervals undercovered. In one application conventional pooling missed posterior asymmetry; the alternative may require more imputations.",
+      "whatItMeans": "For behavioral survey analyses with missing data, inspect posterior asymmetry before relying on symmetric intervals, especially for one-sided decisions. Transfer to specific behavioral datasets requires evaluation."
+    },
+    {
+      "itemId": "research-70a5484e9f0c4e2998ef",
+      "streamTitle": "Human auditory confidence tracked modeled sensory uncertainty",
+      "streamSummary": "Human judgments and probabilistic models converged across auditory tasks, conditional on model adequacy.",
+      "attribution": "Govindarajan, Alavilli and McDermott — Nature Human Behaviour (experimental and computational research)",
+      "sourceUrl": "https://doi.org/10.1038/s41562-026-02624-z",
+      "sourcePublishedAt": "2026-12-21",
+      "dateAdded": "2026-12-22",
+      "latestSeenBriefDate": "2026-12-22",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Do human confidence judgments reflect actual uncertainty in naturalistic sensory tasks?",
+      "whatTheyDid": "Researchers compared human auditory localization and pitch judgments, including confidence bets, with task-optimized probabilistic models.",
+      "whatTheyFound": "Confidence declined for stimuli producing more variable estimates. In one localization experiment model and human betting measures correlated at r=0.94 across conditions. The model's posterior is an approximation, not independently known ground truth.",
+      "whatItMeans": "Test confidence calibration separately from accuracy in auditory monitoring tasks; extension to complex operational judgments is untested."
+    },
+    {
+      "itemId": "research-0c37ab7b19d444492bc1",
+      "streamTitle": "Verification loops can help or harm downstream accuracy",
+      "streamSummary": "Formal results and exploratory benchmarks show that local repairs do not guarantee better final outputs.",
+      "attribution": "Pham, Sivvala, Verma and Sengupta — arXiv (formal analysis and exploratory benchmarks)",
+      "sourceUrl": "https://arxiv.org/abs/2612.35337",
+      "sourcePublishedAt": "2026-12-21",
+      "dateAdded": "2026-12-22",
+      "latestSeenBriefDate": "2026-12-22",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "When does adding verification and repair to an AI workflow actually improve final accuracy?",
+      "whatTheyDid": "The authors derived conditions for chains and directed acyclic workflows, checked central proofs with Lean and evaluated math and controlled tool-call tasks.",
+      "whatTheyFound": "Local repair can damage downstream correctness if dependencies or task mixtures violate assumptions. Four policies had equal observed accuracy in the exploratory GSM8K experiment; single-pass generation cost least. Formal guarantees require specified correctness and dependence assumptions.",
+      "whatItMeans": "Benchmark verification gates using final artifact correctness, repair-induced errors and cost; do not assume more review rounds improve reliability."
+    },
+    {
+      "itemId": "research-030dacfbfc84326e7c59",
+      "streamTitle": "Record-linkage audit software tests whether conclusions survive linkage errors",
+      "streamSummary": "An R package demonstrates that high matching precision can coexist with a reversed group contrast.",
+      "attribution": "Murat Sariyar — arXiv (research software and evaluation preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.35426",
+      "sourcePublishedAt": "2026-12-21",
+      "dateAdded": "2026-12-22",
+      "latestSeenBriefDate": "2026-12-22",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can researchers audit the effect of record-linkage errors on downstream statistical conclusions?",
+      "whatTheyDid": "The R package linkageaudit samples original records, including unmatched records, for independent verification and estimates intervals for fully verified cohort statistics.",
+      "whatTheyFound": "In 1,613 procurement awards, a rule with 99% match precision produced a negative group difference (-0.354 percentage points), versus +0.915 after verification. Sampling replays showed that unresolved outcomes could leave direction uncertain. Results are dataset-specific.",
+      "whatItMeans": "Pilot probability-sampled linkage audits for behavioral evidence databases, including unmatched records; assess downstream estimates rather than match precision alone."
+    },
+    {
+      "itemId": "research-cac5322a5416e6fbe800",
+      "streamTitle": "Finland distinguishes detected information activity from assessed impact",
+      "streamSummary": "An official monitoring summary identifies three campaigns without assessing a societal information-security impact.",
+      "attribution": "Finland National Emergency Supply Agency — official information-environment assessment summary",
+      "sourceUrl": "https://www.huoltovarmuuskeskus.fi/en/a/information-environment-overview-december-2026-situation-in-finlands-information-environment-remains-calm",
+      "sourcePublishedAt": "2026-12-16",
+      "dateAdded": "2026-12-22",
+      "latestSeenBriefDate": "2026-12-22",
+      "primaryCategory": "operations-strategy",
+      "categories": [
+        "operations-strategy"
+      ],
+      "questionAndWhy": "What does routine information-environment monitoring establish about detected activity and societal effects?",
+      "whatTheyDid": "Finland's National Emergency Supply Agency summarized its two-month review of coordinated inauthentic activity.",
+      "whatTheyFound": "Three campaigns were identified, but the agency assessed no impact on societal information security or security of supply. Detailed evidence is classified, so the public summary cannot independently establish absence of impact.",
+      "whatItMeans": "In defensive assessment, report detection and impact judgments separately, including confidence and gaps in available outcome evidence."
+    },
     {
       "itemId": "research-cc5185368f7820baee66",
       "streamTitle": "UNDP reorganizes crisis coordination around a Geneva hub",
@@ -18455,6 +18617,28 @@
     }
   ],
   "briefs": [
+    {
+      "briefDate": "2026-12-22",
+      "briefType": "daily",
+      "totalItems": 9,
+      "categoryCounts": {
+        "behavioral-science": 3,
+        "technology-modeling": 5,
+        "operations-strategy": 1,
+        "application-analysis": 0
+      },
+      "itemIds": [
+        "research-70a5484e9f0c4e2998ef",
+        "research-f34fc4df6f0ded28c4f7",
+        "research-f1c345bd812731ba5705",
+        "research-cac5322a5416e6fbe800",
+        "research-0c37ab7b19d444492bc1",
+        "research-edfe1956444a7f087719",
+        "research-f5700a6ec6c35e09df52",
+        "research-891ce80b36f47444314d",
+        "research-030dacfbfc84326e7c59"
+      ]
+    },
     {
       "briefDate": "2026-12-21",
       "briefType": "daily",
