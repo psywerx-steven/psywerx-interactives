@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "psywerx-research-items-v1",
+  "briefDate": "2026-12-23",
+  "briefType": "daily",
+  "items": [
+    {
+      "sourceItemNumber": 1,
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Why do people share information about others with AI assistants, and how do they understand responsibility for that information?",
+      "whatTheyDid": "A mixed-methods survey of 527 LLM users elicited accounts of specific disclosures using the critical incident technique.",
+      "whatTheyFound": "Participants described disclosures in personal, work and medical contexts, often emphasizing urgent practical or caregiving needs rather than privacy. They reported responsibility for others' privacy while much control remained with providers. Retrospective self-report limits inference about actual disclosure rates.",
+      "whatItMeans": "Evaluate privacy controls in research workflows using realistic consented tasks; distinguish a user's own data from third-party information and measure actual disclosure behavior separately from perceived responsibility.",
+      "streamTitle": "People disclose others' information while pursuing practical goals",
+      "streamSummary": "A 527-user survey identifies a gap between perceived responsibility and control over third-party information in AI interactions.",
+      "attribution": "Zhan, Kopecka, Sun and Such — arXiv (mixed-methods survey; reported CHI 2027)",
+      "sourceUrl": "https://arxiv.org/abs/2612.35786",
+      "sourcePublishedAt": "2026-12-21",
+      "sourceKey": "https://arxiv.org/abs/2612.35786",
+      "sourceVerified": true,
+      "briefDate": "2026-12-23",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 2,
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "What functions do permission requests serve beyond authorizing an AI agent's actions?",
+      "whatTheyDid": "Researchers analyzed 88,787 tasks and 1,142,417 tool calls from Claude Code sessions, including 47 developers who transitioned to automatic approval.",
+      "whatTheyFound": "Among 437 typed refusal explanations, 64% redirected work and 5% mentioned danger. Of the redirecting texts, 88% introduced new requirements; the next relevant action followed the guidance in 86% of cases. Refusal frequency fell after switching modes, without clear compensating increases in interruptions or plan feedback. Mode changes were observational.",
+      "whatItMeans": "Evaluate automated approvals on retained opportunities for human steering as well as blocked actions and completion rates; transfer from coding to other knowledge work remains untested.",
+      "streamTitle": "Permission prompts also help people specify work",
+      "streamSummary": "An analysis of real coding-agent sessions suggests that approvals provide opportunities to redirect work, not merely enforce safety.",
+      "attribution": "Chen, Zhu and Zheng — arXiv (observational working paper)",
+      "sourceUrl": "https://arxiv.org/abs/2612.36092",
+      "sourcePublishedAt": "2026-12-22",
+      "sourceKey": "https://arxiv.org/abs/2612.36092",
+      "sourceVerified": true,
+      "briefDate": "2026-12-23",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 3,
+      "primaryCategory": "operations-strategy",
+      "categories": [
+        "operations-strategy"
+      ],
+      "questionAndWhy": "How can government reduce organizational barriers to sharing cybersecurity incident and vulnerability information?",
+      "whatTheyDid": "The December 11 memorandum directs agencies to review enforcement policies, develop eligible remediation periods and conditional penalty relief within 60 days, and track implementation through interagency reviews.",
+      "whatTheyFound": "The directive specifies eligibility, remediation deadlines and verification, preserves mandatory reporting and excludes fraud, willful misconduct and specified serious threats. These are policy requirements rather than measured changes in disclosure or remediation.",
+      "whatItMeans": "For defensive organizational assessment, distinguish reporting frequency, time to disclosure, verified remediation and incident severity. More reports may reflect improved disclosure rather than worsening security.",
+      "streamTitle": "Cybersecurity directive addresses incentives to disclose incidents",
+      "streamSummary": "A federal directive calls for conditional regulatory relief and documented remediation to encourage good-faith reporting; effects are not yet established.",
+      "attribution": "White House — NSPM-19 (official presidential memorandum)",
+      "sourceUrl": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/",
+      "sourcePublishedAt": "2026-12-11",
+      "sourceKey": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19",
+      "sourceVerified": true,
+      "briefDate": "2026-12-23",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 4,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can the origins of ideas and wording in AI-assisted writing be recovered more reliably from the dialogue than from the finished document?",
+      "whatTheyDid": "Researchers compared an LLM attribution method and a recursive dialogue-tracing algorithm (DART) using 6,316 expert-labeled sentences from 71 public co-writing sessions.",
+      "whatTheyFound": "Both methods generally outperformed approaches using only the finished artifact. The evaluation depends on annotated sessions and contribution definitions; it does not establish universal authorship detection.",
+      "whatItMeans": "Retain revision histories in consented research-writing workflows and test attribution against independently coded examples. Do not infer authorship from final prose alone.",
+      "streamTitle": "Dialogue histories improve human–AI contribution attribution",
+      "streamSummary": "Two methods using conversation histories generally outperform final-text-only attribution on an expert-annotated co-writing dataset.",
+      "attribution": "Park, Conati, Yoon and Shwartz — arXiv (technical evaluation; IUI 2027)",
+      "sourceUrl": "https://arxiv.org/abs/2612.36315",
+      "sourcePublishedAt": "2026-12-22",
+      "sourceKey": "https://arxiv.org/abs/2612.36315",
+      "sourceVerified": true,
+      "briefDate": "2026-12-23",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 5,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can agent training better identify which decisions contributed to failure in a long sequence of actions?",
+      "whatTheyDid": "FocalRL locates important errors, samples alternative continuations from the preceding state, scores them with repair criteria and combines local and full-trajectory training signals.",
+      "whatTheyFound": "The authors report gains over GRPO and most comparators at equal rollout budgets on search and coding benchmarks. Their Qwen3.5-9B-based agent reached 57.9% BrowseComp accuracy. These are benchmark results, not demonstrated autonomous research reliability.",
+      "whatItMeans": "Evaluate whether targeted repair training improves end-to-end evidence retrieval and citation checks in research agents, including recovery from earlier errors.",
+      "streamTitle": "Targeted credit assignment improves long-horizon agent training",
+      "streamSummary": "FocalRL trains on localized repairs as well as complete trajectories; a 9B-based research agent achieved 57.9% on BrowseComp.",
+      "attribution": "Fan, Tang, Huang et al. — arXiv (technical benchmark; reported ICLR 2027 acceptance)",
+      "sourceUrl": "https://arxiv.org/abs/2612.37570",
+      "sourcePublishedAt": "2026-12-22",
+      "sourceKey": "https://arxiv.org/abs/2612.37570",
+      "sourceVerified": true,
+      "briefDate": "2026-12-23",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 6,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "When can published population summaries support transporting an intervention effect to a different population?",
+      "whatTheyDid": "The authors characterize outcome-effect functions for which matching reported covariate moments suffices, and construct a numerical counterexample involving three population reconstruction approaches.",
+      "whatTheyFound": "All three reconstructions produced effects of the wrong sign in the example despite a correctly specified outcome model and approximately correct means, deviations and correlations. One reconstruction even had correct marginal distributions. This is a constructed example rather than empirical prevalence evidence.",
+      "whatItMeans": "When transporting behavioral intervention estimates, test sensitivity to alternative joint covariate distributions, not just demographic means. Application beyond the methodological example is untested.",
+      "streamTitle": "Matching population summaries can still reverse estimated effects",
+      "streamSummary": "A mathematical analysis shows that reconstructing target populations from aggregate covariates can introduce errors even with a correct outcome model.",
+      "attribution": "Esser and Saure — arXiv (statistical methodology preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.36680",
+      "sourcePublishedAt": "2026-12-22",
+      "sourceKey": "https://arxiv.org/abs/2612.36680",
+      "sourceVerified": true,
+      "briefDate": "2026-12-23",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 7,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can adaptive allocation favor promising interventions without inflating false-positive rates?",
+      "whatTheyDid": "For two-arm designs with normally distributed outcomes and unknown variances, the authors compare allocation-probability, conditional randomization and Welch tests, then optimize allocation under power and error constraints.",
+      "whatTheyFound": "Welch tests failed to control false positives in the evaluated settings; pointwise calibration could also fail under null-mean misspecification. A certificate provided finite-sample error control with specified confidence at the planning variance across a null-mean interval. The preferred design depended on the width of that interval.",
+      "whatItMeans": "Test these methods when planning adaptive behavioral experiments with continuous outcomes and predefined error tolerances. Transfer from clinical trial design requires checking distributional and variance assumptions.",
+      "streamTitle": "Adaptive experiments need calibrated inference",
+      "streamSummary": "A two-arm adaptive randomization method compares certified allocation-probability tests with randomization tests under uncertainty about the null mean.",
+      "attribution": "Besendorfer, Villar and Jaki — arXiv (statistical design methods preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.36611",
+      "sourcePublishedAt": "2026-12-22",
+      "sourceKey": "https://arxiv.org/abs/2612.36611",
+      "sourceVerified": true,
+      "briefDate": "2026-12-23",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    },
+    {
+      "sourceItemNumber": 8,
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Does the advertised field of view of a VR headset correspond to what users actually see during experiments?",
+      "whatTheyDid": "Twenty-four participants compared manual adjustment and perimetry on a Quest Pro; eight returning participants were tested on a Vive Pro Eye and across headset fittings.",
+      "whatTheyFound": "Visible angular extent varied between participants and decreased with gaze toward display edges. Manual adjustment was faster and agreed within two degrees on average across bearings. The follow-up found similar gaze effects and fitting variation. Only two headset types were tested.",
+      "whatItMeans": "For immersive behavioral training and visual-search experiments, measure effective visibility and record gaze and fit before interpreting peripheral target detection as an attentional effect.",
+      "streamTitle": "Effective VR field of view varies with gaze and headset fitting",
+      "streamSummary": "Two measurement studies find that nominal headset specifications do not fully describe the scene visible to participants.",
+      "attribution": "Hu, Lee and Gellersen — arXiv (VR measurement study preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.35752",
+      "sourcePublishedAt": "2026-12-21",
+      "sourceKey": "https://arxiv.org/abs/2612.35752",
+      "sourceVerified": true,
+      "briefDate": "2026-12-23",
+      "briefType": "daily",
+      "streamDecision": "publish"
+    }
+  ]
+}
