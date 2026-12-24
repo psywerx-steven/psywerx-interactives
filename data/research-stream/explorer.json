@@ -1,8 +1,152 @@
 {
   "schemaVersion": "psywerx-research-explorer-v1",
-  "generatedAt": "2026-12-23",
-  "totalItems": 1002,
+  "generatedAt": "2026-12-24",
+  "totalItems": 1010,
   "items": [
+    {
+      "itemId": "research-e94dfce844ace9871680",
+      "streamTitle": "Persona prompting offers mixed evaluation benefits",
+      "streamSummary": "Across 27 datasets, persona prompts and rating histories show task-dependent benefits and limitations.",
+      "attribution": "Zhong, Fogarty and Wobbrock — arXiv (evaluation preprint; CHI 2027)",
+      "sourceUrl": "https://arxiv.org/abs/2612.39256",
+      "sourcePublishedAt": "2026-12-23",
+      "dateAdded": "2026-12-24",
+      "latestSeenBriefDate": "2026-12-24",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "When do language-model personas add value to human-centered evaluation?",
+      "whatTheyDid": "The authors analyzed 27 open datasets to compare persona prompts, individual rating histories and approaches to estimating group opinion distributions.",
+      "whatTheyFound": "Personas sometimes identified user-specific issues but increased false positives. Rating histories improved prediction accuracy without improving item ranking alignment; multiple persona prompts offered little extra predictive value over one prompt. The tasks were structured and do not establish general human simulation validity.",
+      "whatItMeans": "Benchmark synthetic evaluation against observed human ratings and report false positives and rank agreement separately; do not treat multiple simulated personas as independent human respondents."
+    },
+    {
+      "itemId": "research-e10af1e5ce1eb6434a76",
+      "streamTitle": "ResearchTree measures the gap between isolated and integrated reasoning",
+      "streamSummary": "A benchmark of ten models on 40 papers finds that strong atomic-step performance does not ensure whole-paper reconstruction.",
+      "attribution": "Zhang, Ding, Wang et al. — arXiv (research capability benchmark preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.39702",
+      "sourcePublishedAt": "2026-12-23",
+      "dateAdded": "2026-12-24",
+      "latestSeenBriefDate": "2026-12-24",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How much of a complex research derivation can a language model reconstruct without decomposition?",
+      "whatTheyDid": "ResearchTree converts 40 theoretical papers into nested problems and independently evaluates ten models against paper-derived solutions; the released dataset includes 2,065 problems.",
+      "whatTheyFound": "Strong models solved nearly all atomic steps but recovered substantially less at whole-paper scale. Estimated research horizons ranged from under one to about 30 steps; omissions accounted for most lost whole-paper score according to the judge. Results depend on the paper set and scoring method.",
+      "whatItMeans": "Evaluate research agents at both component and integrated-output levels, explicitly checking omitted reasoning and evidence; reconstruction of known results is not original discovery."
+    },
+    {
+      "itemId": "research-d8e1f9ad18202b057ee7",
+      "streamTitle": "Cross-fitting does not fully capture nuisance uncertainty",
+      "streamSummary": "Theoretical and simulation results identify uncertainty problems in two-stage causal estimation and propose a variance correction.",
+      "attribution": "Wu, Miles and Antonelli — arXiv (statistical methodology preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.39181",
+      "sourcePublishedAt": "2026-12-23",
+      "dateAdded": "2026-12-24",
+      "latestSeenBriefDate": "2026-12-24",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "When do estimated nuisance functions make causal-effect uncertainty estimates unreliable?",
+      "whatTheyDid": "The authors derive variance estimators for two-stage semiparametric methods and study cross-fitting, including average treatment effect estimation, through theory and simulation.",
+      "whatTheyFound": "The proposed method is conservative in finite samples and asymptotically consistent under its conditions. Cross-fitting only partially captures nuisance uncertainty and can produce over- or underestimated uncertainty. Results depend on the assumed sampling and estimation conditions.",
+      "whatItMeans": "When using double machine learning for behavioral intervention evaluation, examine uncertainty from fitted propensity and outcome models rather than assuming cross-fitting resolves it."
+    },
+    {
+      "itemId": "research-bef59dc24436bffbe3b0",
+      "streamTitle": "Structured AI argumentation elicited more evaluative reasoning",
+      "streamSummary": "A small controlled educational study reports more critical-thinking moves and incorporation of opposing perspectives.",
+      "attribution": "Wang, Forte, Wettstein et al. — arXiv (controlled educational study preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.39477",
+      "sourcePublishedAt": "2026-12-23",
+      "dateAdded": "2026-12-24",
+      "latestSeenBriefDate": "2026-12-24",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Can structured argumentation with an AI counterpart improve students' critical-thinking practice?",
+      "whatTheyDid": "After three stages of user-centered design, the authors compared ArgueSpark-supported and peer-only groups in a controlled study of 41 participants, analyzing dialogues, written arguments and feedback.",
+      "whatTheyFound": "The AI-supported groups exhibited more evaluative reasoning and challenging or disagreeing moves, and incorporated more opposing perspectives in written arguments. The small study does not establish durable or broadly transferable critical-thinking gains.",
+      "whatItMeans": "Pilot structured debate in practitioner education using independently scored arguments and delayed, unaided reasoning tasks; separate immediate dialogue behavior from retained skill."
+    },
+    {
+      "itemId": "research-65c7f33d22b235c22761",
+      "streamTitle": "Selective synthetic labeling can improve statistical efficiency",
+      "streamSummary": "A formal allocation method prioritizes informative AI labels under budget constraints while retaining gold-standard observations.",
+      "attribution": "Shan, Dai and Zhao — arXiv (statistical methodology preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.39758",
+      "sourcePublishedAt": "2026-12-23",
+      "dateAdded": "2026-12-24",
+      "latestSeenBriefDate": "2026-12-24",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How should researchers allocate a limited AI-labeling budget when verified human labels are scarce?",
+      "whatTheyDid": "The authors derive an efficient estimator combining verified labels and selectively queried synthetic labels, then optimize query allocation and demonstrate it in simulations and a remote-sensing application.",
+      "whatTheyFound": "Under their assumptions, the allocation rule attains the optimal semiparametric efficiency bound; querying a small fraction of unlabeled observations often recovered most of the potential gain. No behavioral corpus was evaluated.",
+      "whatItMeans": "Test the allocation rule on a probability-sampled behavioral literature audit to reduce labeling cost while preserving uncertainty estimates. Transfer to text coding is untested; retain independently verified labels."
+    },
+    {
+      "itemId": "research-16ed9643f24123906618",
+      "streamTitle": "Group bias differs between seeking and using information",
+      "streamSummary": "Four experiments distinguish initial source selection from subsequent exploration and weighting of social evidence.",
+      "attribution": "Sultan, Gradassi, Slagter et al. — Communications Psychology (preregistered incentivized experiments)",
+      "sourceUrl": "https://doi.org/10.1038/s44271-026-00589-3",
+      "sourcePublishedAt": "2026-12-23",
+      "dateAdded": "2026-12-24",
+      "latestSeenBriefDate": "2026-12-24",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Where does group identity affect the process of seeking and using social information?",
+      "whatTheyDid": "Four preregistered studies (N=100, 196, 200 and 221) used risky-choice and 2020 US election prediction tasks with incentives and varied information sources or favorability.",
+      "whatTheyFound": "When partisan identity was salient, participants preferentially started searching within their group, but subsequent sampling was balanced. They nevertheless weighted ingroup and preferred-outcome information more; the interaction between those two effects was not credible. The tasks do not establish population-wide media behavior.",
+      "whatItMeans": "For nonpartisan analytical training, measure source selection, breadth of search and evidence weighting separately; test whether balanced exposure improves judgment rather than assuming it does."
+    },
+    {
+      "itemId": "research-2618cbf7be39ba3ff202",
+      "streamTitle": "CPU-only PDF tagging trades some accuracy for speed",
+      "streamSummary": "A document benchmark reports fast, inexpensive structure tagging with weaker external table performance.",
+      "attribution": "Benjamin C. Liu — arXiv (document accessibility tool benchmark preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.38002",
+      "sourcePublishedAt": "2026-12-22",
+      "dateAdded": "2026-12-24",
+      "latestSeenBriefDate": "2026-12-24",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can a non-AI PDF-tagging tool make public information more accessible at lower computational cost?",
+      "whatTheyDid": "A geometry-based CPU-only tool was compared with 15 alternatives on 167 government documents (90 synthetic and 77 real), with an additional 50-document external test.",
+      "whatTheyFound": "The tool scored 93.1 versus 98.5 for the top vision-language model and processed digital pages in a median 0.006 seconds. Its external score was 88.3 versus 92.5–93.9 for leading parsers, mainly due to table errors. Benchmark scores do not establish actual reader accessibility or legal compliance.",
+      "whatItMeans": "Pilot inexpensive structural tagging for public research archives, with table review and screen-reader usability testing before claiming accessibility improvements."
+    },
+    {
+      "itemId": "research-8fc49319914b124f9a4f",
+      "streamTitle": "NATO wargame report illustrates information-environment uncertainty",
+      "streamSummary": "A report on 2024 crisis games describes simulated information effects and emphasizes reassessment; real-world effects are not established.",
+      "attribution": "Dobias, Eliot, Havel, Mangat and Melichar — NATO Defense College, NDC Outlook 14-2026 (wargame report summary)",
+      "sourceUrl": "https://www.ndc.nato.int/narrative-warfare-lessons-on-information-operations-from-natos-2024-wargame",
+      "sourcePublishedAt": "2026-12-21",
+      "dateAdded": "2026-12-24",
+      "latestSeenBriefDate": "2026-12-24",
+      "primaryCategory": "operations-strategy",
+      "categories": [
+        "operations-strategy"
+      ],
+      "questionAndWhy": "What can crisis wargames reveal about the information environment and the consequences of narrative assumptions?",
+      "whatTheyDid": "The authors summarized a series of 2024 games simulating an international crisis followed by limited conventional conflict.",
+      "whatTheyFound": "The report describes simulated societal polarization and impeded military movement associated with information operations in the scenario. These are game outcomes contingent on rules and adjudication, not observed population effects or validated causal estimates.",
+      "whatItMeans": "For defensive exercise evaluation, document assumptions behind simulated public responses, uncertainty and unintended effects; distinguish player decisions from adjudicated societal outcomes."
+    },
     {
       "itemId": "research-f1735d602c73afdeb53f",
       "streamTitle": "Adaptive experiments need calibrated inference",
@@ -18761,6 +18905,27 @@
     }
   ],
   "briefs": [
+    {
+      "briefDate": "2026-12-24",
+      "briefType": "daily",
+      "totalItems": 8,
+      "categoryCounts": {
+        "behavioral-science": 2,
+        "technology-modeling": 5,
+        "operations-strategy": 1,
+        "application-analysis": 0
+      },
+      "itemIds": [
+        "research-16ed9643f24123906618",
+        "research-bef59dc24436bffbe3b0",
+        "research-8fc49319914b124f9a4f",
+        "research-e94dfce844ace9871680",
+        "research-e10af1e5ce1eb6434a76",
+        "research-65c7f33d22b235c22761",
+        "research-d8e1f9ad18202b057ee7",
+        "research-2618cbf7be39ba3ff202"
+      ]
+    },
     {
       "briefDate": "2026-12-23",
       "briefType": "daily",
