@@ -1,8 +1,170 @@
 {
   "schemaVersion": "psywerx-research-explorer-v1",
-  "generatedAt": "2026-12-24",
-  "totalItems": 1010,
+  "generatedAt": "2026-12-25",
+  "totalItems": 1019,
   "items": [
+    {
+      "itemId": "research-d47c29ce34b4fc8248d2",
+      "streamTitle": "Persistent claim trees support research across agent sessions",
+      "streamSummary": "Ramulus maintains research claims across campaigns and reports two checked proofs of a longstanding mathematical problem.",
+      "attribution": "Mo, Cheng and Ding — arXiv (technical research-system preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.41435",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-25",
+      "latestSeenBriefDate": "2026-12-25",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can research agents sustain a line of inquiry beyond a single context window?",
+      "whatTheyDid": "Ramulus stores claims in a program-managed tree across agent campaigns. The authors tested mathematical research and research-question generation.",
+      "whatTheyFound": "The system produced two proofs of the exact worst-case stretch factor of planar Delaunay triangulations; authors report checking both and verifying numerical steps with interval arithmetic. The demonstrations do not establish general autonomous research reliability.",
+      "whatItMeans": "Test persistent claim trees in evidence synthesis, recording unresolved claims, supporting evidence and verification status; transfer from formal mathematics is untested."
+    },
+    {
+      "itemId": "research-cd4a55666748071d5aec",
+      "streamTitle": "Retrieving memory only after failure can limit damage",
+      "streamSummary": "An offline coding-agent study examines bounded retries using stored records and independent tests.",
+      "attribution": "Iscan — arXiv (technical evaluation and formal analysis preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.41406",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-25",
+      "latestSeenBriefDate": "2026-12-25",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "When should a coding agent consult stored solutions rather than risk degrading successful work?",
+      "whatTheyDid": "The proposed rule tries without memory first and uses a record only after failed tests. Offline evaluations used two small models, 274 faulty MBPP+ functions and 108 HumanEvalFix functions.",
+      "whatTheyFound": "Constructed repair records helped the larger model; fault descriptions did not significantly help the smaller one. Replayed streams showed lower worst-case losses with a budget. Guarantees depend on correct assessments, bounded harm and independent issues.",
+      "whatItMeans": "Test memory-assisted retries on research extraction tasks with independent acceptance checks; preserve successful outputs and track errors from misleading records. Transfer is untested."
+    },
+    {
+      "itemId": "research-b9e70f0a268a4710813b",
+      "streamTitle": "Gaze switching distinguished reliance but did not reliably predict it",
+      "streamSummary": "An eye-tracking study finds a concurrent behavioral indicator but limited early prediction of AI over-reliance.",
+      "attribution": "Liu, Xie, Wang et al. — arXiv (eye-tracking study; reported CHI 2027)",
+      "sourceUrl": "https://arxiv.org/abs/2612.40848",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-25",
+      "latestSeenBriefDate": "2026-12-25",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Can eye movements reveal when people rely too much on AI guidance?",
+      "whatTheyDid": "Thirty-six participants completed drink preparation and shelf assembly tasks using smart glasses; researchers analyzed gaze and tested an offline classifier.",
+      "whatTheyFound": "Switching gaze between suggested and correct objects distinguished appropriate rejection from over-reliance. Early gaze features alone predicted near chance and did not significantly improve prediction when added to context and prior reliance.",
+      "whatItMeans": "Evaluate behavioral indicators against prospective prediction baselines before using them to trigger assistance in training; the two tasks do not establish operational transfer."
+    },
+    {
+      "itemId": "research-7a2554888b2d8ab69822",
+      "streamTitle": "Graphical models can borrow information edge by edge",
+      "streamSummary": "A local transfer method selects compatible auxiliary evidence separately for each conditional-dependence relationship.",
+      "attribution": "Yang, Zhu and Ren — arXiv (graphical-model methodology preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.40557",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-25",
+      "latestSeenBriefDate": "2026-12-25",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can a sparse target network borrow information without assuming that entire auxiliary networks are similar?",
+      "whatTheyDid": "The authors develop edge-specific transfer penalties for Gaussian graphical models and illustrate them using single-cell subgroups.",
+      "whatTheyFound": "Under regularity conditions, the method has a local solution whose element-level error adapts to the better of transfer and target-only rates. The application identified connectivity differences; the method does not identify causal edges.",
+      "whatItMeans": "Test edge-specific borrowing across behavioral survey populations rather than pooling whole networks; assess held-out stability and avoid interpreting conditional dependence as causation. Transfer is untested."
+    },
+    {
+      "itemId": "research-6f5fd12fcd77a57345a6",
+      "streamTitle": "Critical questions improve evaluation but are hard to learn",
+      "streamSummary": "A 201-person experiment finds better argument assessment with critical questions but little independent skill acquisition.",
+      "attribution": "Calvo Figueras, Ruiz-Dolz, Seyfried and Agerri — arXiv (experimental preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.41090",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-25",
+      "latestSeenBriefDate": "2026-12-25",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Can critical questions improve argument evaluation without replacing human judgment?",
+      "whatTheyDid": "A three-phase experiment with 201 participants examined argument-strength ratings and independent generation of critical questions.",
+      "whatTheyFound": "Both self-generated and system-suggested critical questions improved assessment. Only 38.13% of initial participant questions were critical; exposure to suggestions produced no clear improvement in independent question generation. Small gains appeared among more educated participants.",
+      "whatItMeans": "For practitioner education, distinguish assisted assessment from unaided skill retention and test delayed performance without prompts."
+    },
+    {
+      "itemId": "research-3bb53b5e87ef878cb4e2",
+      "streamTitle": "Sense of control depends on more than the number of choices",
+      "streamSummary": "Three experiments distinguish action availability, certainty and possibility as contributors to perceived control.",
+      "attribution": "Modirshanechi, Dayan and Schulz — Nature Human Behaviour (theory and experiments)",
+      "sourceUrl": "https://doi.org/10.1038/s41562-026-02650-x",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-25",
+      "latestSeenBriefDate": "2026-12-25",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "What makes people feel prepared to handle future demands?",
+      "whatTheyDid": "The authors formalized controllability and tested it in three room-selection experiments, including a preregistered explicit-control experiment with 174 participants.",
+      "whatTheyFound": "The model best explained choices for nearly 80% of participants in the third experiment. Preferences for certainty versus possibility differed between individuals and were not consistently associated with trait measures of control or uncertainty intolerance. The tasks were simplified.",
+      "whatItMeans": "In decision-training research, measure perceived control alongside actual options and outcome predictability; test whether the model generalizes to realistic scenarios."
+    },
+    {
+      "itemId": "research-331a9c70ade7001c1649",
+      "streamTitle": "Baseline text can help quantify treatment-effect uncertainty",
+      "streamSummary": "A conformal inference framework uses text to model missing outcomes and prognosis in randomized trials.",
+      "attribution": "Lyu, Liu, Li and Wang — arXiv (causal inference methods preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.41200",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-25",
+      "latestSeenBriefDate": "2026-12-25",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can written baseline responses improve individual treatment-effect prediction intervals when trial outcomes are missing?",
+      "whatTheyDid": "The authors use text embeddings or model predictions in missingness and outcome models, derive coverage bounds, and evaluate simulations and three randomized trials.",
+      "whatTheyFound": "Text improved simulated coverage when predictive of missingness and shortened intervals when prognostic, particularly in larger trials. Coverage guarantees require stated missingness or location-shift assumptions and are marginal, not individual guarantees.",
+      "whatItMeans": "Test whether consented baseline explanations improve uncertainty estimates in behavioral trials with attrition; compare against structured covariates and check missingness assumptions."
+    },
+    {
+      "itemId": "research-19872f87653f2fcf8be0",
+      "streamTitle": "A framework distinguishes how charts communicate causal claims",
+      "streamSummary": "Qualitative analysis identifies argument components and their visual or textual representation in social-media charts.",
+      "attribution": "Chen, Ciuccarelli and Bertini — arXiv (visualization design study; reported CHI 2027)",
+      "sourceUrl": "https://arxiv.org/abs/2612.40059",
+      "sourcePublishedAt": "2026-12-23",
+      "dateAdded": "2026-12-25",
+      "latestSeenBriefDate": "2026-12-25",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How do chart interfaces communicate causal claims, whether justified or not?",
+      "whatTheyDid": "Researchers qualitatively coded Twitter posts containing causal charts, developed a descriptive framework and applied it to real-world examples.",
+      "whatTheyFound": "The framework distinguishes argument elements and the graphical and textual devices used to express them. This establishes a classification approach, not measured effects on reader comprehension.",
+      "whatItMeans": "Use the coding framework to audit research dashboards for implied causal claims and missing warrants; test reader interpretations before adopting new chart designs."
+    },
+    {
+      "itemId": "research-45d8b831a1536816becd",
+      "streamTitle": "EU blueprint organizes defensive information-integrity capabilities",
+      "streamSummary": "A policy blueprint identifies six areas for coordinated preparation and response; outcomes remain unmeasured.",
+      "attribution": "European Commission and EU High Representative — official announcement",
+      "sourceUrl": "https://ec.europa.eu/commission/presscorner/detail/en/ip_26_2822",
+      "sourcePublishedAt": "2026-12-14",
+      "dateAdded": "2026-12-25",
+      "latestSeenBriefDate": "2026-12-25",
+      "primaryCategory": "operations-strategy",
+      "categories": [
+        "operations-strategy"
+      ],
+      "questionAndWhy": "How can institutions coordinate defenses against foreign information manipulation beyond individual incidents?",
+      "whatTheyDid": "The Commission and High Representative published a blueprint on December 14 proposing measures across organizational arrangements, situational awareness, communication, resilience, disruption and international cooperation.",
+      "whatTheyFound": "The announcement documents a proposed coordinated approach, not demonstrated effectiveness or adoption across member states.",
+      "whatItMeans": "For defensive preparedness assessments, distinguish capacity-building milestones from verified coordination performance and independently measured information-integrity outcomes."
+    },
     {
       "itemId": "research-e94dfce844ace9871680",
       "streamTitle": "Persona prompting offers mixed evaluation benefits",
@@ -18905,6 +19067,28 @@
     }
   ],
   "briefs": [
+    {
+      "briefDate": "2026-12-25",
+      "briefType": "daily",
+      "totalItems": 9,
+      "categoryCounts": {
+        "behavioral-science": 3,
+        "technology-modeling": 5,
+        "operations-strategy": 1,
+        "application-analysis": 0
+      },
+      "itemIds": [
+        "research-3bb53b5e87ef878cb4e2",
+        "research-6f5fd12fcd77a57345a6",
+        "research-b9e70f0a268a4710813b",
+        "research-45d8b831a1536816becd",
+        "research-d47c29ce34b4fc8248d2",
+        "research-cd4a55666748071d5aec",
+        "research-331a9c70ade7001c1649",
+        "research-7a2554888b2d8ab69822",
+        "research-19872f87653f2fcf8be0"
+      ]
+    },
     {
       "briefDate": "2026-12-24",
       "briefType": "daily",
