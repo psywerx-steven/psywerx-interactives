@@ -1,8 +1,170 @@
 {
   "schemaVersion": "psywerx-research-explorer-v1",
-  "generatedAt": "2026-12-25",
-  "totalItems": 1019,
+  "generatedAt": "2026-12-26",
+  "totalItems": 1028,
   "items": [
+    {
+      "itemId": "research-1e648df4e24e1ef4b052",
+      "streamTitle": "Feedback expectations change acceptance of human and AI evaluations",
+      "streamSummary": "Experiments find a human-source advantage for unexpectedly negative feedback, with mixed findings for expected feedback.",
+      "attribution": "Yang, Shen, Zhong and Yu — Behavioral Sciences (experiments)",
+      "sourceUrl": "https://doi.org/10.3390/bs0004688021",
+      "sourcePublishedAt": "2026-12-25",
+      "dateAdded": "2026-12-26",
+      "latestSeenBriefDate": "2026-12-26",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "What makes employees accept or reject unfavorable performance feedback?",
+      "whatTheyDid": "Three experiments with 301 and 481 Chinese employees and 280 MBA students varied feedback source and whether the assessment met expectations; a 160-person pre-study examined preferences.",
+      "whatTheyFound": "Human feedback was better accepted when evaluations fell below expectations. For expected feedback, two studies found no source difference and one favored AI. Embarrassment and perceived communication ease were implicated; simulated appraisals and self-report limit generalization.",
+      "whatItMeans": "Test whether access to a human explanation improves understanding and perceived fairness in actual workplace feedback; measure subsequent performance separately."
+    },
+    {
+      "itemId": "research-d75f62bd54fddff094b4",
+      "streamTitle": "Argument graphs expose both model knowledge and consolidation errors",
+      "streamSummary": "Recursive elicitation produces large argument graphs, but preliminary human evaluation identifies representation errors.",
+      "attribution": "Diller, Gaggl, Hu et al. — arXiv (technical evaluation preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.41160",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-26",
+      "latestSeenBriefDate": "2026-12-26",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How much argumentative knowledge can be extracted from a language model in structured form?",
+      "whatTheyDid": "A pipeline recursively elicited arguments and counterarguments for four questions with Llama-3.3-70B-Instruct, grouping paraphrases and representing opposition as graph edges.",
+      "whatTheyFound": "Each question yielded roughly 47,300–57,700 argument clusters. Preliminary human review of one topic found generally well-formed arguments but problems with paraphrase consolidation and preserving opposition relations. Graph size is not evidence of truth or human prevalence.",
+      "whatItMeans": "Use such graphs to organize candidate arguments for evidence review, retaining source verification and human checks of semantic equivalence and graph relations."
+    },
+    {
+      "itemId": "research-9d60b639c1deb41d0690",
+      "streamTitle": "Open EEG dataset distinguishes imagined from executed communication tasks",
+      "streamSummary": "A structured dataset provides recordings and validation metadata for cross-script symbolic-processing and communication-interface research.",
+      "attribution": "Huang, Liu, Li and Jin — arXiv (dataset descriptor preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.40432",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-26",
+      "latestSeenBriefDate": "2026-12-26",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can a common EEG dataset support comparisons of imagined and executed symbolic communication?",
+      "whatTheyDid": "Thirty right-handed native Chinese-speaking adults imagined or performed writing and vocalization of four Chinese strokes and four English letters; 128-channel recordings cover 15,360 task events.",
+      "whatTheyFound": "The public dataset contains 32 labeled conditions and multiple preprocessing derivatives; the authors checked label integrity and held-out decoding across nine task definitions. The constrained tasks and sample do not establish general thought decoding.",
+      "whatItMeans": "Use this consented dataset to compare preprocessing and subject-independent decoding methods for communication research; do not treat laboratory labels as unrestricted access to thoughts."
+    },
+    {
+      "itemId": "research-970ac907b26121414d15",
+      "streamTitle": "Aggregate audit performance can conceal neglected error types",
+      "streamSummary": "A technical evaluation finds that score-based audits can underdetect particular violations despite good aggregate recall.",
+      "attribution": "Aymen Fakhreddine — arXiv (agent oversight evaluation preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.41276",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-26",
+      "latestSeenBriefDate": "2026-12-26",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can a limited human audit budget overlook particular types of agent violations?",
+      "whatTheyDid": "The author evaluated two monitors across three agent environments, two worker models and 10,800 labeled decisions, comparing ranking, random sampling and robust allocation.",
+      "whatTheyFound": "Approximate score ranking detected one overlooked violation type less frequently than random audits at every tested budget. Robust allocation recovered that type in pooled tests, but significantly beat the best mixed policy only under severe neglect. Results depend on calibration labels and tested environments.",
+      "whatItMeans": "Audit research agents by error type as well as aggregate recall; reserve a random sample to detect failures that automated monitors miss."
+    },
+    {
+      "itemId": "research-9461bbf74bf35793ba88",
+      "streamTitle": "Prediction interval coverage can degrade under population shift",
+      "streamSummary": "A conformal prediction benchmark finds no consistently effective approach in difficult high-dimensional or low-overlap settings.",
+      "attribution": "Zhao, Wang, Lu et al. — arXiv (statistical benchmark preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.40461",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-26",
+      "latestSeenBriefDate": "2026-12-26",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How reliable are conformal prediction intervals when the target population differs from the calibration population?",
+      "whatTheyDid": "Researchers compared seven named approaches plus standard split conformal prediction across seven simulated settings and one real dataset using ridge predictors and absolute residuals.",
+      "whatTheyFound": "In low dimensions, correctly specified weighting and entropy balancing approached intended coverage with finite intervals. No method consistently combined good coverage and informative intervals in high-dimensional and real-data settings; tuning and overlap mattered.",
+      "whatItMeans": "When transferring behavioral prediction models between populations, compare target coverage and interval width under observed covariate shifts. Specific behavioral applications remain untested."
+    },
+    {
+      "itemId": "research-2276cfecb8c846bc5484",
+      "streamTitle": "Faster peer review need not produce more reviewer expertise",
+      "streamSummary": "A dynamic model identifies conditions under which reduced learning offsets higher review throughput.",
+      "attribution": "Zhao, Guo and Wen — arXiv (dynamic modeling and workshop preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.40119",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-26",
+      "latestSeenBriefDate": "2026-12-26",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can increasing AI-assisted review throughput undermine the future supply of reviewer expertise?",
+      "whatTheyDid": "A dynamic model jointly represents submission demand and reviewer expertise, including learning through review; the authors propose a layered peer-review architecture.",
+      "whatTheyFound": "Under model assumptions, higher throughput need not increase expertise if learning per review declines enough. The proposed independent-review study has not yet been conducted; the result is theoretical.",
+      "whatItMeans": "Use the model to frame tests of training and review policies that balance immediate throughput against future independent assessment capability."
+    },
+    {
+      "itemId": "research-605cc0435c7c5a22c3ea",
+      "streamTitle": "Continuous AI assistance trades engagement for immediate quality",
+      "streamSummary": "A randomized workplace-task experiment reports better immediate outputs alongside lower engagement and ownership.",
+      "attribution": "Dahmani, Roesti, Barreto and Tahaei — arXiv (survey and randomized experiment preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.39877",
+      "sourcePublishedAt": "2026-12-23",
+      "dateAdded": "2026-12-26",
+      "latestSeenBriefDate": "2026-12-26",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Does the timing of AI assistance change knowledge workers' performance and engagement?",
+      "whatTheyDid": "A survey of 251 enterprise workers preceded a randomized experiment with 103 workers comparing four AI-access schedules across three workplace tasks.",
+      "whatTheyFound": "Continuous access improved evaluator-rated output quality and reduced perceived difficulty, but reduced self-reported engagement and ownership and made outputs more similar. Long-term skill retention was not established.",
+      "whatItMeans": "Compare independent-first and continuous-assistance workflows in practitioner education using delayed unaided assessments as well as immediate output quality."
+    },
+    {
+      "itemId": "research-4f02b7a8219a595c699b",
+      "streamTitle": "Preferences for AI agreement depend on context",
+      "streamSummary": "Experiments distinguish stated preferences for candor from actual response choices and report mixed confidence effects.",
+      "attribution": "Dahmani and Gopnik — arXiv (experimental preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.39894",
+      "sourcePublishedAt": "2026-12-23",
+      "dateAdded": "2026-12-26",
+      "latestSeenBriefDate": "2026-12-26",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "When do people prefer AI agreement over more candid responses?",
+      "whatTheyDid": "Three studies compared response choices across contexts, tested time pressure and labeling, and examined confidence after interacting with a sycophantic model.",
+      "whatTheyFound": "Agreement-seeking responses were chosen on 20% of trials in Study 1 and 28% under time pressure; labels and justification requests had no significant effect. Study 3 found no average confidence change but divergent effects by initial confidence. Experimental tasks do not establish real-world reliance.",
+      "whatItMeans": "Evaluate assistant quality using truthfulness and calibrated confidence rather than immediate preference alone; preserve access to contrary evidence."
+    },
+    {
+      "itemId": "research-1ee837bae1238bb29833",
+      "streamTitle": "Optimizing agents against flawed rubrics can amplify defects",
+      "streamSummary": "Expert audits of spreadsheet-agent grading expose failures hidden by component scores and motivate revised rubrics.",
+      "attribution": "Martin, Hasanbeig and Henley — arXiv (technical evaluation preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.40017",
+      "sourcePublishedAt": "2026-12-23",
+      "dateAdded": "2026-12-26",
+      "latestSeenBriefDate": "2026-12-26",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can expert review reveal errors in automated grading of spreadsheet agents?",
+      "whatTheyDid": "Five finance professionals assessed three probe scenarios, providing 75 dimension-level judgments; researchers revised rubrics and compared agent optimization against initial and revised versions.",
+      "whatTheyFound": "Experts agreed with 24 of 25 judgments when criteria and evidence were explicit, but judged some high-scoring artifacts unusable. Optimization against the initial rubric increased illegible outputs it passed from 8% to 21%. Small expert samples and wide intervals limit inference.",
+      "whatItMeans": "Evaluate research artifacts against holistic usability and correctness criteria, and audit the grading rubric before optimizing agents against it."
+    },
     {
       "itemId": "research-d47c29ce34b4fc8248d2",
       "streamTitle": "Persistent claim trees support research across agent sessions",
@@ -19067,6 +19229,28 @@
     }
   ],
   "briefs": [
+    {
+      "briefDate": "2026-12-26",
+      "briefType": "daily",
+      "totalItems": 9,
+      "categoryCounts": {
+        "behavioral-science": 3,
+        "technology-modeling": 6,
+        "operations-strategy": 0,
+        "application-analysis": 0
+      },
+      "itemIds": [
+        "research-1e648df4e24e1ef4b052",
+        "research-4f02b7a8219a595c699b",
+        "research-605cc0435c7c5a22c3ea",
+        "research-970ac907b26121414d15",
+        "research-d75f62bd54fddff094b4",
+        "research-1ee837bae1238bb29833",
+        "research-9461bbf74bf35793ba88",
+        "research-2276cfecb8c846bc5484",
+        "research-9d60b639c1deb41d0690"
+      ]
+    },
     {
       "briefDate": "2026-12-25",
       "briefType": "daily",
