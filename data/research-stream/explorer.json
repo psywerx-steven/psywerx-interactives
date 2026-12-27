@@ -1,8 +1,170 @@
 {
   "schemaVersion": "psywerx-research-explorer-v1",
-  "generatedAt": "2026-12-26",
-  "totalItems": 1028,
+  "generatedAt": "2026-12-27",
+  "totalItems": 1037,
   "items": [
+    {
+      "itemId": "research-64b9596c1aa9da31286e",
+      "streamTitle": "Emotional displays and orientation jointly relate to sequential risk choices",
+      "streamSummary": "A small exploratory study finds context-dependent associations between emotional displays and successive risk choices.",
+      "attribution": "Qiao and Abe — Behavioral Sciences (exploratory experimental study)",
+      "sourceUrl": "https://doi.org/10.3390/bs0004587357",
+      "sourcePublishedAt": "2026-12-25",
+      "dateAdded": "2026-12-27",
+      "latestSeenBriefDate": "2026-12-27",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Does the direction of an emotional display matter when people decide whether to continue taking a risk?",
+      "whatTheyDid": "An exploratory modified Balloon Analogue Risk Task involved 25 participants and 1,600 trials; mixed models compared facial expressions and head orientations.",
+      "whatTheyFound": "Front-facing anger reduced continuation odds versus front-facing neutrality (OR 0.591); frontal happiness increased continuation relative to side-facing happiness (OR 1.819). Other corrected contrasts were mostly null, and expression intensity and risk increased together.",
+      "whatItMeans": "In laboratory research on social cues, vary risk and display intensity independently and measure perceived threat before attributing choices to an emotional mechanism."
+    },
+    {
+      "itemId": "research-eeccd502769d56d33a34",
+      "streamTitle": "Policy leases distinguish safe offline authorization from task continuation",
+      "streamSummary": "Formal and synthetic evaluations distinguish bounded authorization from simply continuing work offline.",
+      "attribution": "Kurni and Krishnamaneni — arXiv (formal methods and synthetic evaluation preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.41317",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-27",
+      "latestSeenBriefDate": "2026-12-27",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can a disconnected agent determine whether an action is still authorized when policy state is stale?",
+      "whatTheyDid": "The authors derive time-bounded policy commitments and compare exact solvers in nine synthetic configurations, plus a scripted simulation of 720 tool proposals.",
+      "whatTheyFound": "Under enforced commitments, leases certified 92 allows and 183 denies with no false authorizations; stale cached permissions yielded 136 false allows. Leases also blocked 13 of 78 attempted policy updates. No actual LLM or tool execution was tested.",
+      "whatItMeans": "For research agents with intermittent connectivity, test explicit expiry and abstention against simulated authorization changes before permitting writes; a certification gate is not proof of overall safety."
+    },
+    {
+      "itemId": "research-dba6aa9aa22e5543f6d4",
+      "streamTitle": "Task-specific harness evolution improved agent benchmark scores",
+      "streamSummary": "A harness-optimization preprint reports improvements on three tool-use benchmarks and a second agent configuration.",
+      "attribution": "Li, Liu, Jiang et al. — arXiv (technical benchmark preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.41368",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-27",
+      "latestSeenBriefDate": "2026-12-27",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can optimizing the scaffolding around a language model improve long-horizon tool use without changing the underlying model at test time?",
+      "whatTheyDid": "RSI-Galaxy uses a bounded optimization loop for prompts, planning, tools, memory and context compression, and constructs a task collection from more than 1,000 open MCP services.",
+      "whatTheyFound": "On DeepSeek-V4.1-Flash-1017, harness evolution improved AutomationBench by 6.33 percentage points, MCPMark Verified by 5.51 and SkillsBench by 4.79; average gains on Codex were 4.48 points. Developer benchmark results do not establish reliability on open-ended research.",
+      "whatItMeans": "Compare harness configurations on fixed evidence-retrieval and artifact-verification tasks, separating model changes from workflow changes and retaining held-out tasks."
+    },
+    {
+      "itemId": "research-bcdcfa141d66960736d4",
+      "streamTitle": "Synthetic stakeholder roles changed designers’ ideation",
+      "streamSummary": "A design experiment reports different ideation outcomes from role-specific AI assistance, without validating synthetic stakeholder beliefs.",
+      "attribution": "He, Hu, Jöres, Niforatos and Kortuem — arXiv (experimental preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.40674",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-27",
+      "latestSeenBriefDate": "2026-12-27",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Does the role assigned to an AI collaborator affect human creative work?",
+      "whatTheyDid": "A between-participant experiment with 40 design practitioners compared a bus-driver stakeholder role, a colleague role and a generic assistant during video-based ideation.",
+      "whatTheyFound": "Role-specific conditions yielded more relevant and realistic ideas; the stakeholder condition produced more specific ideas than baseline. Trust was similarly high across conditions. Synthetic personas were not validated as representations of real stakeholders.",
+      "whatItMeans": "Use role prompts as hypothesis-generation aids in design workshops, then check ideas against actual stakeholder interviews rather than treating simulated viewpoints as evidence."
+    },
+    {
+      "itemId": "research-61a53d92e30f24c506de",
+      "streamTitle": "Missing-data sensitivity separates participation from intensity",
+      "streamSummary": "A two-part imputation approach makes missing-data assumptions about occurrence and intensity explicit.",
+      "attribution": "Divan Aristo Burger — arXiv (statistical methodology preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.40673",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-27",
+      "latestSeenBriefDate": "2026-12-27",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How should longitudinal analyses handle missing outcomes when zero behavior and positive amounts may follow different processes?",
+      "whatTheyDid": "A reference-based multiple-imputation method uses separate zero-probability and positive-amount models with a Gaussian copula for repeated measures; simulations and an alcohol-consumption trial illustrate the method.",
+      "whatTheyFound": "Simulations showed modest bias under matched assumptions and conservative pooled intervals. Reference borrowing weakened the estimated trial contrast, with all intervals including zero. Results depend on untestable missing-data assumptions.",
+      "whatItMeans": "Test this approach in longitudinal behavior studies with many zero observations, such as voluntary task participation and time spent when participating. Transfer is untested; report separate sensitivity assumptions for each component."
+    },
+    {
+      "itemId": "research-379ac5cf923cef1d5007",
+      "streamTitle": "Adaptive simultaneous intervals account for unequal category frequencies",
+      "streamSummary": "A statistical preprint proposes frequency-sensitive simultaneous intervals for multinomial proportions.",
+      "attribution": "Painsky and Gilberg — arXiv (statistical methodology preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.40581",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-27",
+      "latestSeenBriefDate": "2026-12-27",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can analysts estimate uncertainty jointly across many categorical response proportions without assigning identical interval widths?",
+      "whatTheyDid": "The authors generalize Sison–Glaz simultaneous intervals by scaling each width using its estimated standard error, derive asymptotic results and compare methods experimentally.",
+      "whatTheyFound": "The method achieves asymptotically exact coverage and smaller expected interval volume under stated conditions; finite-sample experiments report gains particularly for long-tailed distributions. It is not a universal finite-sample coverage guarantee.",
+      "whatItMeans": "Test simultaneous intervals on coded survey responses or evidence taxonomies with rare categories, comparing coverage and width under the actual sampling design."
+    },
+    {
+      "itemId": "research-e1ab8f0aefacf7c858ef",
+      "streamTitle": "Research ideation agents revise literature-grounded perspectives",
+      "streamSummary": "A prototype structures evolving research perspectives and reports improved ideation measures in small comparative studies.",
+      "attribution": "Jeon, Limqueco, Garcia, Wang and Chen — arXiv (prototype evaluation; reported CHI 2027)",
+      "sourceUrl": "https://arxiv.org/abs/2612.39896",
+      "sourcePublishedAt": "2026-12-23",
+      "dateAdded": "2026-12-27",
+      "latestSeenBriefDate": "2026-12-27",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can multi-agent research systems make alternative explanations and their evolution more inspectable?",
+      "whatTheyDid": "AgentAgora constructs literature-grounded perspectives, deliberates over them and revises them using working syntheses. Two within-participant studies (N=18) compared it with group-chat and persona baselines.",
+      "whatTheyFound": "The authors report more plausible hypotheses, better divergent and convergent thinking and lower mental demand. The small study assesses ideation, not whether generated hypotheses are true or yield discoveries.",
+      "whatItMeans": "Pilot the workflow for generating competing research hypotheses, retaining citations and revision histories; verify each claim independently and assess novelty against existing literature."
+    },
+    {
+      "itemId": "research-5914d8b1d3359661aa8a",
+      "streamTitle": "Incentives improved memory precision under high load",
+      "streamSummary": "Experiments distinguish incentive-related memory precision from strategic response slowing.",
+      "attribution": "Nair, Agnel, Mızrak et al. — Scientific Reports (accepted experimental research)",
+      "sourceUrl": "https://doi.org/10.1038/s41598-026-84716-4",
+      "sourcePublishedAt": "2026-12-23",
+      "dateAdded": "2026-12-27",
+      "latestSeenBriefDate": "2026-12-27",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Can rewards improve working memory itself rather than merely encourage slower responses?",
+      "whatTheyDid": "Two auditory-duration experiments each tested 30 adults, with 21 participating in both. Reward and memory load or response deadlines were varied within participants.",
+      "whatTheyFound": "Higher rewards improved recall under high load, including with a three-second response-initiation deadline. Mixture models indicated greater precision, not less guessing. Low-load benefits were not detected; cross-modal generalization is untested.",
+      "whatItMeans": "In training studies, measure recall precision, response speed and guessing separately when testing incentives; do not infer improved memory from accuracy alone."
+    },
+    {
+      "itemId": "research-d41984522d7129a6cd32",
+      "streamTitle": "B-SPIRE links behavioral problem analysis to policy evaluation",
+      "streamSummary": "A conceptual framework organizes behavioral evidence and policy implementation into an iterative analysis and evaluation process.",
+      "attribution": "de la Cruz and Bourland — Policy Insights from the Behavioral and Brain Sciences (conceptual framework)",
+      "sourceUrl": "https://doi.org/10.1177/23727322261515644",
+      "sourcePublishedAt": "2026-12-13",
+      "dateAdded": "2026-12-27",
+      "latestSeenBriefDate": "2026-12-27",
+      "primaryCategory": "operations-strategy",
+      "categories": [
+        "operations-strategy"
+      ],
+      "questionAndWhy": "How can behavior scientists connect policy design, implementation and learning from outcomes?",
+      "whatTheyDid": "The authors synthesized behavior-analytic policy literature and practitioner experience, consolidating 14 action categories into seven iterative stages; a hypothetical service-access case illustrates the approach.",
+      "whatTheyFound": "The framework connects problem definition, determinant analysis, intervention level, mechanism mapping, stakeholder engagement, alternative comparison and evaluation. It is a conceptual synthesis, not a validated policy-selection procedure.",
+      "whatItMeans": "Use the stages to document objectives, assumptions, responsible actors and outcome measures in organizational policy reviews; evaluate implementation and effectiveness independently."
+    },
     {
       "itemId": "research-1e648df4e24e1ef4b052",
       "streamTitle": "Feedback expectations change acceptance of human and AI evaluations",
@@ -19229,6 +19391,28 @@
     }
   ],
   "briefs": [
+    {
+      "briefDate": "2026-12-27",
+      "briefType": "daily",
+      "totalItems": 9,
+      "categoryCounts": {
+        "behavioral-science": 3,
+        "technology-modeling": 5,
+        "operations-strategy": 1,
+        "application-analysis": 0
+      },
+      "itemIds": [
+        "research-5914d8b1d3359661aa8a",
+        "research-64b9596c1aa9da31286e",
+        "research-bcdcfa141d66960736d4",
+        "research-d41984522d7129a6cd32",
+        "research-eeccd502769d56d33a34",
+        "research-dba6aa9aa22e5543f6d4",
+        "research-e1ab8f0aefacf7c858ef",
+        "research-379ac5cf923cef1d5007",
+        "research-61a53d92e30f24c506de"
+      ]
+    },
     {
       "briefDate": "2026-12-26",
       "briefType": "daily",
