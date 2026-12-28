@@ -1,8 +1,152 @@
 {
   "schemaVersion": "psywerx-research-explorer-v1",
-  "generatedAt": "2026-12-27",
-  "totalItems": 1037,
+  "generatedAt": "2026-12-28",
+  "totalItems": 1045,
   "items": [
+    {
+      "itemId": "research-ce52b62cc7ca233e1d92",
+      "streamTitle": "Multiple team membership has competing associations with adaptability",
+      "streamSummary": "A two-wave survey identifies opposing statistical pathways through role synergy and conflict.",
+      "attribution": "Chen, Ji, Zeng and Jiang — Behavioral Sciences (two-wave observational study)",
+      "sourceUrl": "https://www.mdpi.com/2076-328X/17/1/38",
+      "sourcePublishedAt": "2026-12-27",
+      "dateAdded": "2026-12-28",
+      "latestSeenBriefDate": "2026-12-28",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "How does belonging to several teams relate to employees' ability to adapt to new demands?",
+      "whatTheyDid": "A two-wave questionnaire study of 472 knowledge workers in China's Yangtze River Delta measured multiple team membership, role synergy, role conflict and adaptive performance.",
+      "whatTheyFound": "Multiple memberships were positively associated with both synergy and conflict, with opposing indirect estimates of 0.051 and -0.018. Perceived team-level multiple membership moderated the conflict pathway but not the synergy pathway. Survey mediation does not establish causality.",
+      "whatItMeans": "In organizational assessments, measure competing role demands separately from the resources and knowledge gained across teams; test whether role clarification changes observed adaptive performance."
+    },
+    {
+      "itemId": "research-ed79dc01dbbb4645b3b8",
+      "streamTitle": "Lucky signs changed feelings but not measured risk-taking",
+      "streamSummary": "Three studies separate emotional and confidence effects of superstition from null risk-choice findings.",
+      "attribution": "Liu et al. — Behavioral Sciences (three behavioral studies)",
+      "sourceUrl": "https://www.mdpi.com/2076-328X/17/1/36",
+      "sourcePublishedAt": "2026-12-26",
+      "dateAdded": "2026-12-28",
+      "latestSeenBriefDate": "2026-12-28",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Do culturally meaningful lucky or unlucky signs change risk-taking, or only how people feel about uncertainty?",
+      "whatTheyDid": "Three studies of Chinese university students (N=437, 112 and 199) used imagined scenarios, incentivized dynamic blackjack and static blackjack without feedback, respectively.",
+      "whatTheyFound": "Omens changed affect, and lucky cues increased confidence relative to unlucky cues. Neither blackjack experiment detected a significant effect on risk-taking; objective risk predicted choices. The nulls do not rule out effects in other settings.",
+      "whatItMeans": "Measure affect, confidence and consequential choices separately when evaluating risk communication or decision training; a change in subjective experience is not evidence of behavioral change."
+    },
+    {
+      "itemId": "research-d2cd24f7f73c3f4b7f9b",
+      "streamTitle": "Entity matching explanations can be tested by removing shared evidence",
+      "streamSummary": "Counterfactual tests expose limitations of explanations for incorrectly merged records.",
+      "attribution": "Ameen, Ganesan, Seth et al. — arXiv (technical evaluation preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.41038",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-28",
+      "latestSeenBriefDate": "2026-12-28",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can a data steward explain why an entity matcher incorrectly merged distinct records?",
+      "whatTheyDid": "LEX-CF identifies weak links in record clusters and tests explanations by withholding the shared field values; rule-based and learned matchers were assessed on synthetic and public data.",
+      "whatTheyFound": "Simple agreement counts were relatively robust; querying the matcher cost more without gains, and graph neural networks transferred poorly from synthetic data. LLM grouping was stronger but cited incomplete evidence; naturally occurring over-merges remained difficult.",
+      "whatItMeans": "Test counterfactual explanations in bibliographic deduplication, checking whether cited identifiers actually reproduce a proposed split. Transfer to research metadata is untested."
+    },
+    {
+      "itemId": "research-bf4c5592c13f745ff720",
+      "streamTitle": "Context selection must preserve evidence carried jointly across messages",
+      "streamSummary": "A context-selection method distinguishes redundancy, omission and compression loss.",
+      "attribution": "Qi, He, Zhang and Xu — arXiv (formal analysis and benchmark preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.41020",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-28",
+      "latestSeenBriefDate": "2026-12-28",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can a language agent retain jointly informative evidence when its history exceeds the context limit?",
+      "whatTheyDid": "Certified Escalation compares individual, pairwise and joint context selections and invokes targeted checks when a certificate fails. The authors derive conditions and evaluate controlled tasks and agent benchmarks.",
+      "whatTheyFound": "With exact queries, acceptance guarantees optimality for monotone submodular objectives; practical prompted judges lack that exact-query guarantee. Authors report better evidence retention and answer accuracy than query-agnostic compression.",
+      "whatItMeans": "Test retrieval and compression separately on multi-document evidence synthesis, especially when conclusions depend on combining several sources; preserve provenance and measure omitted evidence."
+    },
+    {
+      "itemId": "research-894740296e45c3e70936",
+      "streamTitle": "Constrained sequential experiments can learn feasibility as well as reward",
+      "streamSummary": "A formal bandit framework derives sampling limits and a stopping rule for constrained decision identification.",
+      "attribution": "Das, Azize and Basu — arXiv (formal decision-methods preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.41198",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-28",
+      "latestSeenBriefDate": "2026-12-28",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can sequential experiments identify promising decisions when reward and feasibility constraints must both be learned?",
+      "whatTheyDid": "The authors formalize constrained bandit identification with noisy reward and cost observations, derive lower bounds and propose PRUNE for sampling and stopping.",
+      "whatTheyFound": "PRUNE has a fixed-confidence correctness result and, for unstructured Gaussian bandits, an asymptotic efficiency result relative to a discretized answer set. These guarantees concern recommendations under model assumptions, not safety of every exploration action.",
+      "whatItMeans": "Use the framework as a candidate for constrained experimental-design simulations with multiple outcome and resource measures; validate assumptions and impose independent safeguards before any human study."
+    },
+    {
+      "itemId": "research-7b76845e19024bd35f9c",
+      "streamTitle": "Leave-one-out betting gives exact intervals for bounded means",
+      "streamSummary": "A statistical preprint derives coverage guarantees and reports shorter average intervals across tested simulations.",
+      "attribution": "Francesco Orabona — arXiv (statistical theory and simulations preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.40567",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-28",
+      "latestSeenBriefDate": "2026-12-28",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can bounded behavioral outcome means be estimated with tighter intervals while retaining exact coverage?",
+      "whatTheyDid": "LOOT-Bets constructs randomized leave-one-out tests for independent observations and inverts them into confidence intervals; simulations compared three alternatives over sample sizes from 10 to 100,000.",
+      "whatTheyFound": "For a known outcome range the method establishes exact interior-mean coverage and asymptotically optimal width for identically distributed observations. Average widths were smaller in all 63 tested simulation settings; dependent observations are not covered by the stated result.",
+      "whatItMeans": "Compare the method for independent bounded task scores or rating outcomes, using the known scale bounds and accounting for randomization; clustered or repeated measures require separate methods."
+    },
+    {
+      "itemId": "research-2cf167d943c9f6668854",
+      "streamTitle": "Repeated AI revision can improve model scores while worsening human preference",
+      "streamSummary": "A recursive-writing benchmark reveals a large divergence between model and human evaluations.",
+      "attribution": "Lee, Fisher and Levinstein — arXiv (benchmark preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.40127",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-28",
+      "latestSeenBriefDate": "2026-12-28",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Do automated judges recognize when repeated revision makes open-ended writing less useful to people?",
+      "whatTheyDid": "SlopBench followed 50 answers through 16 recursive revision rounds and compared preferences from five Claude-family and three GPT-family judges with blinded human judgments.",
+      "whatTheyFound": "Claude judges preferred final revisions in 98–100% of comparisons and GPT judges in 69–86%, versus 8% of human judgments. This is a specific writing benchmark, not a universal estimate of judge reliability.",
+      "whatItMeans": "Evaluate research editorial pipelines with blinded human comparisons and explicit checks for clarity, omissions and usefulness; avoid using model preference alone as the stopping rule."
+    },
+    {
+      "itemId": "research-5926760e0147f92bd892",
+      "streamTitle": "Standardized ranking data enable cross-study methodological comparisons",
+      "streamSummary": "An open research infrastructure compiles 52 ranking datasets and demonstrates four replications.",
+      "attribution": "Atsusaka and Singh — Scientific Data (accepted data descriptor)",
+      "sourceUrl": "https://doi.org/10.1038/s41597-026-08892-8",
+      "sourcePublishedAt": "2026-12-22",
+      "dateAdded": "2026-12-28",
+      "latestSeenBriefDate": "2026-12-28",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can standardized ranking datasets make comparative judgment research easier to reproduce?",
+      "whatTheyDid": "The authors compiled 52 datasets from 27 political science studies published in 2005–2025, standardized records and reproduced key analyses from four studies.",
+      "whatTheyFound": "The four replication demonstrations supported preservation of substantive results. The collection is a convenience sample of six journals and public replication packages; two restricted studies provide processing code rather than redistributed raw data.",
+      "whatItMeans": "Use the resource to benchmark ranking models and teach comparative judgment measurement; inspect partial rankings and study-specific sampling rather than pooling heterogeneous populations indiscriminately."
+    },
     {
       "itemId": "research-64b9596c1aa9da31286e",
       "streamTitle": "Emotional displays and orientation jointly relate to sequential risk choices",
@@ -19391,6 +19535,27 @@
     }
   ],
   "briefs": [
+    {
+      "briefDate": "2026-12-28",
+      "briefType": "daily",
+      "totalItems": 8,
+      "categoryCounts": {
+        "behavioral-science": 2,
+        "technology-modeling": 6,
+        "operations-strategy": 0,
+        "application-analysis": 0
+      },
+      "itemIds": [
+        "research-ce52b62cc7ca233e1d92",
+        "research-ed79dc01dbbb4645b3b8",
+        "research-2cf167d943c9f6668854",
+        "research-d2cd24f7f73c3f4b7f9b",
+        "research-bf4c5592c13f745ff720",
+        "research-894740296e45c3e70936",
+        "research-7b76845e19024bd35f9c",
+        "research-5926760e0147f92bd892"
+      ]
+    },
     {
       "briefDate": "2026-12-27",
       "briefType": "daily",
