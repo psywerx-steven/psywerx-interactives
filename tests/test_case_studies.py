@@ -69,3 +69,32 @@ class CaseStudyTests(unittest.TestCase):
         self.assertIn('https://psywerx.io/case-studies/', (SITE / 'sitemap.xml').read_text('utf-8'))
         for name in ('index.html', 'cases.js', 'cases.css'):
             self.assertTrue((DATA.parent / name).is_file())
+
+    def test_daily_archive(self):
+        from datetime import date
+        archive = json.loads((DATA.parent / 'archive.json').read_bytes())
+        start = date.fromisoformat(archive['start'])
+        days = archive['days']
+        self.assertGreaterEqual(len(days), 365)
+        self.assertEqual(len(days), len({card['id'] for card in days}))
+        catalog = json.loads((DATA / 'index.json').read_bytes())
+        entries = {e['id']: e for e in catalog['entries']}
+        cases = {}
+        for part in catalog['parts']:
+            cases.update(json.loads((DATA / part['file']).read_bytes()))
+        for card in days:
+            with self.subTest(id=card['id']):
+                record = entries[card['id']]
+                expected = {field: record[field] for field in ('id', 'date', 'setting', 'title')}
+                expected['lead'] = cases[record['id']]['what'][0][0]
+                self.assertEqual(card, expected)
+        # Preserve the order of the 2027 editorial calendar.
+        for day, key in [(date(2027, 1, 1), 'GkwRed'), (date(2027, 12, 31), 'WSAce')]:
+            self.assertEqual(days[(day - start).days % len(days)]['id'], key)
+
+    def test_archive_in_both_homepage_builds(self):
+        for root in (SITE, SITE / 'homepage-preview'):
+            self.assertIn('id="from-the-archive"', (root / 'index.html').read_text('utf-8'))
+            for name in ('home.js', 'home.css'):
+                self.assertEqual((root / 'assets' / name).read_text('utf-8'),
+                                 (SITE / 'homepage/src/assets' / name).read_text('utf-8'))

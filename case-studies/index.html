@@ -8,8 +8,8 @@
   <meta name="description" content="Explore real attempts to influence behavior in advertising, public health, military history and more. Read the stories, examine possible explanations and check the sources.">
   <link rel="canonical" href="https://psywerx.io/case-studies/">
   <link rel="icon" href="/assets/favicon.png">
-  <link rel="stylesheet" href="cases.css">
-  <script defer src="cases.js"></script>
+  <link rel="stylesheet" href="cases.css?v=2">
+  <script defer src="cases.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#explore">Skip to the case studies</a>
@@ -60,6 +60,44 @@
     <noscript>Enable JavaScript to browse the collection and open sources.</noscript>
   </div>
 </main>
+<template id="case-actions">
+  <div class="case-utilities">
+    <div class="share-row" role="group" aria-label="Share this case">
+      <span class="meta">Share</span>
+      <a data-share="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn<span aria-hidden="true"> ↗</span></a>
+      <a data-share="x" target="_blank" rel="noopener noreferrer">X<span aria-hidden="true"> ↗</span></a>
+      <a data-share="bluesky" target="_blank" rel="noopener noreferrer">Bluesky<span aria-hidden="true"> ↗</span></a>
+      <button type="button" class="copy">Copy link</button>
+    </div>
+    <div class="case-export" role="group" aria-label="Copy this case for an AI assistant">
+      <div class="export-row">
+        <div class="export-label"><strong>Use this case with an AI assistant</strong>
+          <span>Both sections, numbered citations and source links.</span>
+        </div>
+        <button type="button" class="copy-case solid">Copy case study</button>
+      </div>
+      <div class="export-links">
+        <button type="button" class="ask" aria-expanded="false" aria-controls="context-entry">+ Add a question or context</button>
+        <button type="button" class="preview">Preview text</button>
+      </div>
+      <div id="context-entry" hidden>
+        <label for="case-context">Your question or context</label>
+        <textarea id="case-context" autocomplete="off" rows="5" spellcheck="false" aria-describedby="context-hint" placeholder="What evidence supports these explanations? What else might explain the outcome?"></textarea>
+        <div id="context-hint">Included in the copied text and text file only. Your notes stay in this tab until you reload or leave the page.</div>
+        <div class="export-row">
+          <button type="button" class="clear-note">Clear notes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</template>
+<dialog id="copy-dialog" aria-labelledby="copy-title">
+  <div class="export-row"><h2 id="copy-title">Copy preview</h2><button type="button" id="close-copy">Close</button></div>
+  <textarea id="copy-text" readonly aria-label="Text to copy" spellcheck="false"></textarea>
+  <div id="copy-hint" role="status"></div>
+  <div class="export-row"><button type="button" id="save-text">Download text file</button><button type="button" class="solid" id="confirm-copy">Copy text</button></div>
+</dialog>
+<div id="copy-status" role="status" aria-live="polite"></div>
 <footer><div class="wrap"><span>PSYWERX · Behavioral &amp; social science in practice</span><a href="/">Back to PSYWERX →</a></div></footer>
 </body>
 </html>
