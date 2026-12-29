@@ -192,7 +192,14 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
         next_page = prefix + public_page["nextPage"]
     home_url = site["targetOrigin"].rstrip("/") + "/"
 
+    # Keep previously cached scripts and styles from masking a newly published feature.
+    def asset_version(filename: str) -> str:
+        content = (root / "src/assets" / filename).read_text(encoding="utf-8")
+        return hashlib.sha256(content.encode("utf-8")).hexdigest()[:12]
+
     replacements = {
+        "HOME_CSS_VERSION": asset_version("home.css"),
+        "HOME_JS_VERSION": asset_version("home.js"),
         "HOME_URL": esc(home_url),
         "HOME_CURRENT": ' aria-current="page"' if mode == "release" else "",
         "ROBOTS": '<meta name="robots" content="noindex,nofollow">' if mode == "preview" else '<meta name="robots" content="index,follow">',
