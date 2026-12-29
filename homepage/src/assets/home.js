@@ -233,6 +233,60 @@
   }
   refreshLiveResearch();
 
+  // Use the same calendar date for all visitors, including during daylight saving transitions.
+  async function mountArchive() {
+    const section = $('#from-the-archive');
+    if (!section) return;
+    const path = data.mode === 'preview' ? '../case-studies/' : './case-studies/';
+    const response = await fetch(path + 'archive.json');
+    if (!response.ok) return;
+    const {start, days} = await response.json();
+    const epoch = Date.parse(start + 'T00:00:00Z');
+    if (!Number.isFinite(epoch) || !Array.isArray(days) || days.length < 3) return;
+    const calendar = new Intl.DateTimeFormat('en-US', {
+      timeZone:'America/Chicago', year:'numeric', month:'2-digit', day:'2-digit'
+    });
+    const display = new Intl.DateTimeFormat('en-US', {
+      timeZone:'America/Chicago', month:'long', day:'numeric'
+    });
+    let lastDay, position;
+    const entry = offset => days[((position + offset) % days.length + days.length) % days.length];
+    const link = item => path + '?case=' + encodeURIComponent(item.id);
+    function randomLink() {
+      const target = $('#archive-random');
+      const offset = 1 + Math.floor(Math.random() * (days.length - 2));
+      target.href = link(entry(offset));
+    }
+    function refreshDay() {
+      const now = new Date();
+      const parts = Object.fromEntries(calendar.formatToParts(now).map(p => [p.type,p.value]));
+      const today = [parts.year, parts.month, parts.day].join('-');
+      if (today === lastDay) return;
+      position = (Date.parse(today + 'T00:00:00Z') - epoch) / 86400000;
+      const item = entry(0);
+      $('#archive-today').dateTime = today;
+      $('#archive-today').textContent = display.format(now);
+      $('#archive-setting').textContent = item.setting;
+      $('#archive-era').textContent = item.date;
+      $('#archive-title').textContent = item.title;
+      $('#archive-excerpt').textContent = item.lead;
+      $('#archive-title').href = $('#archive-read').href = link(item);
+      $('#archive-previous').href = link(entry(-1));
+      // A regular link also works with keyboard navigation and Open in New Tab.
+      randomLink();
+      section.hidden = false;
+      if (!lastDay && location.hash === '#from-the-archive') section.scrollIntoView();
+      lastDay = today;
+    }
+    refreshDay();
+    setInterval(refreshDay, 30000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refreshDay(); });
+    window.addEventListener('pageshow', () => { refreshDay(); randomLink(); });
+    $('#archive-random').addEventListener('click', () => setTimeout(randomLink, 0));
+  }
+  // The featured explorer and normal navigation remain available if the archive is offline.
+  mountArchive().catch(() => {});
+
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     ['explore-menu', 'mobile-menu'].forEach(id => {

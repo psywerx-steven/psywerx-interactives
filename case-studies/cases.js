@@ -147,16 +147,8 @@
     const tools=make('div','reader-tools'), pager=make('div','pager'), actions=make('div','actions');
     const back=button('back','← All results',showList);
     pager.append(navButton(n,false),make('span','counter',int(n+1)+' of '+int(matches.length)),navButton(n,true));
-    const copy=button('copy','Copy link',async()=>{
-      try {
-        await navigator.clipboard.writeText(link(e.id));
-        copy.textContent='Link copied';
-        setTimeout(()=>{copy.textContent='Copy link';},2000);
-      } catch { window.prompt('Copy the link to this case',link(e.id)); }
-    });
-    copy.setAttribute('aria-live','polite');
     const sources=button('jump','Sources ↓',()=>jump('sources'));
-    actions.append(sources,copy);
+    actions.append(sources);
     tools.append(back,pager,actions);
     return tools;
   }
@@ -164,6 +156,114 @@
     const target=$(id);
     if (target) { target.focus({preventScroll:true}); target.scrollIntoView({block:'start'}); }
   }
+  // Keep questions in this page only. Public actions get an ID and title, never the reader's URL or notes.
+  const notes = new Map();
+  const copyDialog = $('copy-dialog');
+  const copyText = $('copy-text');
+  let statusTimer, downloadName;
+  function publicLink(id) {
+    const address = new URL(document.querySelector('link[rel="canonical"]').href);
+    address.searchParams.set('case', id);
+    return address.href;
+  }
+  function exportText(e, detail, question) {
+    const lines = ['PSYWERX | Case Study Explorer', e.title, publicLink(e.id),
+      'Case ' + e.sequence + ' · ' + e.date + ' · ' + e.setting,
+      'Behavioral objective — ' + e.objectives.join(', '), 'Approach — ' + e.approach.join(', '),
+      '', 'WHAT HAPPENED', ''];
+    const cite = ns => ns.map(n => '[' + n + ']').join(' ');
+    for (const [text, refs] of detail.what) lines.push(text + ' ' + cite(refs), '');
+    lines.push('HOW INFLUENCE COULD HAVE WORKED',
+      'These are possible explanations. The sources document the case and may leave its effects uncertain.', '');
+    for (const [concept, text, refs] of detail.how) {
+      lines.push(concept.replace(/\.$/, '') + '. ' + text + ' ' + cite(refs), '');
+    }
+    lines.push('SOURCES', '');
+    for (const [n, [name, href]] of Object.entries(detail.sources)) {
+      lines.push('[' + n + '] ' + name, href, '');
+    }
+    if (question.trim()) lines.push('MY QUESTION OR CONTEXT', '', question.trim(), '');
+    lines.push('Please distinguish documented facts from interpretation. Cite the numbered sources when relevant, identify any missing evidence and say which sources you actually consulted.');
+    return lines.join('\n');
+  }
+  function preview(value, file, manual = false) {
+    downloadName = file;
+    $('save-text').hidden = !file;
+    $('copy-title').textContent = file ? 'Case study preview' : 'Copy case link';
+    $('copy-hint').textContent = manual
+      ? 'Automatic copying is unavailable. Use Ctrl+C, ⌘C or your device’s Copy command.'
+      : int(value.length) + ' characters · Review the text before pasting it into another tool.';
+    copyText.value = value;
+    if (!copyDialog.open) copyDialog.showModal();
+    copyText.scrollTop = 0;
+    if (manual) { copyText.focus(); copyText.select(); }
+  }
+  async function copyValue(value, file) {
+    try {
+      await navigator.clipboard.writeText(value);
+    } catch {
+      preview(value, file, true);
+      return;
+    }
+    if (copyDialog.open) copyDialog.close();
+    clearTimeout(statusTimer);
+    $('copy-status').textContent = file ? 'Case study and sources copied' : 'Case link copied';
+    statusTimer = setTimeout(() => { $('copy-status').textContent = ''; }, 2400);
+  }
+  $('close-copy').onclick = () => copyDialog.close();
+  copyDialog.onclose = () => { copyText.value = ''; };
+  $('confirm-copy').onclick = () => copyValue(copyText.value, downloadName);
+  $('save-text').onclick = () => {
+    const a = make('a');
+    a.href = URL.createObjectURL(new Blob([copyText.value], {type:'text/plain;charset=utf-8'}));
+    a.download = downloadName;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+  function sharing(e, detail) {
+    const panel = $('case-actions').content.firstElementChild.cloneNode(true);
+    const pick = selector => panel.querySelector(selector);
+    const url = publicLink(e.id);
+    const services = {
+      linkedin: ['https://www.linkedin.com/sharing/share-offsite/', {url}],
+      x: ['https://twitter.com/intent/tweet', {text:e.title, url}],
+      bluesky: ['https://bsky.app/intent/compose', {text:e.title + '\n' + url}]
+    };
+    for (const a of panel.querySelectorAll('[data-share]')) {
+      const [base, params] = services[a.dataset.share];
+      a.href = base + '?' + new URLSearchParams(params);
+      a.setAttribute('aria-label', 'Share on ' + a.firstChild.textContent + ' (opens in a new tab)');
+    }
+    pick('.copy').onclick = () => copyValue(url, '');
+    const field = pick('textarea'), ask = pick('.ask'), extra = pick('#context-entry');
+    const file = 'PSYWERX-' + e.sequence + '-' + e.id + '.txt';
+    const contents = () => exportText(e, detail, field.value);
+    const copy = pick('.copy-case');
+    copy.onclick = () => copyValue(contents(), file);
+    pick('.preview').onclick = () => preview(contents(), file);
+    function sync() {
+      const included = !!field.value.trim();
+      if (included) notes.set(e.id, field.value);
+      else notes.delete(e.id);
+      copy.textContent = included ? 'Copy case + notes' : 'Copy case study';
+      ask.setAttribute('aria-expanded', String(!extra.hidden));
+      ask.textContent = !extra.hidden ? '− Hide notes' : included ? '+ Edit included notes' : '+ Add a question or context';
+    }
+    ask.onclick = () => {
+      extra.hidden = !extra.hidden;
+      pick(extra.hidden ? '.export-row' : '#context-entry .export-row').append(copy);
+      sync();
+      if (!extra.hidden) field.focus();
+    };
+    pick('.clear-note').onclick = () => { field.value = ''; sync(); field.focus(); };
+    field.value = notes.get(e.id) || '';
+    field.oninput = sync;
+    sync();
+    return panel;
+  }
+
   function paragraph(e,entry,science) {
     const p=make('p');
     if (science) p.append(make('b','',entry[0].replace(/\.$/,'')+'. '));
@@ -233,7 +333,7 @@
       for (const p of detail.how) science.append(paragraph(e,p,true));
       const bottom=make('div','bottom');
       bottom.append(navButton(n,false),button('','Back to top ↑',()=>story.scrollIntoView({block:'start'})),navButton(n,true));
-      story.append(narrative,science,references(detail),bottom);
+      story.append(sharing(e, detail),narrative,science,references(detail),bottom);
     } catch {
       if (seq!==rendering) return;
       loading.remove();
