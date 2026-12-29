@@ -44,7 +44,7 @@ class HomepageTests(unittest.TestCase):
 
     def test_approved_live_explorers(self):
         live = [tool for area in dataset()[1] for tool in area["tools"] if tool["status"] == "live"]
-        self.assertEqual({tool["path"] for tool in live}, {"/drivers/", "/cognitive-security/", "/research/"})
+        self.assertEqual({tool["path"] for tool in live}, {"/drivers/", "/cognitive-security/", "/research/", "/case-studies/"})
 
     def test_training_is_coming_soon(self):
         self.assertTrue(all(tool["status"] == "soon" for tool in dataset()[1][-1]["tools"]))
@@ -124,6 +124,7 @@ class HomepageTests(unittest.TestCase):
             for record in excluded:
                 self.assertNotIn(record["itemId"], data_text)
             self.assertIn("./drivers/", page)
+            self.assertIn('data-tool="case-studies" href="./case-studies/"', page)
             self.assertNotIn("noindex,nofollow", page)
             self.assertNotIn("questionAndWhy", data_text)
             self.assertIn('<link rel="canonical" href="https://psywerx.io/">', page)
@@ -177,7 +178,7 @@ class HomepageTests(unittest.TestCase):
     def test_production_discovery_files(self):
         self.assertEqual((REPO / "robots.txt").read_text(encoding="utf-8"), "User-agent: *\nAllow: /\nSitemap: https://psywerx.io/sitemap.xml\n")
         sitemap = (REPO / "sitemap.xml").read_text(encoding="utf-8")
-        for url in ("https://psywerx.io/", "https://psywerx.io/drivers/", "https://psywerx.io/drivers/codebook/", "https://psywerx.io/cognitive-security/", "https://psywerx.io/research/"):
+        for url in ("https://psywerx.io/", "https://psywerx.io/drivers/", "https://psywerx.io/drivers/codebook/", "https://psywerx.io/cognitive-security/", "https://psywerx.io/research/", "https://psywerx.io/case-studies/"):
             self.assertIn(f"<loc>{url}</loc>", sitemap)
 
     def test_production_social_metadata(self):

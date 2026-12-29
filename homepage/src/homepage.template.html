@@ -24,10 +24,10 @@
       <details class="explore-menu" id="explore-menu"><summary>Explore <span class="chevron" aria-hidden="true">⌄</span></summary>
         <div class="mega-menu"><div class="mega-intro"><span class="eyebrow">THE PLATFORM</span><strong>Find your way into the science.</strong><p>Six complementary areas, built to connect.</p></div><div class="mega-links">{{MEGA_LINKS}}</div></div>
       </details>
-      <a href="/research/">Research</a><a href="#learning-section">Learn</a><a href="#about">About</a>
+      <a href="{{CASES_URL}}">Cases</a><a href="/research/">Research</a><a href="#learning-section">Learn</a><a href="#about">About</a>
       <a class="nav-tools" href="#live-tools">Live tools <span aria-hidden="true">↗</span></a>
     </nav>
-    <details class="mobile-menu" id="mobile-menu"><summary aria-label="Open navigation"><span aria-hidden="true">☰</span> Menu</summary><nav aria-label="Mobile navigation"><a href="{{HOME_URL}}"{{HOME_CURRENT}}>Home</a><a href="#platform">Explore the platform</a><a href="#live-tools">Live tools</a><a href="/research/">Research explorer</a><a href="#learning-section">Learn</a><a href="#about">About</a></nav></details>
+    <details class="mobile-menu" id="mobile-menu"><summary aria-label="Open navigation"><span aria-hidden="true">☰</span> Menu</summary><nav aria-label="Mobile navigation"><a href="{{HOME_URL}}"{{HOME_CURRENT}}>Home</a><a href="#platform">Explore the platform</a><a href="#live-tools">Live tools</a><a href="{{CASES_URL}}">Case Study Explorer</a><a href="/research/">Research explorer</a><a href="#learning-section">Learn</a><a href="#about">About</a></nav></details>
   </div>
 </header>
 <div id="top" class="page-layout">
@@ -45,7 +45,7 @@
   </section>
 
   <section id="live-tools" class="section live-tools" aria-labelledby="live-title">
-    <div class="section-heading"><div><p class="eyebrow">AVAILABLE NOW</p><h2 id="live-title">Ready to explore.</h2></div><span class="small-note"><span class="live-dot" aria-hidden="true"></span> Two live explorers</span></div>
+    <div class="section-heading"><div><p class="eyebrow">AVAILABLE NOW</p><h2 id="live-title">Ready to explore.</h2></div><span class="small-note"><span class="live-dot" aria-hidden="true"></span> Three featured explorers</span></div>
     <div class="featured-grid">
       <a class="featured-card featured-drivers" data-tool="drivers" href="{{DRIVERS_URL}}">
         <div class="featured-visual" aria-hidden="true"><div class="driver-glyph"><span class="glyph-label">BEHAVIOR</span><i class="g-line l1"></i><i class="g-line l2"></i><i class="g-line l3"></i><i class="g-line l4"></i><i class="g-line l5"></i><i class="g-line l6"></i><b class="g-center"></b><b class="g-node n1"></b><b class="g-node n2"></b><b class="g-node n3"></b><b class="g-node n4"></b><b class="g-node n5"></b><b class="g-node n6"></b></div><div class="visual-copy"><span>Layers</span><span>Families</span><span>Drivers</span></div></div>
@@ -54,6 +54,11 @@
       <a class="featured-card featured-security" data-tool="cognitive-security" href="{{COGNITIVE_URL}}">
         <div class="featured-visual security-visual" aria-hidden="true"><div class="conversation-glyph"><span class="wave w1"></span><span class="wave w2"></span><span class="wave w3"></span><span class="wave w4"></span><span class="wave w5"></span><span class="wave w6"></span><span class="wave w7"></span><span class="wave w8"></span><span class="wave w9"></span><span class="wave w10"></span><span class="wave w11"></span></div><div class="visual-copy"><span>Episodes</span><span>Themes</span><span>Tensions</span></div></div>
         <div class="featured-copy"><div class="featured-top"><span class="eyebrow">INQUIRY</span><span class="status live">Live</span></div><h3>Cognitive Security Explorer</h3><p>Explore the ideas and conversations shaping a practitioner discourse.</p><span class="card-cta">Explore the map <span aria-hidden="true">↗</span></span></div>
+      </a>
+      <a class="featured-card featured-cases" data-tool="case-studies" href="{{CASES_URL}}">
+        <div class="case-mark" aria-hidden="true"><svg viewBox="0 0 80 70" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="12" y="12" width="37" height="47" rx="3" transform="rotate(-14 30 35)"/><rect x="23" y="10" width="37" height="47" rx="3" fill="#e0f1f0" transform="rotate(-5 40 35)"/><rect x="32" y="12" width="37" height="47" rx="3" fill="white"/><path d="M39 22h13M39 32h23M39 38h23M39 44h17M39 50h8"/></svg></div>
+        <div class="featured-copy"><div class="featured-top"><span class="eyebrow">INQUIRY</span><span class="status live">Live</span></div><h3>Case Study Explorer</h3><p>See how people tried to influence behavior and what happened next.</p></div>
+        <span class="card-cta">Explore cases <span aria-hidden="true">↗</span></span>
       </a>
     </div>
   </section>
