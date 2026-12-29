@@ -103,7 +103,7 @@ def validate(site, platform) -> bool:
         for tool in area["tools"]:
             if tool["status"] not in STATUS_LABELS:
                 raise ValueError("Unknown tool status")
-            if tool["status"] == "live" and tool.get("path") not in ("/drivers/", "/cognitive-security/", "/research/"):
+            if tool["status"] == "live" and tool.get("path") not in ("/drivers/", "/cognitive-security/", "/research/", "/case-studies/"):
                 raise ValueError("Live destination requires verification")
     return True
 
@@ -148,7 +148,10 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
     nodes = []
     for area in platform:
         has_live = any(tool["status"] == "live" for tool in area["tools"])
-        footer = "Live & in development" if has_live else ("Coming soon" if area["id"] == "learning" else "Work in progress")
+        if has_live:
+            footer = "Live" if all(tool["status"] == "live" for tool in area["tools"]) else "Live & in development"
+        else:
+            footer = "Coming soon" if area["id"] == "learning" else "Work in progress"
         cards.append(
             f'<details class="area-card" id="area-{area["id"]}"><summary aria-label="{esc(area["label"] + ": " + area["domain"] + " — view tools")}">'
             f'<div class="area-top"><span class="area-icon">{icon(area["icon"])}</span><span class="area-number">{area["number"]}</span></div>'
@@ -208,6 +211,7 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
   <meta name="twitter:image:alt" content="PSYWERX — exploring the human condition from theory to practice">''',
         "MISSION": esc(site["mission"]),
         "DRIVERS_URL": esc(tool_url("/drivers/")),
+        "CASES_URL": esc(tool_url("/case-studies/")),
         "COGNITIVE_URL": esc(tool_url("/cognitive-security/")),
         "MEGA_LINKS": "".join(mega),
         "AREA_CARDS": "".join(cards),
@@ -264,6 +268,7 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
   <url><loc>https://psywerx.io/drivers/codebook/</loc></url>
   <url><loc>https://psywerx.io/cognitive-security/</loc></url>
   <url><loc>https://psywerx.io/research/</loc></url>
+  <url><loc>https://psywerx.io/case-studies/</loc></url>
 </urlset>
 ''',
         )

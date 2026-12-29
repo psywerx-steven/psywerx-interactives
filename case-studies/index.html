@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073653">
+  <title>Case Study Explorer | PSYWERX</title>
+  <meta name="description" content="Explore real attempts to influence behavior in advertising, public health, military history and more. Read the stories, examine possible explanations and check the sources.">
+  <link rel="canonical" href="https://psywerx.io/case-studies/">
+  <link rel="icon" href="/assets/favicon.png">
+  <link rel="stylesheet" href="cases.css">
+  <script defer src="cases.js"></script>
+</head>
+<body>
+<a class="skip" href="#explore">Skip to the case studies</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/"><img src="/assets/wordmark.webp" alt="PSYWERX home" width="640" height="130"></a>
+    <nav aria-label="Main"><a href="/">Home</a><a href="/drivers/">Drivers</a><a href="/cognitive-security/">Cognitive Security</a><a href="/research/">Research</a><a aria-current="page" href="/case-studies/">Cases</a></nav>
+  </div>
+</header>
+<main>
+  <div class="hero">
+    <div class="wrap intro">
+      <div>
+        <p class="eyebrow">Inquiry <span>/</span> Research &amp; Discourse</p>
+        <h1>Case Study Explorer</h1>
+        <p class="lede">What did people try to change? Explore the choices they made, what happened next, and how influence might have worked.</p>
+      </div>
+      <div class="overview" aria-label="Collection size"><div><b id="total">—</b>Cases</div><div><b id="settings">—</b>Settings</div></div>
+    </div>
+  </div>
+  <div class="wrap body" id="explore">
+    <form id="controls" role="search" aria-label="Search and filter case studies">
+      <div class="query">
+        <label class="find">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>
+          <input id="query" type="search" autocomplete="off" aria-label="Search by case, organization or mechanism" placeholder="Search cases, organizations or mechanisms">
+        </label>
+        <button type="button" id="random" class="shuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q2 0 4-3M14 9q2-3 4-3h3m-3-3 3 3-3 3"/></svg>Random case</button>
+      </div>
+      <div class="mobile-controls"><button type="button" id="filters-toggle" aria-expanded="false" aria-controls="filters">Filters</button><button class="clear" type="reset">Clear all</button></div>
+      <div id="filters">
+        <label>Setting<select id="setting"><option value="">All settings</option></select></label>
+        <label>Behavioral objective<select id="objectives"><option value="">All objectives</option></select></label>
+        <label>Approach<select id="approach"><option value="">All approaches</option></select></label>
+        <label>Time period<select id="period"><option value="">All periods</option></select></label>
+        <button type="reset" class="clear">Clear all</button>
+      </div>
+    </form>
+    <div id="warning" role="alert" hidden>Some case studies couldn’t be loaded. <button type="button" id="retry">Try again</button></div>
+    <div class="grid">
+      <section id="browse" aria-label="Case results">
+        <div class="result-head"><h2 id="hits" role="status" aria-live="polite" tabindex="-1">Loading cases…</h2><a id="skip-story" href="#story">Read case ↓</a></div>
+        <div id="results"></div>
+      </section>
+      <article id="story" tabindex="-1" aria-label="Selected case" hidden></article>
+      <section id="empty" hidden><h2>No matching cases</h2><p>Try a broader search or clear a filter.</p><button type="reset" form="controls">Clear all</button></section>
+    </div>
+    <noscript>Enable JavaScript to browse the collection and open sources.</noscript>
+  </div>
+</main>
+<footer><div class="wrap"><span>PSYWERX · Behavioral &amp; social science in practice</span><a href="/">Back to PSYWERX →</a></div></footer>
+</body>
+</html>
