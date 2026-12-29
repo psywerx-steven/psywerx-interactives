@@ -1,8 +1,170 @@
 {
   "schemaVersion": "psywerx-research-explorer-v1",
-  "generatedAt": "2026-12-28",
-  "totalItems": 1045,
+  "generatedAt": "2026-12-29",
+  "totalItems": 1054,
   "items": [
+    {
+      "itemId": "research-edbcb1a7ea27eb1bfd14",
+      "streamTitle": "Event-driven agent continuation survived local process faults",
+      "streamSummary": "A prototype demonstrates local crash recovery for event-driven agent continuation, with broader reliability untested.",
+      "attribution": "Mukul Singh — arXiv (technical prototype preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.45175",
+      "sourcePublishedAt": "2026-12-28",
+      "dateAdded": "2026-12-29",
+      "latestSeenBriefDate": "2026-12-29",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can agents retain long-running objectives without keeping a model continuously active?",
+      "whatTheyDid": "TriggerDSL delegates monitoring, checkpoints and wake-up conditions to a conventional control plane. A single-host prototype was tested using 7,000 differential traces, 14,000 metamorphic checks and fault injection.",
+      "whatTheyFound": "The runtime recovered in all nine stress runs involving 96 process terminations. Median replay throughput was about 54,000–86,000 input events per second. Distributed reliability, sustained autonomy and model-generated trigger quality were not tested.",
+      "whatItMeans": "For recurring research pipelines, evaluate durable checkpoints and explicit source-completeness conditions independently of model reasoning. Test failure recovery and duplicate delivery before deployment."
+    },
+    {
+      "itemId": "research-e9cb6a38bb16ff856ddb",
+      "streamTitle": "AI news search reduced external source visits without detectable immediate outcome differences",
+      "streamSummary": "A 367-person study finds high zero-click use in AI search alongside null immediate outcome comparisons.",
+      "attribution": "Rieger, Christina, Hirak, Dietze and Yu — arXiv (preregistered user study; forthcoming CHIIR 2027)",
+      "sourceUrl": "https://arxiv.org/abs/2612.44610",
+      "sourcePublishedAt": "2026-12-28",
+      "dateAdded": "2026-12-29",
+      "latestSeenBriefDate": "2026-12-29",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Does the interface used to search for news affect how people seek, evaluate and summarize information?",
+      "whatTheyDid": "A preregistered crowdsourced study assigned 367 participants to ranked links, enhanced search results or conversational AI search and asked them to prepare a news assessment for a friend.",
+      "whatTheyFound": "No differences were detected in immediate concept coverage, critical reasoning, reception or perceived uncertainty. In AI mode, 86% of searches involved no external link visit. Topic and prior-knowledge differences were exploratory. Long-term effects remain unknown.",
+      "whatItMeans": "In media literacy research, measure actual source inspection separately from the quality of immediate summaries. Test whether people can trace and independently verify claims after using conversational search."
+    },
+    {
+      "itemId": "research-8f87b6bdc50aa0dbdb53",
+      "streamTitle": "Question-guided evidence acquisition can look like better prediction",
+      "streamSummary": "A technical study separates the value of question-guided evidence collection from evidence of genuine predictive improvement.",
+      "attribution": "Chattopadhyay, Abdul-Muumin and Roy — arXiv (technical evaluation preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.45303",
+      "sourcePublishedAt": "2026-12-28",
+      "dateAdded": "2026-12-29",
+      "latestSeenBriefDate": "2026-12-29",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can an agent use its own questions to build a knowledge graph without confusing evidence selection with predictive accuracy?",
+      "whatTheyDid": "Q-PAIR processed 609 news articles twice in chronological order, comparing graph construction with and without prior facts and open questions. The authors also evaluated two multi-hop question-answering benchmarks.",
+      "whatTheyFound": "The advantage of anticipated over alternative facts rose from 2.9 to 7.9 percentage points across graph conditions. Evaluating both question sets against the same graph did not show clear predictive improvement. Question indexing and cross-view entity links improved benchmark answers.",
+      "whatItMeans": "Separate evidence retrieval performance from prediction accuracy in research knowledge graphs. Evaluate forecasts against an independently collected record, including evidence that the agent did not select."
+    },
+    {
+      "itemId": "research-8719006186204d4b6764",
+      "streamTitle": "Adaptive pilot sample sizes can improve multiple-hypothesis testing",
+      "streamSummary": "An adaptive sample-splitting method aims to preserve error control while improving power across multiple hypotheses.",
+      "attribution": "Gui, Engelman, Herd, Sicinski, Small and Ren — arXiv (statistical methodology preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.44988",
+      "sourcePublishedAt": "2026-12-28",
+      "dateAdded": "2026-12-29",
+      "latestSeenBriefDate": "2026-12-29",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How much data should be reserved for exploratory screening versus confirmatory testing when the optimal split is unknown?",
+      "whatTheyDid": "AdaPlan expands a pilot sample until a stopping criterion is reached. The authors derive error-control results, run simulations and apply the method to the Wisconsin Longitudinal Study.",
+      "whatTheyFound": "The procedure controls family-wise error and approaches optimal fixed-split power under stated separation conditions. Simulations tracked optimal pilot sizes; the observational application identified associations of childhood socioeconomic status with adult outcomes. These associations do not establish causation.",
+      "whatItMeans": "Evaluate adaptive splitting for studies screening many candidate behavioral predictors or outcomes while preserving a separate confirmatory sample. Check the method’s assumptions before applying it to dependent or clustered data."
+    },
+    {
+      "itemId": "research-6f10db0fcd94e2cfb4dd",
+      "streamTitle": "Delegation can displace the engagement that builds interpretive expertise",
+      "streamSummary": "A longitudinal reflexive study distinguishes delegation that supports interpretation from delegation that replaces it.",
+      "attribution": "Guridi, Ichihara, McClearn, Kang and Cortés-Rico — arXiv (qualitative longitudinal study; reported CHI 2027 acceptance)",
+      "sourceUrl": "https://arxiv.org/abs/2612.44937",
+      "sourcePublishedAt": "2026-12-28",
+      "dateAdded": "2026-12-29",
+      "latestSeenBriefDate": "2026-12-29",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "How does AI delegation alter qualitative researchers’ relationship with their evidence?",
+      "whatTheyDid": "Five qualitative researchers conducted a nine-month diary and collaborative autoethnographic investigation of their own AI use and non-use.",
+      "whatTheyFound": "Some delegations eased procedural or language barriers; others reduced direct engagement with material that builds familiarity and interpretive judgment. Researchers’ boundaries changed as tools and working conditions evolved. This reflexive small-sample design cannot estimate prevalence or causal effects.",
+      "whatItMeans": "For qualitative evidence synthesis, record which tasks are delegated and why. Preserve direct reading and interpretation where those activities build the expertise needed to detect errors."
+    },
+    {
+      "itemId": "research-2eb1a9526785a0846151",
+      "streamTitle": "Fixed confidence gates failed under harder agent tasks",
+      "streamSummary": "Formal analysis and model evaluations show why fixed confidence thresholds can fail after task difficulty changes.",
+      "attribution": "Saluja, Aghazadeh and Pishro-Nik — arXiv (formal analysis and technical evaluation preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.45280",
+      "sourcePublishedAt": "2026-12-28",
+      "dateAdded": "2026-12-29",
+      "latestSeenBriefDate": "2026-12-29",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can autonomous agents limit accumulated harm when errors are hidden and task difficulty changes?",
+      "whatTheyDid": "The authors derive audit-budget bounds and compare oversight rules using decisions from two AI models under easier and harder tasks.",
+      "whatTheyFound": "A fixed 0.9 confidence threshold stayed within a small harm budget on easy tasks but exceeded it in over 90% of runs after difficulty increased. The proposed rules reduced breaches below 5% by referring more decisions to reviewers. Formal guarantees depend on the model assumptions and reviewer reliability.",
+      "whatItMeans": "Test research-agent quality gates under distribution shifts and retain random independent audits even after strong historical performance. Budget reviewer effort explicitly rather than relying on model confidence alone."
+    },
+    {
+      "itemId": "research-0fcb2dfcbd07b9b581d8",
+      "streamTitle": "Friction in AI assistance has task-dependent effects",
+      "streamSummary": "A randomized study finds that uncertainty cues and withholding recommendations have different benefits and costs across tasks.",
+      "attribution": "Zhang, Tan, Zhang, Yang and Lee — arXiv (randomized vignette experiment preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.44473",
+      "sourcePublishedAt": "2026-12-28",
+      "dateAdded": "2026-12-29",
+      "latestSeenBriefDate": "2026-12-29",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "When does making AI assistance less effortless improve human judgment rather than impede it?",
+      "whatTheyDid": "A randomized between-subjects experiment assigned 453 US adults to 16 combinations of four hypothetical tasks and four fixed AI response styles, varying uncertainty cues and omission of final recommendations.",
+      "whatTheyFound": "Uncertainty cues improved self-reported critical thinking in the high-stakes, low-creativity scenario. Withholding recommendations supported autonomy and diversity in creative tasks but reduced correctness in a routine task. The study used fixed responses and hypothetical scenarios, not sustained real-world interaction.",
+      "whatItMeans": "Test different forms of friction in practitioner training according to task demands. Use objective accuracy and delayed unaided reasoning alongside self-report rather than assuming that friction always improves judgment."
+    },
+    {
+      "itemId": "research-1d05f0d52d1b30cf30c1",
+      "streamTitle": "Shared agent context did not replace coordination in a research team",
+      "streamSummary": "A team case study documents changing specialist roles and persistent coordination demands after agent adoption.",
+      "attribution": "Tankelevitch and Lindley — arXiv (organizational case study preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.43932",
+      "sourcePublishedAt": "2026-12-27",
+      "dateAdded": "2026-12-29",
+      "latestSeenBriefDate": "2026-12-29",
+      "primaryCategory": "operations-strategy",
+      "categories": [
+        "operations-strategy"
+      ],
+      "questionAndWhy": "How do organizations adapt workflows and expertise boundaries when agents take on scientific tasks?",
+      "whatTheyDid": "A qualitative case study of one interdisciplinary science team combined interviews, observation of collaborative sessions and human–AI interaction logs.",
+      "whatTheyFound": "Shared specifications and context enabled domain scientists to conduct analyses previously requiring specialists, shifting specialist effort toward review. Verification and attention demands remained, and shared context alone did not sustain team awareness or cross-disciplinary handoffs. One team cannot establish broad effectiveness.",
+      "whatItMeans": "For analytical organizations, test living specifications alongside explicit handoff and verification responsibilities. Assess whether staff can explain and independently review outputs rather than counting completed tasks alone."
+    },
+    {
+      "itemId": "research-5bb192d60a81e416320b",
+      "streamTitle": "Beliefs may not translate into action when decision rules are unclear",
+      "streamSummary": "Investment experiments distinguish uncertainty about outcomes from uncertainty about translating beliefs into actions.",
+      "attribution": "Jeffrey Yang — Journal of the European Economic Association (accepted experimental research)",
+      "sourceUrl": "https://doi.org/10.1093/jeea/jvag088",
+      "sourcePublishedAt": "2026-12-24",
+      "dateAdded": "2026-12-29",
+      "latestSeenBriefDate": "2026-12-29",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Why do subjective expectations often predict choices less strongly than economic theory anticipates?",
+      "whatTheyDid": "An accepted economics paper reports preregistered investment and intervention experiments examining uncertainty about how beliefs map to choices.",
+      "whatTheyFound": "Greater uncertainty weakened the connection between beliefs and decisions, reduced responses to new information and discouraged information acquisition. Reducing uncertainty strengthened responsiveness to beliefs. Generalization beyond the experimental setting is not established.",
+      "whatItMeans": "In decision-support evaluations, measure whether users know how to act on information, not only whether they believe it. Test decision aids separately from informational interventions."
+    },
     {
       "itemId": "research-ce52b62cc7ca233e1d92",
       "streamTitle": "Multiple team membership has competing associations with adaptability",
@@ -19535,6 +19697,28 @@
     }
   ],
   "briefs": [
+    {
+      "briefDate": "2026-12-29",
+      "briefType": "daily",
+      "totalItems": 9,
+      "categoryCounts": {
+        "behavioral-science": 4,
+        "technology-modeling": 4,
+        "operations-strategy": 1,
+        "application-analysis": 0
+      },
+      "itemIds": [
+        "research-5bb192d60a81e416320b",
+        "research-e9cb6a38bb16ff856ddb",
+        "research-0fcb2dfcbd07b9b581d8",
+        "research-6f10db0fcd94e2cfb4dd",
+        "research-1d05f0d52d1b30cf30c1",
+        "research-8f87b6bdc50aa0dbdb53",
+        "research-edbcb1a7ea27eb1bfd14",
+        "research-2eb1a9526785a0846151",
+        "research-8719006186204d4b6764"
+      ]
+    },
     {
       "briefDate": "2026-12-28",
       "briefType": "daily",
