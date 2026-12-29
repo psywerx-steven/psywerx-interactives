@@ -1,4 +1,5 @@
 """Offline and repository-integration acceptance tests for the homepage launch."""
+import hashlib
 import importlib.util
 import json
 import re
@@ -95,7 +96,15 @@ class HomepageTests(unittest.TestCase):
     def test_all_root_assets_exist(self):
         page = (REPO / "index.html").read_text(encoding="utf-8")
         for asset in re.findall(r'(?:src|href)="(assets/[^\"]+)"', page):
-            self.assertTrue((REPO / asset).is_file(), asset)
+            self.assertTrue((REPO / asset.partition("?")[0]).is_file(), asset)
+
+    def test_homepage_uses_current_archive_script_and_styles(self):
+        for base in [REPO, PREVIEW]:
+            page = (base / "index.html").read_text(encoding="utf-8")
+            for name in ("home.js", "home.css"):
+                content = (base / "assets" / name).read_text(encoding="utf-8")
+                version = hashlib.sha256(content.encode("utf-8")).hexdigest()[:12]
+                self.assertIn(f'"assets/{name}?v={version}"', page)
 
     def test_release_build_is_deterministic(self):
         context, root = temporary_source()
