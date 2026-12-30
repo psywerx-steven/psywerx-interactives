@@ -296,8 +296,8 @@ def shell(title: str, description: str, path: str, content: str, directory: bool
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)} | PSYWERX">
 <meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{ORIGIN}/assets/brand-banner.webp">
 <link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/cognitive-security/topic/guides.css?v=2">
-<link rel="stylesheet" href="/shared/site-header.css?v=3">
-<script defer src="/shared/site-header.js?v=3"></script>
+<link rel="stylesheet" href="/shared/site-header.css?v=4">
+<script defer src="/shared/site-header.js?v=4"></script>
 <script src="/cognitive-security/topic/guides.js?v=2" defer></script></head><body>
 <a class="skip-link" href="#main">Skip to content</a>
 {header}
