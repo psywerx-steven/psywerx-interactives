@@ -1,0 +1,40 @@
+// The links and native disclosures stay usable when scripting is disabled.
+(() => {
+  'use strict';
+  const header = document.querySelector('.psywerx-global-header');
+  if (!header) return;
+  const menus = header.querySelectorAll('details');
+  function closeExcept(target) {
+    for (const menu of menus) if (menu.open && !menu.contains(target)) menu.open = false;
+  }
+  document.addEventListener('focusin', event => closeExcept(event.target));
+  document.addEventListener('click', event => {
+    if (event.target.closest('.psywerx-global-header a')) closeExcept(null);
+    else closeExcept(event.target);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape' || event.defaultPrevented) return;
+    for (const menu of menus) {
+      if (!menu.open) continue;
+      menu.open = false;
+      menu.querySelector('summary').focus();
+    }
+  });
+  matchMedia('(max-width: 980px)').addEventListener('change', () => closeExcept(null));
+  if (location.pathname === '/homepage-preview/') {
+    for (const a of header.querySelectorAll('a[href^="/#"]')) a.href = a.hash;
+  }
+  const mark = () => {
+    const path = location.pathname.replace(/index\.html$/, '');
+    const section = location.hash;
+    const current = path === '/homepage-preview/' ? '/' : path;
+    const sectionLink = section && Array.from(header.querySelectorAll('a')).some(a => a.hash === section);
+    for (const a of header.querySelectorAll('nav a')) {
+      if ((a.pathname === current || a.pathname === path) && a.hash === (sectionLink ? section : '')) {
+        a.setAttribute('aria-current', sectionLink ? 'location' : 'page');
+      } else a.removeAttribute('aria-current');
+    }
+  };
+  mark();
+  window.addEventListener('hashchange', mark);
+})();

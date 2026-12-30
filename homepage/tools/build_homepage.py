@@ -122,7 +122,7 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
     selected = public_page["items"]
 
     def tool_url(path: str) -> str:
-        return site["currentToolsOrigin"].rstrip("/") + path if tool_links == "preview" else "." + path
+        return ".." + path if tool_links == "preview" else "." + path
 
     def area_tools(area: dict) -> str:
         output_tools = []
@@ -144,7 +144,6 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
         return "".join(output_tools)
 
     cards = []
-    mega = []
     nodes = []
     for area in platform:
         has_live = any(tool["status"] == "live" for tool in area["tools"])
@@ -158,10 +157,6 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
             f'<span class="area-label">{esc(area["label"])}</span><h3>{esc(area["domain"])}</h3><p class="area-description">{esc(area["description"])}</p>'
             f'<span class="area-open"><span>{footer}</span><span class="area-plus" aria-hidden="true">+</span></span></summary>'
             f'<ul class="area-tools">{area_tools(area)}</ul></details>'
-        )
-        mega.append(
-            f'<a class="mega-link" href="#area-{area["id"]}">{icon(area["icon"])}<div><strong>{esc(area["label"])}</strong>'
-            f'<span>{esc(area["domain"])}</span></div></a>'
         )
         nodes.append(
             f'<button type="button" class="map-node map-node-{area["id"]}" data-area="{area["id"]}" '
@@ -220,7 +215,6 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
         "DRIVERS_URL": esc(tool_url("/drivers/")),
         "CASES_URL": esc(tool_url("/case-studies/")),
         "COGNITIVE_URL": esc(tool_url("/cognitive-security/")),
-        "MEGA_LINKS": "".join(mega),
         "AREA_CARDS": "".join(cards),
         "MAP_NODES": "".join(nodes),
         "FILTERS": filters,
@@ -237,6 +231,20 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
         "CHANGE_ICON": icon("change"),
     }
     template = (root / "src/homepage.template.html").read_text(encoding="utf-8")
+    # Keep the public homepage stable while the alternative layout is under review.
+    assets = list(STATIC_ASSETS)
+    if mode == "preview":
+        assets.append("preview.css")
+        stylesheet = f'<link rel="stylesheet" href="assets/preview.css?v={asset_version("preview.css")}">'
+        template = template.replace("</head>", "  " + stylesheet + "\n</head>")
+        lead = (root / "src/preview-layout.html").read_text(encoding="utf-8")
+        archive = template[template.index('<section id="from-the-archive"'):template.index('<section id="platform"')].strip()
+        archive = archive.replace('From the archive</h2>', 'Case of the day</h2>')
+        lead = lead.replace("{{DAILY_CASE}}", archive)
+        template = template[:template.index('  <section class="hero"')] + lead + "\n" + template[template.index('  <section id="platform"'):]
+        template = template[:template.index('<aside id="research"')] + template[template.index('</aside>')+8:]
+        template = template.replace("Make room for practice.", "Behavioral science for influence professionals")
+        template = template.replace("Learning modules, courses, exercises, and games that help turn behavioral knowledge into practical skill.", "A free, self-paced online course is in development. Learn how to apply behavioral science to influence work across disciplines.")
     for key, value in replacements.items():
         template = template.replace("{{" + key + "}}", value)
     if re.search(r"{{[A-Z_]+}}", template):
@@ -244,7 +252,7 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
 
     assets_dir = site_dir / "assets"
     assets_dir.mkdir(parents=True, exist_ok=True)
-    for asset in STATIC_ASSETS:
+    for asset in assets:
         source = root / "src/assets" / asset
         destination = assets_dir / asset
         if source.suffix in (".css", ".js"):
@@ -263,7 +271,7 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
     javascript = "window.PSYWERX_HOME = " + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";\n"
     write(site_dir / "assets/home-data.js", javascript)
 
-    managed = [site_dir / "index.html", site_dir / "assets/home-data.js"] + [site_dir / "assets" / asset for asset in STATIC_ASSETS]
+    managed = [site_dir / "index.html", site_dir / "assets/home-data.js"] + [site_dir / "assets" / asset for asset in assets]
     if mode == "release":
         write(site_dir / "robots.txt", "User-agent: *\nAllow: /\nSitemap: https://psywerx.io/sitemap.xml\n")
         write(

@@ -285,6 +285,7 @@ def render_episode(corpus: Corpus, e: dict[str, Any], order: int) -> str:
 
 def shell(title: str, description: str, path: str, content: str, directory: bool = False) -> str:
     canonical = ORIGIN + path
+    header = (Path(__file__).resolve().parents[2] / 'shared/site-header.html').read_text(encoding='utf-8').strip()
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)} | PSYWERX</title><meta name="description" content="{esc(description)}">
@@ -294,10 +295,22 @@ def shell(title: str, description: str, path: str, content: str, directory: bool
 <meta property="og:image:alt" content="PSYWERX: applied understanding of human behavior">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(title)} | PSYWERX">
 <meta name="twitter:description" content="{esc(description)}"><meta name="twitter:image" content="{ORIGIN}/assets/brand-banner.webp">
-<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/cognitive-security/topic/guides.css">
-<script src="/cognitive-security/topic/guides.js" defer></script></head><body>
+<link rel="icon" href="/assets/favicon.png"><link rel="stylesheet" href="/cognitive-security/topic/guides.css?v=2">
+<link rel="stylesheet" href="/shared/site-header.css?v=2">
+<script defer src="/shared/site-header.js?v=2"></script>
+<script src="/cognitive-security/topic/guides.js?v=2" defer></script></head><body>
 <a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="header-inner">{link('/', 'PSYWERX', 'wordmark', **{'aria-label':'PSYWERX home'})}<span class="product-name">Cognitive Security<br><strong>Practitioner Discourse Map</strong></span><nav aria-label="Main navigation">{link('/cognitive-security/','Explorer')}{link('/cognitive-security/topic/','Topic Guides','active')}{link('/cognitive-security/?view=methodology','Methodology')}</nav></div></header>
+{header}
+<div class="psywerx-product-bar">
+    <div class="psywerx-product-bar__inner">
+      <span class="psywerx-product-context">Cognitive Security</span>
+      <nav class="psywerx-product-nav" aria-label="Cognitive Security">
+        <a href="/cognitive-security/">Explorer</a>
+        <a href="/cognitive-security/topic/" aria-current="page">Topic Guides</a>
+        <a href="/cognitive-security/?view=methodology">Methodology</a>
+      </nav>
+    </div>
+  </div>
 <main id="main" class="guide-main" tabindex="-1">{content}</main>
 <footer class="guide-footer"><p>{esc(CAVEAT)}</p><p>Curated entry points, not a complete taxonomy or a ranking of guests. Material describes the podcast discourse; earlier episodes are not current technical or legal guidance.</p><p>{link('/cognitive-security/?view=methodology','Methodology and limitations')} · {link('/cognitive-security/','Cognitive Security Explorer')} · {link('/','PSYWERX home')}</p></footer>
 <div class="sr-only" id="guide-status" role="status" aria-live="polite"></div></body></html>\n'''

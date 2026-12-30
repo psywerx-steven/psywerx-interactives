@@ -7,14 +7,58 @@
   <meta name="theme-color" content="#073653">
   <title>Research & Publications Explorer | PSYWERX</title>
   <link rel="icon" href="/assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="assets/research.css">
+  <link rel="stylesheet" href="assets/research.css?v=2">
   <script src="assets/research.js" defer></script>
+  <link rel="stylesheet" href="/shared/site-header.css?v=2">
+  <script defer src="/shared/site-header.js?v=2"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<header class="site-header">
-  <a class="brand" href="/"><img src="/assets/wordmark.webp" alt="PSYWERX"></a>
-  <nav aria-label="Main navigation"><a href="/">Home</a><a href="/drivers/">Drivers</a><a href="/cognitive-security/">Cognitive Security</a><a aria-current="page" href="/research/">Research</a></nav>
+<header class="psywerx-global-header">
+  <div class="psywerx-global-header__inner">
+    <a class="psywerx-global-brand" href="https://psywerx.io/" aria-label="PSYWERX home">
+      <img src="/assets/wordmark.webp" alt="PSYWERX" width="640" height="130">
+    </a>
+    <nav class="psywerx-global-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <details class="psywerx-explore-menu" id="explore-menu">
+        <summary>Explore</summary>
+        <div class="psywerx-explore-panel">
+          <span class="psywerx-nav-label">Live tools</span>
+          <a href="/drivers/"><strong>Driver Taxonomy Explorer</strong><span>Find factors that shape behavior.</span></a>
+          <a href="/case-studies/"><strong>Case Study Explorer</strong><span>See how people tried to influence behavior.</span></a>
+          <a href="/cognitive-security/"><strong>Cognitive Security Explorer</strong><span>Explore practitioner discourse across podcast episodes.</span></a>
+          <a href="/research/"><strong>Research &amp; Publications</strong><span>Search research and past Daily Briefs.</span></a>
+          <span class="psywerx-nav-label">Reference</span>
+          <a href="/drivers/codebook/"><strong>Driver Codebook</strong></a>
+          <a href="/cognitive-security/topic/"><strong>Topic Guides</strong></a>
+          <a href="/#platform"><strong>All platform areas</strong></a>
+        </div>
+      </details>
+      <a href="/case-studies/">Cases</a>
+      <a href="/research/">Research</a>
+      <a href="/#learning-section">Learn</a>
+      <a href="/#about">About</a>
+      <a class="psywerx-subscribe" href="/#newsletter">Subscribe</a>
+    </nav>
+    <details class="psywerx-mobile-menu" id="mobile-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Mobile navigation">
+        <a href="/">Home</a>
+        <span class="psywerx-nav-label">Explore</span>
+        <a href="/drivers/">Drivers</a>
+        <a href="/case-studies/">Cases</a>
+        <a href="/cognitive-security/">Cognitive Security</a>
+        <a href="/research/">Research</a>
+        <a href="/drivers/codebook/">Driver Codebook</a>
+        <a href="/cognitive-security/topic/">Topic Guides</a>
+        <a href="/#platform">All platform areas</a>
+        <a href="/#learning-section">Learn</a>
+        <a href="/#about">About</a>
+        <a class="psywerx-subscribe" href="/#newsletter">Subscribe</a>
+      </nav>
+    </details>
+  </div>
 </header>
 <main id="main">
   <section class="hero">
@@ -23,14 +67,17 @@
     <p class="lede">Explore research, methods, operational developments, and analytical work surfaced through the PSYWERX Daily Brief.</p>
     <div class="stats" aria-label="Research archive summary"><div><strong id="item-total">0</strong><span>research items</span></div><div><strong id="brief-total">0</strong><span>daily briefs</span></div><div><strong id="archive-span">—</strong><span>archive span</span></div></div>
   </section>
+
   <section class="explorer" aria-labelledby="explorer-title">
     <div class="explorer-head"><div><p class="eyebrow">EXPLORE THE ARCHIVE</p><h2 id="explorer-title">Find what matters.</h2></div><div class="view-switch" role="group" aria-label="Research view"><button class="active" type="button" data-view="items" aria-pressed="true">Research items</button><button type="button" data-view="briefs" aria-pressed="false">Daily briefs</button></div></div>
+
     <div class="controls" id="explorer-controls">
       <label class="search"><span>Search</span><input id="search" type="search" placeholder="Search findings, methods, topics, or sources…" autocomplete="off"></label>
       <fieldset class="area-filter"><legend>Filter by area</legend><div class="chips"><button class="chip active" type="button" data-category="all" aria-pressed="true">All</button><button class="chip" type="button" data-category="behavioral-science" aria-pressed="false">Behavioral Science</button><button class="chip" type="button" data-category="technology-modeling" aria-pressed="false">Technology & Modeling</button><button class="chip" type="button" data-category="operations-strategy" aria-pressed="false">Operations & Strategy</button><button class="chip" type="button" data-category="application-analysis" aria-pressed="false">Application & Analysis</button></div></fieldset>
       <fieldset class="date-filter"><legend>Daily Brief date</legend><div class="date-fields"><label><span>From</span><input id="date-from" type="date"></label><label><span>To</span><input id="date-to" type="date"></label></div></fieldset>
       <div class="filter-actions"><button id="clear-filters" class="clear-button" type="button">Clear filters</button><span id="filter-note">Filters apply to both research items and Daily Briefs.</span></div>
     </div>
+
     <div class="archive-summary" aria-label="Current research selection"><div><strong id="filtered-items">0</strong><span>matching items</span></div><div><strong id="filtered-briefs">0</strong><span>matching briefs</span></div><div id="category-summary" class="category-summary"></div></div>
     <div class="toolbar"><span id="result-count" role="status" aria-live="polite"></span><span id="sort-note">Newest first</span></div>
     <div id="items-view" class="results"></div>
