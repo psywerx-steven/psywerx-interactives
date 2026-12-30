@@ -102,10 +102,6 @@
       const area = document.getElementById(hash.slice(1));
       if (area) area.open = true;
     }
-    ['explore-menu', 'mobile-menu'].forEach(id => {
-      const menu = document.getElementById(id);
-      if (menu) menu.open = false;
-    });
   });
   window.addEventListener('hashchange', revealHashArea);
   revealHashArea();
@@ -119,13 +115,30 @@
     } catch (_) {}
   }
 
+  const more = $('#front-more');
+  let feedLimit = 3;
+  if (more) more.addEventListener('click', () => {
+    feedLimit += 3;
+    applyFilters(false);
+  });
+
   function applyFilters(updateUrl = true) {
+    if (more && updateUrl) feedLimit = 3;
     const cards = $$('.feed-item');
     let visible = 0;
     cards.forEach(card => {
       const categories = (card.dataset.categories || '').split(' ');
       card.hidden = selected.size > 0 && !categories.some(id => selected.has(id));
-      if (!card.hidden) visible += 1;
+      if (card.hidden) return;
+      visible += 1;
+      if (!more) return;
+      card.hidden = visible > feedLimit;
+      const heading = card.querySelector('h3');
+      if (!card.hidden && heading && !heading.querySelector('a') && /^research-[0-9a-f]{20}$/.test(card.dataset.feedId)) {
+        const link = node('a', heading.textContent);
+        link.href = '/research/?item=' + encodeURIComponent(card.dataset.feedId);
+        heading.replaceChildren(link);
+      }
     });
     filterButtons.forEach(button => {
       const active = button.dataset.filter === 'all' ? selected.size === 0 : selected.has(button.dataset.filter);
@@ -133,6 +146,11 @@
       button.setAttribute('aria-pressed', String(active));
     });
     $('#feed-result-count').textContent = visible + ' ' + (visible === 1 ? 'selection' : 'selections');
+    if (more) {
+      more.hidden = visible <= feedLimit;
+      loadOlderButton.hidden = !more.hidden || !safeFeedPageUrl(nextPage);
+      $('#feed-result-count').textContent = 'Showing ' + Math.min(visible, feedLimit) + ' of ' + visible + ' selections';
+    }
     $('#feed-empty').hidden = visible > 0 || cards.length === 0;
     $('.feed-scroll').scrollTop = 0;
     if (updateUrl) syncFilterUrl();
@@ -180,7 +198,7 @@
     source.append(link, arrow); article.append(meta, title, summary, source); return article;
   }
 
-  function syncLoadOlder() { loadOlderButton.hidden = !safeFeedPageUrl(nextPage); }
+  function syncLoadOlder() { loadOlderButton.hidden = !!(more && !more.hidden) || !safeFeedPageUrl(nextPage); }
 
   loadOlderButton.addEventListener('click', async () => {
     const url = safeFeedPageUrl(nextPage); if (!url) return;
@@ -192,6 +210,7 @@
       if (page.schemaVersion !== 'psywerx-public-research-stream-v1' || !Array.isArray(page.items) || !page.items.every(validPublicItem)) throw new Error('Research page is invalid');
       const container = $('#feed-items'); const initialEmpty = container.querySelector('.feed-empty'); if (initialEmpty) initialEmpty.remove();
       page.items.forEach(item => { if (loadedIds.has(item.itemId)) return; loadedIds.add(item.itemId); container.append(renderFeedCard(item)); });
+      if (more) feedLimit += 3;
       nextPage = page.nextPage ? new URL(page.nextPage, new URL('../', url)).href : null; applyFilters(false);
     } catch (_) { $('#feed-result-count').textContent = 'Older selections could not be loaded'; }
     finally { loadOlderButton.disabled = false; loadOlderButton.textContent = 'Load older selections →'; syncLoadOlder(); }
@@ -228,7 +247,7 @@
   const streamLink = $$('.tool-link').find(anchor => (anchor.textContent || '').includes('View research stream'));
   if (streamLink) { streamLink.href = '/research/'; streamLink.textContent = 'Explore research archive →'; }
   const feedActions = $('.feed-actions');
-  if (feedActions && !feedActions.querySelector('a[href="/research/"]')) {
+  if (feedActions && !more && !feedActions.querySelector('a[href="/research/"]')) {
     const archiveLink = node('a', 'Explore full archive →', 'text-button'); archiveLink.href = '/research/'; feedActions.prepend(archiveLink);
   }
   refreshLiveResearch();
@@ -287,17 +306,4 @@
   // The featured explorer and normal navigation remain available if the archive is offline.
   mountArchive().catch(() => {});
 
-  document.addEventListener('keydown', event => {
-    if (event.key !== 'Escape') return;
-    ['explore-menu', 'mobile-menu'].forEach(id => {
-      const menu = document.getElementById(id);
-      if (menu && menu.open) { menu.open = false; menu.querySelector('summary').focus(); }
-    });
-  });
-  document.addEventListener('click', event => {
-    ['explore-menu', 'mobile-menu'].forEach(id => {
-      const menu = document.getElementById(id);
-      if (menu && menu.open && !menu.contains(event.target)) menu.open = false;
-    });
-  });
 })();

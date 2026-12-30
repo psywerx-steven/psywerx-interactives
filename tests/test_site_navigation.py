@@ -14,11 +14,14 @@ CANONICAL_HOME = SITE_CONFIG["targetOrigin"].rstrip("/") + "/"
 PUBLIC_PAGES = {
     "/": REPO / "index.html",
     "/homepage-preview/": REPO / "homepage-preview/index.html",
+    "/research/": REPO / "research/index.html",
+    "/case-studies/": REPO / "case-studies/index.html",
+    **{str(path.relative_to(REPO)): path for path in (REPO / "cognitive-security/topic").rglob("index.html")},
     "/drivers/": REPO / "drivers/index.html",
     "/drivers/codebook/": REPO / "drivers/codebook/index.html",
     "/cognitive-security/": REPO / "cognitive-security/index.html",
 }
-GLOBAL_LABELS = ("Home", "Explore", "Research", "Learn", "About", "Live tools")
+GLOBAL_LABELS = ("Home", "Explore", "Research", "Learn", "About", "Live tools", "Subscribe", "Cases")
 
 
 def header_markup(page: str) -> str:
@@ -65,6 +68,20 @@ class SiteNavigationTests(unittest.TestCase):
                 for label in GLOBAL_LABELS:
                     self.assertIn(label, header)
 
+    def test_header_matches_shared_markup(self):
+        expected = (REPO / "shared/site-header.html").read_text(encoding="utf-8").strip()
+        def normalized(value):
+            return value.replace('href="' + CANONICAL_HOME + '"', 'href="/"').replace(' aria-current="page"', '')
+        for route, path in PUBLIC_PAGES.items():
+            with self.subTest(route=route):
+                page = path.read_text(encoding="utf-8")
+                self.assertEqual(normalized(header_markup(page)), normalized(expected))
+                self.assertIn('/shared/site-header.css?', page)
+                self.assertIn('/shared/site-header.js?', page)
+                self.assertIn('src="/assets/wordmark.webp"', header_markup(page))
+        self.assertIn('id="newsletter"', PUBLIC_PAGES["/"].read_text(encoding="utf-8"))
+        self.assertNotIn("filter:brightness(0)", (REPO / "research/assets/research.css").read_text(encoding="utf-8"))
+
     def test_public_tools_load_the_shared_header_contract(self):
         expected = {
             "/drivers/": '../shared/site-header.css',
@@ -74,7 +91,7 @@ class SiteNavigationTests(unittest.TestCase):
         for route, stylesheet in expected.items():
             with self.subTest(route=route):
                 page = PUBLIC_PAGES[route].read_text(encoding="utf-8")
-                self.assertIn(f'href="{stylesheet}"', page)
+                self.assertIn('href="/' + stylesheet.lstrip('./') + '?', page)
                 self.assertIn('class="psywerx-global-header"', page)
                 self.assertIn('class="psywerx-product-bar"', page)
 

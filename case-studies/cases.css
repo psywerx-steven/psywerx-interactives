@@ -11,12 +11,12 @@ header :focus-visible,.shuffle:focus-visible{outline-color:#eeac53}
 .skip{position:absolute;left:-999px;z-index:10;background:white;padding:14px}.skip:focus{left:15px;top:15px}
 .wrap{width:min(1230px,92%);margin-inline:auto}
 header{background:white}.hero{background:var(--navy);color:white}
-.nav,.nav nav,.intro,.overview,.query,.find,#filters,.result-head,.reader-tools,.pager,.tags,.actions,.bottom,footer .wrap{display:flex;align-items:center}
-.nav,.intro,.result-head,.reader-tools,.bottom,footer .wrap{justify-content:space-between}
-.nav{height:76px;border-bottom:1px solid var(--rule)}
-.brand img{width:155px;height:auto;display:block}
-nav{gap:25px;font-size:.93rem}.nav nav a{font-weight:550;color:var(--navy);text-decoration:none;padding:9px 0}
-.nav nav a[aria-current]{color:var(--blue);font-weight:700;border-bottom:2px solid var(--blue)}
+.intro,.overview,.query,.find,#filters,.result-head,.reader-tools,.pager,.tags,.actions,.bottom,footer .wrap{display:flex;align-items:center}
+.intro,.result-head,.reader-tools,.bottom,footer .wrap{justify-content:space-between}
+
+
+
+
 .hero{background:linear-gradient(108deg,#073653 48%,#0b485c)}
 .intro{padding:36px 0 67px;gap:25px}
 .eyebrow,.label,.meta,.overview>div{text-transform:uppercase;font-size:.71rem;font-weight:750;letter-spacing:.105em;line-height:1.5}
@@ -41,7 +41,7 @@ h1{font-size:clamp(2.6rem,4.1vw,4rem);line-height:1.12;letter-spacing:-.05em;mar
 .clear{white-space:nowrap;min-height:42px;padding:0 7px}
 .mobile-controls,.back{display:none}
 .grid{display:grid;grid-template-columns:minmax(294px,31.4%) minmax(0,1fr);align-items:start;gap:26px;margin-top:26px}
-#browse{position:sticky;top:12px;display:flex;flex-direction:column;max-height:calc(100dvh - 24px);min-height:0}
+#browse{position:sticky;top:90px;display:flex;flex-direction:column;max-height:calc(100dvh - 102px);min-height:0}
 .result-head{padding:6px 3px 15px;gap:12px}#hits{font-size:1rem;letter-spacing:-.015em}#skip-story{font-size:.78rem;font-weight:600}
 #results{overflow:auto;scrollbar-width:thin;scrollbar-color:#b6c7c9 transparent;padding:3px 6px 5px 2px;margin:-3px -6px 0 -2px}
 .result{display:block;border-radius:10px;position:relative;border:1px solid var(--rule);background:white;padding:17px 21px;margin:0 0 10px;text-decoration:none;color:var(--ink)}
@@ -81,11 +81,11 @@ h1{font-size:clamp(2.6rem,4.1vw,4rem);line-height:1.12;letter-spacing:-.05em;mar
 footer{color:var(--dim);font-size:.88rem;margin:44px auto 0;padding:28px 0 36px;border-top:1px solid var(--rule)}
 footer .wrap{gap:20px;flex-wrap:wrap}
 @media(max-width:950px){
-  .overview{display:none}.intro{padding:28px 0 62px}.grid{gap:16px}.wrap{width:94%}.nav{height:69px}
+  .overview{display:none}.intro{padding:28px 0 62px}.grid{gap:16px}.wrap{width:94%}
   .result{padding:14px}.pager{gap:10px}
 }
 @media(max-width:800px){
-  .wrap{width:92%}.nav{height:60px}.brand img{width:120px}.nav nav{gap:16px;font-size:.86rem}.nav nav a:nth-child(2),.nav nav a:nth-child(3){display:none}
+  .wrap{width:92%}
   .intro{padding:25px 0 55px}.eyebrow{font-size:.64rem}.lede{font-size:.98rem;line-height:1.48}h1{font-size:clamp(1.85rem,7.6vw,2.7rem)}
   #controls{padding:10px 14px 4px}.query{flex-wrap:wrap;gap:6px}.find{gap:8px}.find input{font-size:1rem}
   .mobile-controls{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);margin-top:6px}
@@ -108,7 +108,7 @@ footer .wrap{gap:20px;flex-wrap:wrap}
   .find input::placeholder{font-size:.9rem}
 }
 @media(max-width:470px){#filters.open{grid-template-columns:1fr}.find input::placeholder{font-size:.85rem}}
-@media(max-width:365px){nav{gap:10px}.nav nav a:nth-child(4){display:none}.mobile-controls{gap:3px}.shuffle svg{display:none}.brand img{width:110px}}
+@media(max-width:365px){.mobile-controls{gap:3px}.shuffle svg{display:none}}
 @media print{header,.hero,#controls,#browse,.reader-tools,.bottom,footer,.skip,.cite:after{display:none!important}#story,.grid{display:block!important;margin:0!important;padding:0!important;border:0!important;box-shadow:none!important}.body{margin:0;width:100%}#story h3{break-after:avoid}body{background:white}.sources a:after{content:" (" attr(href) ")";font-size:.75rem}}
 
 
@@ -219,3 +219,4 @@ dialog button,.case-export button{min-height:41px}
  #picture{max-height:45dvh}
 }
 @media print{.case-export,.share-row,.views,dialog,#copy-status{display:none!important}}
+html{scroll-padding-top:80px}

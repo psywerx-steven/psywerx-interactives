@@ -151,7 +151,7 @@ class ExplorerStaticContractTests(unittest.TestCase):
             self.assertTrue((EXPLORER_DIR / filename).is_file(), filename)
         self.assertIn('href="../shared/psywerx.css"', self.html)
         self.assertIn('src="./app.js"', self.html)
-        self.assertIn('src="../shared/assets/psywerx-logo.png"', self.html)
+        self.assertIn('src="/assets/wordmark.webp"', self.html)
         self.assertEqual(
             {"https://psywerx.io/"},
             set(re.findall(r'https?://[^"\s)]+', self.combined)),

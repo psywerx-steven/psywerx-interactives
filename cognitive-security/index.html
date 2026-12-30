@@ -8,51 +8,61 @@
     content="Explore the PSYWERX Cognitive Security map across categories, subcategories, topics, themes, tensions, narratives, scenarios, and episodes."
   >
   <title>PSYWERX Cognitive Security Map</title>
-  <link rel="icon" href="data:,">
+  <link rel="icon" href="/assets/favicon.png">
   <link rel="stylesheet" href="../shared/psywerx.css">
-  <link rel="stylesheet" href="../shared/site-header.css">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="/shared/site-header.css?v=2">
+  <script defer src="/shared/site-header.js?v=2"></script>
 </head>
 <body>
   <a class="skip-link" href="#map-app">Skip to the Cognitive Security Map</a>
 
-  <header class="psywerx-global-header">
-    <div class="psywerx-global-header__inner">
-      <a class="psywerx-global-brand" href="https://psywerx.io/" aria-label="PSYWERX home">
-        <picture style="display:block">
-          <source srcset="/assets/wordmark.webp" type="image/webp">
-          <img src="../shared/assets/psywerx-logo.png" alt="PSYWERX" width="640" height="130">
-        </picture>
-      </a>
-      <nav class="psywerx-global-nav" aria-label="Main navigation">
+<header class="psywerx-global-header">
+  <div class="psywerx-global-header__inner">
+    <a class="psywerx-global-brand" href="https://psywerx.io/" aria-label="PSYWERX home">
+      <img src="/assets/wordmark.webp" alt="PSYWERX" width="640" height="130">
+    </a>
+    <nav class="psywerx-global-nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <details class="psywerx-explore-menu" id="explore-menu">
+        <summary>Explore</summary>
+        <div class="psywerx-explore-panel">
+          <span class="psywerx-nav-label">Live tools</span>
+          <a href="/drivers/"><strong>Driver Taxonomy Explorer</strong><span>Find factors that shape behavior.</span></a>
+          <a href="/case-studies/"><strong>Case Study Explorer</strong><span>See how people tried to influence behavior.</span></a>
+          <a href="/cognitive-security/"><strong>Cognitive Security Explorer</strong><span>Explore practitioner discourse across podcast episodes.</span></a>
+          <a href="/research/"><strong>Research &amp; Publications</strong><span>Search research and past Daily Briefs.</span></a>
+          <span class="psywerx-nav-label">Reference</span>
+          <a href="/drivers/codebook/"><strong>Driver Codebook</strong></a>
+          <a href="/cognitive-security/topic/"><strong>Topic Guides</strong></a>
+          <a href="/#platform"><strong>All platform areas</strong></a>
+        </div>
+      </details>
+      <a href="/case-studies/">Cases</a>
+      <a href="/research/">Research</a>
+      <a href="/#learning-section">Learn</a>
+      <a href="/#about">About</a>
+      <a class="psywerx-subscribe" href="/#newsletter">Subscribe</a>
+    </nav>
+    <details class="psywerx-mobile-menu" id="mobile-menu">
+      <summary>Menu</summary>
+      <nav aria-label="Mobile navigation">
         <a href="/">Home</a>
-        <details class="psywerx-explore-menu">
-          <summary>Explore <span aria-hidden="true">⌄</span></summary>
-          <div class="psywerx-explore-panel">
-            <a href="/drivers/"><strong>Driver Taxonomy Explorer</strong><span>Browse the behavioral ontology</span></a>
-            <a href="/drivers/codebook/"><strong>Driver Codebook</strong><span>Reference fields and governance rules</span></a>
-            <a href="/cognitive-security/"><strong>Cognitive Security Explorer</strong><span>Navigate practitioner discourse</span></a>
-            <a href="/cognitive-security/topic/"><strong>Topic Guides</strong><span>Start with curated listening paths</span></a>
-          </div>
-        </details>
-        <a href="/#research">Research</a>
+        <span class="psywerx-nav-label">Explore</span>
+        <a href="/drivers/">Drivers</a>
+        <a href="/case-studies/">Cases</a>
+        <a href="/cognitive-security/">Cognitive Security</a>
+        <a href="/research/">Research</a>
+        <a href="/drivers/codebook/">Driver Codebook</a>
+        <a href="/cognitive-security/topic/">Topic Guides</a>
+        <a href="/#platform">All platform areas</a>
         <a href="/#learning-section">Learn</a>
         <a href="/#about">About</a>
-        <a class="psywerx-global-live" href="/#live-tools">Live tools <span aria-hidden="true">↗</span></a>
+        <a class="psywerx-subscribe" href="/#newsletter">Subscribe</a>
       </nav>
-      <details class="psywerx-mobile-menu">
-        <summary aria-label="Open navigation"><span aria-hidden="true">☰</span> Menu</summary>
-        <nav aria-label="Mobile navigation">
-          <a href="/">Home</a>
-          <a href="/#platform">Explore</a>
-          <a href="/#research">Research</a>
-          <a href="/#learning-section">Learn</a>
-          <a href="/#about">About</a>
-          <a href="/#live-tools">Live tools</a>
-        </nav>
-      </details>
-    </div>
-  </header>
+    </details>
+  </div>
+</header>
   <div class="psywerx-product-bar">
     <div class="psywerx-product-bar__inner">
       <span class="psywerx-product-context">Cognitive Security</span>
