@@ -7,7 +7,11 @@
   function closeExcept(target) {
     for (const menu of menus) if (menu.open && !menu.contains(target)) menu.open = false;
   }
-  document.addEventListener('focusin', event => closeExcept(event.target));
+  // Defer closing siblings on a tap until after the new summary is clicked.
+  // Otherwise collapsing the open panel moves the next item beneath the pointer.
+  document.addEventListener('focusin', event => {
+    if (!header.contains(event.target) || event.target.matches(':focus-visible')) closeExcept(event.target);
+  });
   document.addEventListener('click', event => {
     if (event.target.closest('.psywerx-global-header a')) closeExcept(null);
     else closeExcept(event.target);

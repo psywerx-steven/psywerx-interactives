@@ -21,7 +21,8 @@ PUBLIC_PAGES = {
     "/drivers/codebook/": REPO / "drivers/codebook/index.html",
     "/cognitive-security/": REPO / "cognitive-security/index.html",
 }
-GLOBAL_LABELS = ("Home", "Explore", "Research", "Learn", "About", "Understand behavior", "Influence behavior", "Examine evidence", "Develop skills", "Subscribe", "Cases")
+SECTIONS = ["Understand behavior", "Influence behavior", "Examine evidence", "Develop skills"]
+GLOBAL_LABELS = ("Home", *SECTIONS, "About", "Subscribe")
 
 
 def header_markup(page: str) -> str:
@@ -67,6 +68,21 @@ class SiteNavigationTests(unittest.TestCase):
 
                 for label in GLOBAL_LABELS:
                     self.assertIn(label, header)
+
+    def test_sections_are_first_level_items_on_both_menus(self):
+        for route, path in PUBLIC_PAGES.items():
+            header = header_markup(path.read_text(encoding="utf-8"))
+            menus = re.findall(r"<nav\b[^>]*>(.*?)</nav>", header, flags=re.S)
+            self.assertEqual(len(menus), 2, route)
+            for menu in menus:
+                # Check the top row, not labels inside a single disclosure.
+                self.assertEqual(re.findall(r"<summary>([^<]+)</summary>", menu), SECTIONS, route)
+                row = re.sub(r"<details\b.*?</details>", "", menu, flags=re.S)
+                self.assertEqual(re.findall(r"<a\b[^>]*>([^<]+)</a>", row), ["Home", "About", "Subscribe"], route)
+                self.assertNotIn("Explore", menu, route)
+                self.assertEqual(menu.count('class="psywerx-section-panel"'), 4)
+                self.assertIn('href="/drivers/codebook/"', menu)
+                self.assertIn('href="/cognitive-security/topic/"', menu)
 
     def test_header_matches_shared_markup(self):
         expected = (REPO / "shared/site-header.html").read_text(encoding="utf-8").strip()

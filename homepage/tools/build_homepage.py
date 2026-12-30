@@ -81,8 +81,16 @@ def https_url(value) -> bool:
         return False
 
 
+SECTION_LINKS = {
+    "understand": ("/drivers/codebook/", "Driver Codebook"),
+    "influence": ("/#platform", "All platform areas"),
+    "evidence": ("/cognitive-security/topic/", "Topic Guides"),
+    "skills": ("/#learning-section", "Learning overview"),
+}
+
+
 def resource_groups(groups, platform, *, menu=False):
-    """Keep the Explore menu and homepage tiles on the same directory and link rules."""
+    """Use the same directory and link rules for top-level menus and homepage tiles."""
     row_class = "psywerx-menu-resource" if menu else "resource"
     badge = "psywerx-availability" if menu else "availability"
     paths = {tool["path"] for area in platform for tool in area["tools"] if tool["status"] == "live"}
@@ -106,10 +114,15 @@ def resource_groups(groups, platform, *, menu=False):
                 row = f'<div class="{row_class}">{row}</div>'
             rows.append(f'<li>{row}</li>')
         if menu:
+            href, label = SECTION_LINKS[group["id"]]
             sections.append(
-                f'<div class="psywerx-menu-group" role="group" aria-label="{esc(group["label"])}">'
-                f'<div class="psywerx-group-title">{icon(group["icon"])}{esc(group["label"])}</div>'
-                f'<ul>{"".join(rows)}</ul></div>'
+                f'<details class="psywerx-section-menu" name="psywerx-sections" data-section="{esc(group["id"])}">'
+                f'<summary>{esc(group["label"])}</summary>'
+                f'<div class="psywerx-section-panel">'
+                f'<div class="psywerx-section-intro">{icon(group["icon"])}<span>{esc(group["description"])}</span></div>'
+                f'<ul>{"".join(rows)}</ul>'
+                f'<a class="psywerx-section-link" href="{esc(href)}">{esc(label)} <span aria-hidden="true">→</span></a>'
+                f'</div></details>'
             )
             continue
         title = "learning-section" if group["id"] == "skills" else f'group-{esc(group["id"])}'

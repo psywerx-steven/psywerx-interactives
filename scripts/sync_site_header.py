@@ -17,14 +17,8 @@ def render_header():
         read_json(content / "platform.json"),
         menu=True,
     )
-    panel = f'''<div class="psywerx-menu-grid">{groups}</div>
-          <div class="psywerx-menu-references">
-            <a href="/drivers/codebook/">Driver Codebook</a>
-            <a href="/cognitive-security/topic/">Topic Guides</a>
-            <a href="/#platform">All platform areas <span aria-hidden="true">→</span></a>
-          </div>'''
     template = (ROOT / "shared/site-header.template.html").read_text(encoding="utf-8")
-    return template.replace("{{EXPLORE}}", panel).strip()
+    return template.replace("{{SECTIONS}}", groups).strip()
 
 
 def sync():
