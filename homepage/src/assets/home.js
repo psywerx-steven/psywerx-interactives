@@ -241,9 +241,6 @@
     } catch (_) {}
   }
 
-  $$('a[href="#research"]').forEach(anchor => {
-    if ((anchor.textContent || '').toLowerCase().includes('research')) anchor.href = '/research/';
-  });
   const streamLink = $$('.tool-link').find(anchor => (anchor.textContent || '').includes('View research stream'));
   if (streamLink) { streamLink.href = '/research/'; streamLink.textContent = 'Explore research archive →'; }
   const feedActions = $('.feed-actions');
