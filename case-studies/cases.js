@@ -494,7 +494,7 @@
   async function init() {
     $('random').disabled=true;
     try {
-      index=await json('index.json?v=5760e5ca07de');
+      index=await json('index.json?v=e779c2c09882');
       if(index.schema!==1 || index.entries.length!==index.count) throw Error('Invalid index');
       for (const e of index.entries) {
         byId.set(e.id,e);
