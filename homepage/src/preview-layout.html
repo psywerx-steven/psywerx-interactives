@@ -8,13 +8,28 @@
         <a href="#research">Read the latest research <span aria-hidden="true">↓</span></a>
       </div>
     </section>
-    {{DAILY_CASE}}
+    <section id="from-the-archive" class="daily-archive" aria-labelledby="archive-heading" hidden>
+      <div class="archive-heading">
+        <h2 id="archive-heading">Case of the day</h2>
+        <time id="archive-today"></time>
+      </div>
+      <div class="archive-content">
+        <div class="archive-meta"><span id="archive-setting"></span><span id="archive-era"></span></div>
+        <h3><a id="archive-title"></a></h3>
+        <p id="archive-excerpt"></p>
+        <div class="archive-actions">
+          <a id="archive-read">Read today’s case <span aria-hidden="true">→</span></a>
+          <a id="archive-previous">Yesterday’s case</a>
+          <a id="archive-random">Random historical case</a>
+        </div>
+      </div>
+    </section>
   </div>
 
   <section id="platform" class="front-tools section" aria-labelledby="platform-title">
     <div id="live-tools" class="front-heading"><h2 id="platform-title">Explore PSYWERX</h2></div>
     <div class="tool-row">
-      {{PREVIEW_SECTIONS}}
+      {{RESOURCE_GROUPS}}
     </div>
   </section>
 

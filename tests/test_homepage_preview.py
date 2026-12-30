@@ -100,6 +100,24 @@ class HomepageTests(unittest.TestCase):
         self.assertEqual(page.count('class="availability is-soon"'), 3)
         self.assertEqual(page.count('class="availability is-planned"'), 2)
 
+    def test_public_homepage_has_the_approved_layout(self):
+        page = (REPO / "index.html").read_text(encoding="utf-8")
+        main = page.split('<main id="main">', 1)[1].split("</main>", 1)[0]
+        groups = builder.read_json(SOURCE / "content/preview-platform.json")
+        self.assertIn("attitudes, perceptions, and behavior", main)
+        self.assertIn('id="archive-heading">Case of the day</h2>', main)
+        self.assertIn(builder.resource_groups(groups, dataset()[1], link_prefix="."), main)
+        self.assertEqual(main.count('class="resource-group"'), 4)
+        self.assertLess(main.index('id="from-the-archive"'), main.index('id="platform"'))
+        self.assertLess(main.index('id="platform"'), main.index('id="research"'))
+        self.assertIn('id="feed-title">Recent research</h2>', main)
+        self.assertIn('id="front-more"', main)
+        self.assertNotIn("Homepage preview", page)
+        self.assertNotIn("Six areas. Connected knowledge.", page)
+        self.assertNotIn("Explore the connections.", page)
+        self.assertIn('content="index,follow"', page)
+        self.assertIn('<link rel="canonical" href="https://psywerx.io/">', page)
+
     def test_preview_only_links_to_live_resources(self):
         groups = builder.read_json(SOURCE / "content/preview-platform.json")
         groups[0]["tools"][1]["path"] = "/theories/"
@@ -139,7 +157,7 @@ class HomepageTests(unittest.TestCase):
     def test_homepage_uses_current_archive_script_and_styles(self):
         for base in [REPO, PREVIEW]:
             page = (base / "index.html").read_text(encoding="utf-8")
-            for name in ("home.js", "home.css"):
+            for name in ("home.js", "home.css", "preview.css"):
                 content = (base / "assets" / name).read_text(encoding="utf-8")
                 version = hashlib.sha256(content.encode("utf-8")).hexdigest()[:12]
                 self.assertIn(f'"assets/{name}?v={version}"', page)
