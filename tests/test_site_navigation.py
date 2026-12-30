@@ -21,7 +21,7 @@ PUBLIC_PAGES = {
     "/drivers/codebook/": REPO / "drivers/codebook/index.html",
     "/cognitive-security/": REPO / "cognitive-security/index.html",
 }
-GLOBAL_LABELS = ("Home", "Explore", "Research", "Learn", "About", "Live tools", "Subscribe", "Cases")
+GLOBAL_LABELS = ("Home", "Explore", "Research", "Learn", "About", "Understand behavior", "Influence behavior", "Examine evidence", "Develop skills", "Subscribe", "Cases")
 
 
 def header_markup(page: str) -> str:

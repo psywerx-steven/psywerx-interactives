@@ -30,7 +30,7 @@ EXPECTED_FEED = [
     "operations-strategy",
     "application-analysis",
 ]
-STATUS_LABELS = {"live": "Live", "progress": "Work in progress", "soon": "Coming soon"}
+STATUS_LABELS = {"live": "Live", "progress": "Work in progress", "soon": "Coming soon", "planned": "Planned"}
 STATIC_ASSETS = ["brain-mark.webp", "brand-banner.webp", "favicon.png", "home.css", "home.js", "wordmark.webp"]
 MONTHS = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
 ICONS = {
@@ -81,8 +81,10 @@ def https_url(value) -> bool:
         return False
 
 
-def preview_sections(groups, platform):
-    labels = {"live": "Live", "soon": "Coming soon", "planned": "Planned"}
+def resource_groups(groups, platform, *, menu=False):
+    """Keep the Explore menu and homepage tiles on the same directory and link rules."""
+    row_class = "psywerx-menu-resource" if menu else "resource"
+    badge = "psywerx-availability" if menu else "availability"
     paths = {tool["path"] for area in platform for tool in area["tools"] if tool["status"] == "live"}
     sections = []
     for group in groups:
@@ -90,19 +92,27 @@ def preview_sections(groups, platform):
         for tool in group["tools"]:
             status = tool["status"]
             row = (f'<span>{esc(tool["name"])}</span>'
-                   f'<span class="availability is-{status}">{labels[status]}</span>')
+                   f'<span class="{badge} is-{status}">{STATUS_LABELS[status]}</span>')
             if status == "live":
                 path = tool["path"]
                 if path not in paths:
                     raise ValueError(f"Unrecognized or duplicate explorer path {path}")
                 paths.remove(path)
-                row = f'<a class="resource" data-tool="{esc(path.strip("/"))}" href="{esc(path)}">{row}</a>'
+                attr = "" if menu else f' data-tool="{esc(path.strip("/"))}"'
+                row = f'<a class="{row_class}"{attr} href="{esc(path)}">{row}</a>'
             else:
                 if "path" in tool:
                     raise ValueError("Only live tools can have links")
-                row = f'<div class="resource">{row}</div>'
+                row = f'<div class="{row_class}">{row}</div>'
             rows.append(f'<li>{row}</li>')
-        title = f'group-{esc(group["id"])}'
+        if menu:
+            sections.append(
+                f'<div class="psywerx-menu-group" role="group" aria-label="{esc(group["label"])}">'
+                f'<div class="psywerx-group-title">{icon(group["icon"])}{esc(group["label"])}</div>'
+                f'<ul>{"".join(rows)}</ul></div>'
+            )
+            continue
+        title = "learning-section" if group["id"] == "skills" else f'group-{esc(group["id"])}'
         sections.append(
             f'<section class="resource-group" aria-labelledby="{title}">'
             f'<h3 id="{title}"><span class="group-icon">{icon(group["icon"])}</span>{esc(group["label"])}</h3>'
@@ -183,8 +193,9 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
             footer = "Live" if all(tool["status"] == "live" for tool in area["tools"]) else "Live & in development"
         else:
             footer = "Coming soon" if area["id"] == "learning" else "Work in progress"
+        anchor = ' id="learning-section"' if area["id"] == "learning" else ""
         cards.append(
-            f'<details class="area-card" id="area-{area["id"]}"><summary aria-label="{esc(area["label"] + ": " + area["domain"] + " — view tools")}">'
+            f'<details class="area-card" id="area-{area["id"]}"><summary{anchor} aria-label="{esc(area["label"] + ": " + area["domain"] + " — view tools")}">'
             f'<div class="area-top"><span class="area-icon">{icon(area["icon"])}</span><span class="area-number">{area["number"]}</span></div>'
             f'<span class="area-label">{esc(area["label"])}</span><h3>{esc(area["domain"])}</h3><p class="area-description">{esc(area["description"])}</p>'
             f'<span class="area-open"><span>{footer}</span><span class="area-plus" aria-hidden="true">+</span></span></summary>'
@@ -258,9 +269,6 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
         "FOOTER_STATUS": "Homepage design preview · not yet deployed" if mode == "preview" else "Behavioral & social science · Tools · Research · Learning",
         "NEWSLETTER_ACTION": esc(site["newsletterAction"]),
         "LINKEDIN_URL": esc(site["linkedinUrl"]),
-        "BOOK_ICON": icon("book"),
-        "FRAMEWORK_ICON": icon("framework"),
-        "CHANGE_ICON": icon("change"),
     }
     template = (root / "src/homepage.template.html").read_text(encoding="utf-8")
     # Keep the public homepage stable while the alternative layout is under review.
@@ -271,7 +279,7 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
         template = template.replace("</head>", "  " + stylesheet + "\n</head>")
         lead = (root / "src/preview-layout.html").read_text(encoding="utf-8")
         groups = read_json(root / "content/preview-platform.json")
-        replacements["PREVIEW_SECTIONS"] = preview_sections(groups, platform)
+        replacements["PREVIEW_SECTIONS"] = resource_groups(groups, platform)
         platform = groups
         archive = template[template.index('<section id="from-the-archive"'):template.index('<section id="platform"')].strip()
         archive = archive.replace('From the archive</h2>', 'Case of the day</h2>')

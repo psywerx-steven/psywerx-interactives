@@ -47,8 +47,20 @@ class HomepageTests(unittest.TestCase):
         live = [tool for area in dataset()[1] for tool in area["tools"] if tool["status"] == "live"]
         self.assertEqual({tool["path"] for tool in live}, {"/drivers/", "/cognitive-security/", "/research/", "/case-studies/"})
 
-    def test_training_is_coming_soon(self):
-        self.assertTrue(all(tool["status"] == "soon" for tool in dataset()[1][-1]["tools"]))
+    def test_learning_availability(self):
+        tools = dataset()[1][-1]["tools"]
+        self.assertEqual([tool["status"] for tool in tools], ["soon", "planned"])
+
+    def test_menus_follow_the_four_section_directory(self):
+        groups = builder.read_json(SOURCE / "content/preview-platform.json")
+        menu = builder.resource_groups(groups, dataset()[1], menu=True)
+        for dest in (REPO, PREVIEW):
+            page = (dest / "index.html").read_text(encoding="utf-8")
+            self.assertEqual(page.count(menu), 2)
+            self.assertEqual(page.count('id="learning-section"'), 1)
+            self.assertNotIn('class="front-course', page)
+            self.assertNotIn('class="section learning-panel', page)
+            self.assertNotIn("free online course", page.lower())
 
     def test_all_four_stream_categories(self):
         self.assertEqual({category["id"] for category in dataset()[0]["feedCategories"]}, set(builder.EXPECTED_FEED))
@@ -81,7 +93,7 @@ class HomepageTests(unittest.TestCase):
         self.assertEqual([g["label"] for g in groups], [
             "Understand behavior", "Influence behavior", "Examine evidence", "Develop skills"
         ])
-        self.assertIn(builder.preview_sections(groups, dataset()[1]), page)
+        self.assertIn(builder.resource_groups(groups, dataset()[1]), page)
         self.assertEqual(page.count('class="resource"'), 9)
         self.assertEqual(page.count('<a class="resource"'), 4)
         self.assertEqual(page.count('class="availability is-live"'), 4)
@@ -92,7 +104,7 @@ class HomepageTests(unittest.TestCase):
         groups = builder.read_json(SOURCE / "content/preview-platform.json")
         groups[0]["tools"][1]["path"] = "/theories/"
         with self.assertRaisesRegex(ValueError, "Only live tools"):
-            builder.preview_sections(groups, dataset()[1])
+            builder.resource_groups(groups, dataset()[1])
 
     def test_no_secret_or_private_source_urls(self):
         public_files = [REPO / "index.html", REPO / "robots.txt", REPO / "sitemap.xml", REPO / "data/research-stream/public_feed.json"] + list((REPO / "assets").glob("*"))
