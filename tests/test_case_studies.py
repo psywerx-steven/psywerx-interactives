@@ -110,6 +110,9 @@ class CaseStudyTests(unittest.TestCase):
             for name, item in topics.items():
                 with self.subTest(field=field, name=name):
                     self.assertTrue(item['description'].strip())
+                    if field == 'period':
+                        self.assertNotIn('icon', item)
+                        continue
                     self.assertTrue(item['icon'])
                     for node, attrs in item['icon']:
                         self.assertIn(node, {'path', 'rect', 'circle', 'line'})
