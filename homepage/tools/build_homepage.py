@@ -89,7 +89,7 @@ SECTION_LINKS = {
 }
 
 
-def resource_groups(groups, platform, *, menu=False):
+def resource_groups(groups, platform, *, menu=False, link_prefix=""):
     """Use the same directory and link rules for top-level menus and homepage tiles."""
     row_class = "psywerx-menu-resource" if menu else "resource"
     badge = "psywerx-availability" if menu else "availability"
@@ -107,7 +107,7 @@ def resource_groups(groups, platform, *, menu=False):
                     raise ValueError(f"Unrecognized or duplicate explorer path {path}")
                 paths.remove(path)
                 attr = "" if menu else f' data-tool="{esc(path.strip("/"))}"'
-                row = f'<a class="{row_class}"{attr} href="{esc(path)}">{row}</a>'
+                row = f'<a class="{row_class}"{attr} href="{esc(link_prefix + path)}">{row}</a>'
             else:
                 if "path" in tool:
                     raise ValueError("Only live tools can have links")
@@ -132,7 +132,7 @@ def resource_groups(groups, platform, *, menu=False):
             f'<p>{esc(group["description"])}</p><ul>{"".join(rows)}</ul></section>'
         )
     if paths:
-        raise ValueError(f"Preview is missing live tools: {sorted(paths)}")
+        raise ValueError(f"Directory is missing live tools: {sorted(paths)}")
     return "\n      ".join(sections)
 
 
@@ -176,49 +176,8 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
     )
     selected = public_page["items"]
 
-    def tool_url(path: str) -> str:
-        return ".." + path if tool_links == "preview" else "." + path
-
-    def area_tools(area: dict) -> str:
-        output_tools = []
-        for tool in area["tools"]:
-            name = (
-                f'<a href="{esc(tool_url(tool["path"]))}">{esc(tool["name"])} ↗</a>'
-                if tool["status"] == "live"
-                else esc(tool["name"])
-            )
-            local_link = (
-                f'<a class="tool-link" href="#{esc(tool["localAnchor"])}">View research stream →</a>'
-                if tool.get("localAnchor")
-                else ""
-            )
-            output_tools.append(
-                f'<li><h4>{name}</h4><span class="status {tool["status"]}">{STATUS_LABELS[tool["status"]]}</span>'
-                f'<p>{esc(tool["description"])}</p>{local_link}</li>'
-            )
-        return "".join(output_tools)
-
-    cards = []
-    nodes = []
-    for area in platform:
-        has_live = any(tool["status"] == "live" for tool in area["tools"])
-        if has_live:
-            footer = "Live" if all(tool["status"] == "live" for tool in area["tools"]) else "Live & in development"
-        else:
-            footer = "Coming soon" if area["id"] == "learning" else "Work in progress"
-        anchor = ' id="learning-section"' if area["id"] == "learning" else ""
-        cards.append(
-            f'<details class="area-card" id="area-{area["id"]}"><summary{anchor} aria-label="{esc(area["label"] + ": " + area["domain"] + " — view tools")}">'
-            f'<div class="area-top"><span class="area-icon">{icon(area["icon"])}</span><span class="area-number">{area["number"]}</span></div>'
-            f'<span class="area-label">{esc(area["label"])}</span><h3>{esc(area["domain"])}</h3><p class="area-description">{esc(area["description"])}</p>'
-            f'<span class="area-open"><span>{footer}</span><span class="area-plus" aria-hidden="true">+</span></span></summary>'
-            f'<ul class="area-tools">{area_tools(area)}</ul></details>'
-        )
-        nodes.append(
-            f'<button type="button" class="map-node map-node-{area["id"]}" data-area="{area["id"]}" '
-            f'aria-pressed="{str(area["id"] == "foundations").lower()}" aria-controls="map-detail"><div>'
-            f'<strong>{esc(area["label"])}</strong><small>{esc(area["domain"])}</small></div><span aria-hidden="true">↗</span></button>'
-        )
+    groups = read_json(root / "content/preview-platform.json")
+    directory = resource_groups(groups, platform, link_prefix="." if tool_links == "local" else "")
 
     filters = "".join(
         f'<button type="button" class="filter-chip" data-filter="{category["id"]}" aria-pressed="false" '
@@ -268,37 +227,21 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
   <meta name="twitter:image" content="https://psywerx.io/assets/brand-banner.webp">
   <meta name="twitter:image:alt" content="PSYWERX — exploring the human condition from theory to practice">''',
         "MISSION": esc(site["mission"]),
-        "DRIVERS_URL": esc(tool_url("/drivers/")),
-        "CASES_URL": esc(tool_url("/case-studies/")),
-        "COGNITIVE_URL": esc(tool_url("/cognitive-security/")),
-        "AREA_CARDS": "".join(cards),
-        "MAP_NODES": "".join(nodes),
+        "RESOURCE_GROUPS": directory,
+        "LAYOUT_CSS_VERSION": asset_version("preview.css"),
         "FILTERS": filters,
-        "FEED_COUNT": str(len(selected)),
         "FEED_ITEMS": "".join(feed_html),
         "FEED_SNAPSHOT": "Verified items from the PSYWERX Daily Brief",
-        "PREVIEW_BADGE": '<span class="preview-badge">Preview</span>' if mode == "preview" else "",
         "YEAR": "2026",
-        "FOOTER_STATUS": "Homepage design preview · not yet deployed" if mode == "preview" else "Behavioral & social science · Tools · Research · Learning",
+        "FOOTER_STATUS": "Homepage preview" if mode == "preview" else "Behavioral & social science · Tools · Research · Learning",
         "NEWSLETTER_ACTION": esc(site["newsletterAction"]),
         "LINKEDIN_URL": esc(site["linkedinUrl"]),
     }
     template = (root / "src/homepage.template.html").read_text(encoding="utf-8")
-    # Keep the public homepage stable while the alternative layout is under review.
-    assets = list(STATIC_ASSETS)
-    if mode == "preview":
-        assets.append("preview.css")
-        stylesheet = f'<link rel="stylesheet" href="assets/preview.css?v={asset_version("preview.css")}">'
-        template = template.replace("</head>", "  " + stylesheet + "\n</head>")
-        lead = (root / "src/preview-layout.html").read_text(encoding="utf-8")
-        groups = read_json(root / "content/preview-platform.json")
-        replacements["PREVIEW_SECTIONS"] = resource_groups(groups, platform)
-        platform = groups
-        archive = template[template.index('<section id="from-the-archive"'):template.index('<section id="platform"')].strip()
-        archive = archive.replace('From the archive</h2>', 'Case of the day</h2>')
-        lead = lead.replace("{{DAILY_CASE}}", archive)
-        template = template[:template.index('  <section class="hero"')] + lead + "\n" + template[template.index('  <section id="about"'):]
-        template = template[:template.index('<aside id="research"')] + template[template.index('</aside>')+8:]
+    # Generate both URLs from the same design. Release metadata and link bases stay distinct.
+    layout = (root / "src/preview-layout.html").read_text(encoding="utf-8")
+    template = template.replace("{{FRONT_LAYOUT}}", layout.rstrip())
+    assets = [*STATIC_ASSETS, "preview.css"]
     for key, value in replacements.items():
         template = template.replace("{{" + key + "}}", value)
     if re.search(r"{{[A-Z_]+}}", template):
@@ -316,7 +259,7 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
     write(site_dir / "index.html", template)
     data = {
         "mode": mode,
-        "platform": platform,
+        "platform": groups,
         "feed": selected,
         "feedCategories": site["feedCategories"],
         "feedPagination": {"totalItems": public_page["totalItems"], "nextPage": next_page},

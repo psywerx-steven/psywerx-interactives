@@ -15,6 +15,7 @@
   <script src="assets/home.js?v={{HOME_JS_VERSION}}" defer></script>
   <link rel="stylesheet" href="/shared/site-header.css?v=4">
   <script defer src="/shared/site-header.js?v=4"></script>
+  <link rel="stylesheet" href="assets/preview.css?v={{LAYOUT_CSS_VERSION}}">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to main content</a>
@@ -48,88 +49,13 @@
 </header>
 <div id="top" class="page-layout">
 <main id="main">
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-text">
-      <p class="eyebrow hero-eyebrow"><span class="small-rule" aria-hidden="true"></span> A NONPROFIT INITIATIVE</p>
-      <h1 id="hero-title">exploring the<br>human condition<br><span>from theory to practice</span></h1>
-      <p class="hero-mission">{{MISSION}}</p>
-      <div class="hero-actions"><a class="button button-light" href="#platform">Explore the platform <span aria-hidden="true">↗</span></a><a class="hero-secondary" href="#live-tools">Start with the live tools <span aria-hidden="true">→</span></a></div>
-    </div>
-    <img class="hero-mark" src="assets/brain-mark.webp" alt="" aria-hidden="true" width="620" height="620">
-    <div class="hero-orbit orbit-one" aria-hidden="true"></div><div class="hero-orbit orbit-two" aria-hidden="true"></div>
-    <span class="hero-corner" aria-hidden="true">PSYWERX / 01</span>
-  </section>
-
-  <section id="live-tools" class="section live-tools" aria-labelledby="live-title">
-    <div class="section-heading"><div><p class="eyebrow">AVAILABLE NOW</p><h2 id="live-title">Ready to explore.</h2></div><span class="small-note"><span class="live-dot" aria-hidden="true"></span> Three featured explorers</span></div>
-    <div class="featured-grid">
-      <a class="featured-card featured-drivers" data-tool="drivers" href="{{DRIVERS_URL}}">
-        <div class="featured-visual" aria-hidden="true"><div class="driver-glyph"><span class="glyph-label">BEHAVIOR</span><i class="g-line l1"></i><i class="g-line l2"></i><i class="g-line l3"></i><i class="g-line l4"></i><i class="g-line l5"></i><i class="g-line l6"></i><b class="g-center"></b><b class="g-node n1"></b><b class="g-node n2"></b><b class="g-node n3"></b><b class="g-node n4"></b><b class="g-node n5"></b><b class="g-node n6"></b></div><div class="visual-copy"><span>Layers</span><span>Families</span><span>Drivers</span></div></div>
-        <div class="featured-copy"><div class="featured-top"><span class="eyebrow">FOUNDATIONS</span><span class="status live">Live</span></div><h3>Driver Taxonomy Explorer</h3><p>Discover the conditions and processes that shape human behavior.</p><span class="card-cta">Explore drivers <span aria-hidden="true">↗</span></span></div>
-      </a>
-      <a class="featured-card featured-security" data-tool="cognitive-security" href="{{COGNITIVE_URL}}">
-        <div class="featured-visual security-visual" aria-hidden="true"><div class="conversation-glyph"><span class="wave w1"></span><span class="wave w2"></span><span class="wave w3"></span><span class="wave w4"></span><span class="wave w5"></span><span class="wave w6"></span><span class="wave w7"></span><span class="wave w8"></span><span class="wave w9"></span><span class="wave w10"></span><span class="wave w11"></span></div><div class="visual-copy"><span>Episodes</span><span>Themes</span><span>Tensions</span></div></div>
-        <div class="featured-copy"><div class="featured-top"><span class="eyebrow">INQUIRY</span><span class="status live">Live</span></div><h3>Cognitive Security Explorer</h3><p>Explore the ideas and conversations shaping a practitioner discourse.</p><span class="card-cta">Explore the map <span aria-hidden="true">↗</span></span></div>
-      </a>
-      <a class="featured-card featured-cases" data-tool="case-studies" href="{{CASES_URL}}">
-        <div class="case-mark" aria-hidden="true"><svg viewBox="0 0 80 70" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="12" y="12" width="37" height="47" rx="3" transform="rotate(-14 30 35)"/><rect x="23" y="10" width="37" height="47" rx="3" fill="#e0f1f0" transform="rotate(-5 40 35)"/><rect x="32" y="12" width="37" height="47" rx="3" fill="white"/><path d="M39 22h13M39 32h23M39 38h23M39 44h17M39 50h8"/></svg></div>
-        <div class="featured-copy"><div class="featured-top"><span class="eyebrow">INQUIRY</span><span class="status live">Live</span></div><h3>Case Study Explorer</h3><p>See how people tried to influence behavior and what happened next.</p></div>
-        <span class="card-cta">Explore cases <span aria-hidden="true">↗</span></span>
-      </a>
-    </div>
-  </section>
-
-  <section id="from-the-archive" class="daily-archive" aria-labelledby="archive-heading" hidden>
-    <div class="archive-heading">
-      <h2 id="archive-heading">From the archive</h2>
-      <time id="archive-today"></time>
-    </div>
-    <div class="archive-content">
-      <div class="archive-meta"><span id="archive-setting"></span><span id="archive-era"></span></div>
-      <h3><a id="archive-title"></a></h3>
-      <p id="archive-excerpt"></p>
-      <div class="archive-actions">
-        <a id="archive-read">Read today’s case <span aria-hidden="true">→</span></a>
-        <a id="archive-previous">Yesterday’s case</a>
-        <a id="archive-random">Random historical case</a>
-      </div>
-    </div>
-  </section>
-
-  <section id="platform" class="section platform" aria-labelledby="platform-title">
-    <div class="section-heading"><div><p class="eyebrow">THE PSYWERX PLATFORM</p><h2 id="platform-title">Six areas. Connected knowledge.</h2></div></div>
-    <p class="section-intro">Explore what explains behavior, how to work with it, and what we can learn from evidence and experience.</p>
-    <div class="area-grid">{{AREA_CARDS}}</div>
-    <p class="roadmap-note">Work in progress is a view of what we’re building, not a promise of a release date.</p>
-  </section>
-
-  <section id="connections" class="section connections" aria-labelledby="connections-title">
-    <div class="section-heading"><div><p class="eyebrow">ONE KNOWLEDGE PLATFORM</p><h2 id="connections-title">Explore the connections.</h2></div></div>
-    <p class="section-intro">Different ways into the same questions. Select an area to see where it fits.</p>
-    <div class="knowledge-map" aria-label="Interactive overview of the six platform areas">
-      <svg class="map-lines" viewBox="0 0 900 340" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M160 70 L450 170 L740 70 M145 170 L450 170 L755 170 M160 270 L450 170 L740 270"/><path d="M160 70 L145 170 L160 270 L740 270 L755 170 L740 70 Z" stroke-dasharray="4 9"/></g><g fill="currentColor"><circle cx="305" cy="120" r="3"/><circle cx="595" cy="120" r="3"/><circle cx="297" cy="220" r="3"/><circle cx="601" cy="220" r="3"/></g></svg>
-      <div class="map-center" aria-hidden="true"><img src="assets/brain-mark.webp" alt="" width="620" height="620"><span>PSYWERX</span></div>
-      {{MAP_NODES}}
-    </div>
-    <div class="map-detail" id="map-detail" aria-live="polite" aria-atomic="true"><div><span class="eyebrow">FOUNDATIONS</span><h3>What shapes behavior?</h3><p>Understand the drivers, theories, and biases that shape human behavior.</p></div><a class="map-detail-link" href="#area-foundations">View this area <span aria-hidden="true">→</span></a></div>
-    <p class="map-note">A map of the platform’s organization, not a causal model.</p>
-  </section>
+{{FRONT_LAYOUT}}
 
   <section id="about" class="section about-panel" aria-labelledby="about-title"><p class="eyebrow">ABOUT PSYWERX</p><h2 id="about-title">Built to bridge disciplines.<br>Designed for practical use.</h2><p>PSYWERX brings behavioral and social science into a shared space for discovery, application, and learning. Our nonprofit mission is to make that knowledge easier to find, understand, and use.</p><p>We’re building for researchers, practitioners, and educators across sectors—including those working in national security and the information environment.</p><div class="about-values"><span>Interdisciplinary</span><span>Source-connected</span><span>Practitioner-oriented</span></div></section>
 </main>
-
-<aside id="research" class="research-rail" aria-labelledby="feed-title">
-  <div class="feed-sticky">
-    <div class="feed-header"><div class="feed-heading-top"><span class="eyebrow">FROM THE MORNING BRIEF</span>{{PREVIEW_BADGE}}</div><h2 id="feed-title">Research &<br>discussion</h2><p>Research, developments, methods, and ideas surfaced through the PSYWERX Daily Brief.</p></div>
-    <fieldset class="feed-filters"><legend>Filter by interest</legend><div class="filter-chips"><button class="filter-chip active" type="button" data-filter="all" aria-pressed="true">All</button>{{FILTERS}}</div><p class="filter-help">Select one or more areas.</p></fieldset>
-    <div class="feed-toolbar"><span id="feed-result-count" role="status" aria-live="polite">{{FEED_COUNT}} selections</span><span>Newest first</span></div>
-    <div class="feed-scroll" tabindex="0" role="region" aria-label="Research selections; scroll for more"><div id="feed-items">{{FEED_ITEMS}}</div><div id="feed-empty" class="feed-empty" hidden><h3>No matching selections yet.</h3><p>Try another interest or show the full feed.</p><button type="button" class="text-button" id="clear-feed">Show all selections →</button></div></div>
-    <div class="feed-bottom"><span>{{FEED_SNAPSHOT}}</span><div class="feed-actions"><a class="text-button" href="/research/">Explore full archive →</a><button class="text-button" type="button" id="load-older" hidden>Load older selections →</button><button class="text-button" type="button" data-open-dialog="feed-info">About this stream ↗</button></div></div>
-  </div>
-</aside>
 </div>
 <footer class="site-footer"><div class="footer-inner"><div><a class="brand footer-brand" href="{{HOME_URL}}" aria-label="PSYWERX home"><img src="assets/wordmark.webp" alt="PSYWERX" width="640" height="130" loading="lazy"></a><p>A nonprofit initiative for behavioral science in practice.</p></div><section id="newsletter" class="footer-newsletter" aria-labelledby="newsletter-title"><div><h2 id="newsletter-title">Stay connected.</h2><p>Get behavioral science insights, resources, and PSYWERX updates.</p></div><form action="{{NEWSLETTER_ACTION}}" method="post" target="_blank" aria-label="Subscribe to the PSYWERX newsletter"><label class="sr-only" for="newsletter-email">Email address</label><input id="newsletter-email" type="email" name="fields[email]" placeholder="Email address" autocomplete="email" required><input type="hidden" name="ml-submit" value="1"><input type="hidden" name="anticsrf" value="true"><button type="submit">Subscribe <span aria-hidden="true">→</span></button></form></section><nav aria-label="Footer navigation"><a href="#about">About</a><a href="{{LINKEDIN_URL}}" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></nav></div><div class="footer-bottom"><span>© {{YEAR}} PSYWERX</span><span>{{FOOTER_STATUS}}</span></div></footer>
 <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-inner"><button class="dialog-close" type="button" aria-label="Close dialog">×</button><span id="dialog-eyebrow" class="eyebrow"></span><h2 id="dialog-title"></h2><div id="dialog-body"></div></div></dialog>
-<noscript><div class="noscript-note">The platform links and expandable product cards work without JavaScript. Enable JavaScript for feed filters and the interactive overview.</div></noscript>
+<noscript><div class="noscript-note">Enable JavaScript to see the case of the day and filter recent research.</div></noscript>
 </body>
 </html>
