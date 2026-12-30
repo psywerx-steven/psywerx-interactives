@@ -106,16 +106,22 @@
       const card = make('a', 'topic');
       card.href = '?' + new URLSearchParams({[field]:key});
       const count = counts.get(key);
-      const icon = make('span', 'topic-icon');
-      icon.append(topicIcon(info[key]?.icon || [['circle',{cx:12,cy:12,r:9}]]));
       const stat = make('span', 'topic-count', int(count) + (count === 1 ? ' case' : ' cases'));
-      const bar = make('div', 'topic-bar');
-      bar.append(icon,stat);
+      const label = make('h3','',key);
+      if (field === 'period') {
+        card.append(label, stat);
+      } else {
+        const bar = make('div', 'topic-bar');
+        const icon = make('span', 'topic-icon');
+        icon.append(topicIcon(info[key]?.icon || [['circle',{cx:12,cy:12,r:9}]]));
+        bar.append(icon, stat);
+        card.append(bar, label);
+      }
       const cta = make('span','topic-link','View cases');
       const arrow = make('span','','→');
       arrow.setAttribute('aria-hidden','true');
       cta.append(arrow);
-      card.append(bar,make('h3','',key),make('p','',info[key]?.description || 'Explore the cases tagged with this category.'),cta);
+      card.append(make('p','',info[key]?.description || 'Explore the cases tagged with this category.'),cta);
       grid.append(card);
     }
   }
@@ -452,7 +458,7 @@
       document.title = active.textContent + ' | Case Study Explorer | PSYWERX';
       try {
         if (!topics) {
-          const resp = await fetch('topics.json?v=3');
+          const resp = await fetch('topics.json?v=4');
           if (!resp.ok) throw Error('Topics unavailable');
           topics = await resp.json();
         }
@@ -488,7 +494,7 @@
   async function init() {
     $('random').disabled=true;
     try {
-      index=await json('index.json');
+      index=await json('index.json?v=5760e5ca07de');
       if(index.schema!==1 || index.entries.length!==index.count) throw Error('Invalid index');
       for (const e of index.entries) {
         byId.set(e.id,e);
