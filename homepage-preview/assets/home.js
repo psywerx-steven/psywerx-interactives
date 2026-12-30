@@ -89,8 +89,9 @@
   $$('[data-area]').forEach(button => button.addEventListener('click', () => selectArea(button.dataset.area)));
 
   function revealHashArea() {
-    if (!location.hash.startsWith('#area-')) return;
-    const element = document.getElementById(location.hash.slice(1));
+    const target = location.hash === '#learning-section' ? '#area-learning' : location.hash;
+    if (!target.startsWith('#area-')) return;
+    const element = document.getElementById(target.slice(1));
     if (element && element.matches('details.area-card')) element.open = true;
   }
 

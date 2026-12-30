@@ -14,12 +14,18 @@
   });
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape' || event.defaultPrevented) return;
-    for (const menu of menus) {
-      if (!menu.open) continue;
+    // Close the innermost disclosure first on phones.
+    const menu = Array.from(menus).reverse().find(item => item.open);
+    if (menu) {
       menu.open = false;
       menu.querySelector('summary').focus();
     }
   });
+  for (const menu of menus) {
+    menu.addEventListener('toggle', () => {
+      if (!menu.open) for (const child of menu.querySelectorAll('details[open]')) child.open = false;
+    });
+  }
   matchMedia('(max-width: 980px)').addEventListener('change', () => closeExcept(null));
   if (location.pathname === '/homepage-preview/') {
     for (const a of header.querySelectorAll('a[href^="/#"]')) a.href = a.hash;
