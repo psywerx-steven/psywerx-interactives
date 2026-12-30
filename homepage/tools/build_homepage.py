@@ -81,6 +81,38 @@ def https_url(value) -> bool:
         return False
 
 
+def preview_sections(groups, platform):
+    labels = {"live": "Live", "soon": "Coming soon", "planned": "Planned"}
+    paths = {tool["path"] for area in platform for tool in area["tools"] if tool["status"] == "live"}
+    sections = []
+    for group in groups:
+        rows = []
+        for tool in group["tools"]:
+            status = tool["status"]
+            row = (f'<span>{esc(tool["name"])}</span>'
+                   f'<span class="availability is-{status}">{labels[status]}</span>')
+            if status == "live":
+                path = tool["path"]
+                if path not in paths:
+                    raise ValueError(f"Unrecognized or duplicate explorer path {path}")
+                paths.remove(path)
+                row = f'<a class="resource" data-tool="{esc(path.strip("/"))}" href="{esc(path)}">{row}</a>'
+            else:
+                if "path" in tool:
+                    raise ValueError("Only live tools can have links")
+                row = f'<div class="resource">{row}</div>'
+            rows.append(f'<li>{row}</li>')
+        title = f'group-{esc(group["id"])}'
+        sections.append(
+            f'<section class="resource-group" aria-labelledby="{title}">'
+            f'<h3 id="{title}"><span class="group-icon">{icon(group["icon"])}</span>{esc(group["label"])}</h3>'
+            f'<p>{esc(group["description"])}</p><ul>{"".join(rows)}</ul></section>'
+        )
+    if paths:
+        raise ValueError(f"Preview is missing live tools: {sorted(paths)}")
+    return "\n      ".join(sections)
+
+
 def validate(site, platform) -> bool:
     if [area["id"] for area in platform] != EXPECTED_AREAS:
         raise ValueError("Six approved platform areas required, in order.")
@@ -238,13 +270,14 @@ def build(mode="preview", tool_links="preview", root=ROOT, output=None):
         stylesheet = f'<link rel="stylesheet" href="assets/preview.css?v={asset_version("preview.css")}">'
         template = template.replace("</head>", "  " + stylesheet + "\n</head>")
         lead = (root / "src/preview-layout.html").read_text(encoding="utf-8")
+        groups = read_json(root / "content/preview-platform.json")
+        replacements["PREVIEW_SECTIONS"] = preview_sections(groups, platform)
+        platform = groups
         archive = template[template.index('<section id="from-the-archive"'):template.index('<section id="platform"')].strip()
         archive = archive.replace('From the archive</h2>', 'Case of the day</h2>')
         lead = lead.replace("{{DAILY_CASE}}", archive)
-        template = template[:template.index('  <section class="hero"')] + lead + "\n" + template[template.index('  <section id="platform"'):]
+        template = template[:template.index('  <section class="hero"')] + lead + "\n" + template[template.index('  <section id="about"'):]
         template = template[:template.index('<aside id="research"')] + template[template.index('</aside>')+8:]
-        template = template.replace("Make room for practice.", "Behavioral science for influence professionals")
-        template = template.replace("Learning modules, courses, exercises, and games that help turn behavioral knowledge into practical skill.", "A free, self-paced online course is in development. Learn how to apply behavioral science to influence work across disciplines.")
     for key, value in replacements.items():
         template = template.replace("{{" + key + "}}", value)
     if re.search(r"{{[A-Z_]+}}", template):

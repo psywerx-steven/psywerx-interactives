@@ -68,6 +68,32 @@ class HomepageTests(unittest.TestCase):
     def test_preview_has_no_cname(self):
         self.assertFalse((PREVIEW / "CNAME").exists())
 
+    def test_preview_directory_and_mission(self):
+        page = (PREVIEW / "index.html").read_text(encoding="utf-8")
+        self.assertIn('content="noindex,nofollow"', page)
+        self.assertIn(dataset()[0]["mission"], page)
+        self.assertIn("attitudes, perceptions, and behavior", page)
+        self.assertNotIn("Six areas. Connected knowledge.", page)
+        self.assertNotIn("Explore the connections.", page)
+        self.assertNotIn('href="#area-learning"', page)
+        self.assertEqual(page.count('class="resource-group"'), 4)
+        groups = builder.read_json(SOURCE / "content/preview-platform.json")
+        self.assertEqual([g["label"] for g in groups], [
+            "Understand behavior", "Influence behavior", "Examine evidence", "Develop skills"
+        ])
+        self.assertIn(builder.preview_sections(groups, dataset()[1]), page)
+        self.assertEqual(page.count('class="resource"'), 9)
+        self.assertEqual(page.count('<a class="resource"'), 4)
+        self.assertEqual(page.count('class="availability is-live"'), 4)
+        self.assertEqual(page.count('class="availability is-soon"'), 3)
+        self.assertEqual(page.count('class="availability is-planned"'), 2)
+
+    def test_preview_only_links_to_live_resources(self):
+        groups = builder.read_json(SOURCE / "content/preview-platform.json")
+        groups[0]["tools"][1]["path"] = "/theories/"
+        with self.assertRaisesRegex(ValueError, "Only live tools"):
+            builder.preview_sections(groups, dataset()[1])
+
     def test_no_secret_or_private_source_urls(self):
         public_files = [REPO / "index.html", REPO / "robots.txt", REPO / "sitemap.xml", REPO / "data/research-stream/public_feed.json"] + list((REPO / "assets").glob("*"))
         text = "\n".join(

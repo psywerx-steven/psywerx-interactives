@@ -1,40 +1,20 @@
   <div class="front-lead">
     <section class="front-intro" aria-labelledby="hero-title">
       <img src="assets/brain-mark.webp" class="front-mark" width="620" height="620" alt="">
-      <p class="eyebrow">A nonprofit initiative</p>
       <h1 id="hero-title">Exploring the human condition <span>from theory to practice</span></h1>
-      <p class="front-mission">PSYWERX brings together behavioral science, historical cases and practitioner perspectives to help people understand influence across disciplines.</p>
+      <p class="front-mission">{{MISSION}} We bring together insights from fields as diverse as public health, marketing, and national security to explore what influences attitudes, perceptions, and behavior.</p>
       <div class="front-actions">
-        <a class="button button-light" href="#live-tools">Explore the tools <span aria-hidden="true">↓</span></a>
+        <a class="button button-light" href="#platform">Explore PSYWERX <span aria-hidden="true">↓</span></a>
         <a href="#research">Read the latest research <span aria-hidden="true">↓</span></a>
       </div>
     </section>
     {{DAILY_CASE}}
   </div>
 
-  <section id="live-tools" class="front-tools section" aria-labelledby="live-title">
-    <div class="front-heading"><h2 id="live-title">Explore PSYWERX</h2><a href="#platform">All platform areas <span aria-hidden="true">↓</span></a></div>
+  <section id="platform" class="front-tools section" aria-labelledby="platform-title">
+    <div id="live-tools" class="front-heading"><h2 id="platform-title">Explore PSYWERX</h2></div>
     <div class="tool-row">
-      <a class="front-tool" data-tool="case-studies" href="/case-studies/">
-        <span class="tool-symbol" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M12 8h17v23H12zM24 8V4H7v22h5M16 14h9m-9 5h9m-9 5h5"/></svg>↗</span>
-        <h3>Case studies</h3>
-        <p>See what people tried, how it worked and what the evidence shows.</p>
-      </a>
-      <a class="front-tool" data-tool="drivers" href="/drivers/">
-        <span class="tool-symbol" aria-hidden="true"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="5"/><circle cx="7" cy="7" r="3"/><circle cx="29" cy="7" r="3"/><circle cx="29" cy="29" r="3"/><circle cx="7" cy="29" r="3"/><path d="M9 9l5.5 5.5M27 9l-5.5 5.5M9 27l5.5-5.5M27 27l-5.5-5.5"/></svg>↗</span>
-        <h3>Behavioral drivers</h3>
-        <p>Trace the personal, social and environmental factors that shape behavior.</p>
-      </a>
-      <a class="front-tool" data-tool="cognitive-security" href="/cognitive-security/">
-        <span class="tool-symbol" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M4 16v4m5-9v14m6-20v26m6-21v16m6-12v8m5-6v4"/></svg>↗</span>
-        <h3>Cognitive security</h3>
-        <p>Compare how practitioners discuss influence, information and security across podcasts.</p>
-      </a>
-      <a class="front-tool" data-tool="research" href="/research/">
-        <span class="tool-symbol" aria-hidden="true"><svg viewBox="0 0 36 36"><path d="M18 10Q12 5 3 7v21q9-2 15 3 6-5 15-3V7q-9-2-15 3v21M7 13l7 1m-7 5 7 1m8-6 7-1m-7 7 7-1"/></svg>↗</span>
-        <h3>Research &amp; publications</h3>
-        <p>Search recent studies, reports and past editions of the PSYWERX Daily Brief.</p>
-      </a>
+      {{PREVIEW_SECTIONS}}
     </div>
   </section>
 
@@ -50,4 +30,13 @@
       <button type="button" class="text-button" id="load-older" hidden>Load older selections</button>
       <button type="button" class="text-button" data-open-dialog="feed-info">About this stream</button>
     </div></div>
+  </section>
+
+  <section id="learning-section" class="front-course section" aria-labelledby="learning-title">
+    <div>
+      <p class="eyebrow">Free online course <span>Coming soon</span></p>
+      <h2 id="learning-title">Behavioral science for influence professionals</h2>
+      <p>Work through the modules at your own pace and learn how to apply behavioral science to influence across disciplines.</p>
+    </div>
+    <a class="button button-light" href="#newsletter">Subscribe for updates <span aria-hidden="true">↓</span></a>
   </section>
