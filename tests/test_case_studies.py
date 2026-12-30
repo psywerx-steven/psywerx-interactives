@@ -98,3 +98,34 @@ class CaseStudyTests(unittest.TestCase):
             for name in ('home.js', 'home.css'):
                 self.assertEqual((root / 'assets' / name).read_text('utf-8'),
                                  (SITE / 'homepage/src/assets' / name).read_text('utf-8'))
+
+    def test_directory_matches_all_published_tags(self):
+        directory = json.loads((DATA.parent / 'topics.json').read_bytes())
+        entries = json.loads((DATA / 'index.json').read_bytes())['entries']
+        self.assertEqual(set(directory), {'setting', 'objectives', 'approach', 'period'})
+        for field, topics in directory.items():
+            labels = {name for entry in entries
+                      for name in ([entry[field]] if field == 'setting' else entry[field])}
+            self.assertEqual(set(topics), labels)
+            for name, item in topics.items():
+                with self.subTest(field=field, name=name):
+                    self.assertTrue(item['description'].strip())
+                    self.assertTrue(item['icon'])
+                    for node, attrs in item['icon']:
+                        self.assertIn(node, {'path', 'rect', 'circle', 'line'})
+                        self.assertTrue(set(attrs) <= {'x', 'y', 'cx', 'cy', 'r', 'rx', 'ry',
+                                                       'height', 'width', 'x1', 'x2', 'y1', 'y2', 'd'})
+
+    def test_sharing_assets_and_views(self):
+        page = (DATA.parent / 'index.html').read_text('utf-8')
+        for tab in ('settings', 'objectives', 'approaches', 'periods', 'catalog'):
+            self.assertIn(f'href="?view={tab}"', page)
+        self.assertIn('id="case-context"', page)
+        self.assertIn('id="card-dialog"', page)
+        for platform in ('linkedin', 'x', 'bluesky'):
+            self.assertIn(f'data-share="{platform}"', page)
+        self.assertTrue((DATA.parent / 'share-card.js').is_file())
+        self.assertTrue((DATA.parent / 'lucide-LICENSE.txt').is_file())
+        for sheet in 'abc':
+            file = DATA.parent / f'illustrations-{sheet}.webp'
+            self.assertEqual(file.read_bytes()[8:12], b'WEBP')

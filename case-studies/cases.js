@@ -53,7 +53,7 @@
     }
     indexing = Promise.all(Array.from({length:4},worker)).then(() => {
       indexed = true;
-      if ($('query').value.trim()) refresh(false);
+      if (!$('catalog').hidden && $('query').value.trim()) refresh(false);
     }).catch(() => { $('warning').hidden = false; }).finally(() => { indexing = null; });
     return indexing;
   }
@@ -62,12 +62,78 @@
     url.searchParams.set('case',id);
     return url.href;
   };
+  // These links are also real routes, so filtered pages can be bookmarked or opened in a new tab.
+  const views = {
+    settings: ['setting','Browse by setting','Choose a field to see its cases in the catalog.'],
+    objectives: ['objectives','What did they want people to do?','A case can have more than one behavioral objective.'],
+    approaches: ['approach','How did they try to influence people?','A case can use several approaches at once.'],
+    periods: ['period','When did it happen?','Dates on individual cases are more specific where the evidence allows.']
+  };
+  let topics, routeVersion = 0;
+  function topicIcon(parts) {
+    // Lucide SVG paths and license are shipped locally. No requests to an icon service.
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('viewBox','0 0 24 24');
+    svg.setAttribute('aria-hidden','true');
+    for (const [tag, attrs] of parts) {
+      if (!['path','circle','line','rect'].includes(tag)) continue;
+      const node = document.createElementNS(ns, tag);
+      for (const [k, v] of Object.entries(attrs)) {
+        if (/^(d|r|rx|ry|cx|cy|x[12]?|y[12]?|width|height)$/.test(k)) node.setAttribute(k, v);
+      }
+      svg.append(node);
+    }
+    return svg;
+  }
+  function showDirectory(view) {
+    const [field, title, hint] = views[view];
+    $('topic-title').textContent = title;
+    $('topic-info').textContent = hint;
+    const choices = Array.from($(field).options).slice(1).map(opt => opt.value);
+    const counts = new Map(choices.map(key => [key, 0]));
+    for (const e of index.entries) {
+      for (const key of new Set(tags(e, field))) counts.set(key, counts.get(key) + 1);
+    }
+    const info = topics[field];
+    const order = Object.keys(info);
+    // Use editorial order for settings, chronological order for periods and alphabetical order otherwise.
+    if (field === 'setting' || field === 'period') choices.sort((a,b) => order.indexOf(a) - order.indexOf(b));
+    const grid = $('topics');
+    grid.replaceChildren();
+    grid.dataset.field = field;
+    for (const key of choices) {
+      const card = make('a', 'topic');
+      card.href = '?' + new URLSearchParams({[field]:key});
+      const count = counts.get(key);
+      const icon = make('span', 'topic-icon');
+      icon.append(topicIcon(info[key]?.icon || [['circle',{cx:12,cy:12,r:9}]]));
+      const stat = make('span', 'topic-count', int(count) + (count === 1 ? ' case' : ' cases'));
+      const bar = make('div', 'topic-bar');
+      bar.append(icon,stat);
+      const cta = make('span','topic-link','View cases');
+      const arrow = make('span','','→');
+      arrow.setAttribute('aria-hidden','true');
+      cta.append(arrow);
+      card.append(bar,make('h3','',key),make('p','',info[key]?.description || 'Explore the cases tagged with this category.'),cta);
+      grid.append(card);
+    }
+  }
+  function navigate(ev) {
+    const anchor = ev.target.closest('a');
+    if (!anchor || ev.defaultPrevented || ev.button !== 0 || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.metaKey) return;
+    ev.preventDefault();
+    history.pushState(null,'',anchor.href);
+    restore(true);
+  }
+
   function remember(push) {
     const url = new URL(location.pathname, location.origin);
     if (current && document.body.classList.contains('reading')) url.searchParams.set('case',current.id);
     for (const id of ['query', ...fields]) {
       if ($(id).value) url.searchParams.set(id,$(id).value);
     }
+    if (!url.search) url.searchParams.set('view','catalog');
     if (push) history.pushState(null,'',url);
     else history.replaceState(null,'',url);
   }
@@ -182,14 +248,14 @@
     for (const [n, [name, href]] of Object.entries(detail.sources)) {
       lines.push('[' + n + '] ' + name, href, '');
     }
-    if (question.trim()) lines.push('MY QUESTION OR CONTEXT', '', question.trim(), '');
+    lines.push('MY QUESTION OR CONTEXT', '', question.trim() || 'Which explanations best fit the evidence? What other factors could explain the outcome?', '');
     lines.push('Please distinguish documented facts from interpretation. Cite the numbered sources when relevant, identify any missing evidence and say which sources you actually consulted.');
     return lines.join('\n');
   }
   function preview(value, file, manual = false) {
     downloadName = file;
     $('save-text').hidden = !file;
-    $('copy-title').textContent = file ? 'Case study preview' : 'Copy case link';
+    $('copy-title').textContent = file ? 'Prompt preview' : 'Copy case link';
     $('copy-hint').textContent = manual
       ? 'Automatic copying is unavailable. Use Ctrl+C, ⌘C or your device’s Copy command.'
       : int(value.length) + ' characters · Review the text before pasting it into another tool.';
@@ -207,7 +273,7 @@
     }
     if (copyDialog.open) copyDialog.close();
     clearTimeout(statusTimer);
-    $('copy-status').textContent = file ? 'Case study and sources copied' : 'Case link copied';
+    $('copy-status').textContent = file ? 'Prompt and sources copied' : 'Case link copied';
     statusTimer = setTimeout(() => { $('copy-status').textContent = ''; }, 2400);
   }
   $('close-copy').onclick = () => copyDialog.close();
@@ -223,45 +289,30 @@
     setTimeout(() => URL.revokeObjectURL(a.href), 5000);
   };
   function sharing(e, detail) {
-    const panel = $('case-actions').content.firstElementChild.cloneNode(true);
-    const pick = selector => panel.querySelector(selector);
+    const panels = $('case-actions').content.cloneNode(true);
+    const pick = selector => panels.querySelector(selector);
     const url = publicLink(e.id);
-    const services = {
-      linkedin: ['https://www.linkedin.com/sharing/share-offsite/', {url}],
-      x: ['https://twitter.com/intent/tweet', {text:e.title, url}],
-      bluesky: ['https://bsky.app/intent/compose', {text:e.title + '\n' + url}]
-    };
-    for (const a of panel.querySelectorAll('[data-share]')) {
-      const [base, params] = services[a.dataset.share];
-      a.href = base + '?' + new URLSearchParams(params);
-      a.setAttribute('aria-label', 'Share on ' + a.firstChild.textContent + ' (opens in a new tab)');
+    for (const b of panels.querySelectorAll('[data-share]')) {
+      b.setAttribute('aria-label','Prepare a case card for ' + b.textContent);
+      b.onclick = () => window.PsywerxCard.open(e, detail, url, b.dataset.share);
     }
     pick('.copy').onclick = () => copyValue(url, '');
-    const field = pick('textarea'), ask = pick('.ask'), extra = pick('#context-entry');
+    const field = pick('textarea');
     const file = 'PSYWERX-' + e.sequence + '-' + e.id + '.txt';
     const contents = () => exportText(e, detail, field.value);
-    const copy = pick('.copy-case');
-    copy.onclick = () => copyValue(contents(), file);
+    pick('.copy-case').onclick = () => copyValue(contents(), file);
     pick('.preview').onclick = () => preview(contents(), file);
+    const clear = pick('.clear-note');
     function sync() {
-      const included = !!field.value.trim();
-      if (included) notes.set(e.id, field.value);
+      clear.disabled = !field.value.length;
+      if (field.value.trim()) notes.set(e.id, field.value);
       else notes.delete(e.id);
-      copy.textContent = included ? 'Copy case + notes' : 'Copy case study';
-      ask.setAttribute('aria-expanded', String(!extra.hidden));
-      ask.textContent = !extra.hidden ? '− Hide notes' : included ? '+ Edit included notes' : '+ Add a question or context';
     }
-    ask.onclick = () => {
-      extra.hidden = !extra.hidden;
-      pick(extra.hidden ? '.export-row' : '#context-entry .export-row').append(copy);
-      sync();
-      if (!extra.hidden) field.focus();
-    };
-    pick('.clear-note').onclick = () => { field.value = ''; sync(); field.focus(); };
+    clear.onclick = () => { field.value = ''; sync(); field.focus(); };
     field.value = notes.get(e.id) || '';
     field.oninput = sync;
     sync();
-    return panel;
+    return [pick('.share-row'),pick('.case-export')];
   }
 
   function paragraph(e,entry,science) {
@@ -333,7 +384,8 @@
       for (const p of detail.how) science.append(paragraph(e,p,true));
       const bottom=make('div','bottom');
       bottom.append(navButton(n,false),button('','Back to top ↑',()=>story.scrollIntoView({block:'start'})),navButton(n,true));
-      story.append(sharing(e, detail),narrative,science,references(detail),bottom);
+      const [share, prompt] = sharing(e,detail);
+      story.append(share,narrative,science,references(detail),prompt,bottom);
     } catch {
       if (seq!==rendering) return;
       loading.remove();
@@ -375,18 +427,57 @@
     renderStory(false);
     if (!restore) remember(false);
   }
-  async function restore() {
-    const params=new URLSearchParams(location.search);
+  async function restore(focus = false) {
+    clearTimeout(timer);
+    const version = ++routeVersion;
+    const params = new URLSearchParams(location.search);
+    const hasFilter = ['case','query',...fields].some(k => params.has(k));
+    const tab = params.get('view');
+    const view = hasFilter || tab === 'catalog' ? 'catalog' :
+      Object.hasOwn(views, tab) ? tab : 'settings';
+    const active = document.querySelector('.views [data-view="' + view + '"]');
+    for (const a of document.querySelectorAll('.views a')) a.removeAttribute('aria-current');
+    active.setAttribute('aria-current','page');
+    const category = views[view]?.[0] || 'setting';
+    $('settings').textContent = $(category).options.length-1;
+    $('dimension').textContent = view === 'catalog' ? 'Settings' : active.textContent;
+    $('catalog').hidden = view !== 'catalog';
+    $('directory').hidden = view === 'catalog';
+    document.body.classList.remove('reading');
+    $('warning').hidden = true;
+    $('warning-label').textContent = 'Some case studies couldn’t be loaded.';
+    if (focus) $('explore').scrollIntoView({block:'start'});
+    if (view !== 'catalog') {
+      ++rendering;
+      document.title = active.textContent + ' | Case Study Explorer | PSYWERX';
+      try {
+        if (!topics) {
+          const resp = await fetch('topics.json?v=3');
+          if (!resp.ok) throw Error('Topics unavailable');
+          topics = await resp.json();
+        }
+        if (routeVersion !== version) return;
+        showDirectory(view);
+        if (focus) $('topic-title').focus({preventScroll:true});
+      } catch {
+        if (routeVersion === version) $('warning').hidden = false;
+      }
+      return;
+    }
     const requested=byId.get(params.get('case'));
     for (const id of fields) $(id).value=params.get(id)||'';
     $('query').value=params.get('query')||'';
     if ($('query').value && requested && !indexed) await fullSearch();
+    if (version !== routeVersion) return;
+    $('filters').classList.toggle('open',mobile.matches && fields.some(k => $(k).value));
+    $('filters-toggle').setAttribute('aria-expanded',String($('filters').classList.contains('open')));
     refresh(true,requested,true);
     if (params.has('case') && !requested) {
       $('warning').hidden=false;
-      $('warning').textContent='This case link is unavailable. Browse the collection or search by title.';
+      $('warning-label').textContent='This case link is unavailable. Browse the collection or search by title.';
     }
     if (mobile.matches && requested) window.scrollTo(0,0);
+    if (focus) (hasFilter ? $('hits') : $('query')).focus({preventScroll:true});
   }
   function reset() {
     clearTimeout(timer);
@@ -428,7 +519,9 @@
         select(matches[(matches.indexOf(current)+offset)%count],true);
       });
       $('skip-story').addEventListener('click',ev=>{ev.preventDefault();jump('case-title');});
-      window.addEventListener('popstate', restore);
+      document.querySelector('.views').addEventListener('click',navigate);
+      $('topics').addEventListener('click',navigate);
+      window.addEventListener('popstate', () => restore());
       await restore();
     } catch {
       $('warning').hidden=false;
