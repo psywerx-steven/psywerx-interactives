@@ -8,8 +8,9 @@
   <meta name="description" content="Explore real attempts to influence behavior in advertising, public health, military history and more. Read the stories, examine possible explanations and check the sources.">
   <link rel="canonical" href="https://psywerx.io/case-studies/">
   <link rel="icon" href="/assets/favicon.png">
-  <link rel="stylesheet" href="cases.css?v=2">
-  <script defer src="cases.js?v=2"></script>
+  <link rel="stylesheet" href="cases.css?v=3">
+  <script defer src="share-card.js?v=3"></script>
+  <script defer src="cases.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#explore">Skip to the case studies</a>
@@ -27,10 +28,25 @@
         <h1>Case Study Explorer</h1>
         <p class="lede">What did people try to change? Explore the choices they made, what happened next, and how influence might have worked.</p>
       </div>
-      <div class="overview" aria-label="Collection size"><div><b id="total">—</b>Cases</div><div><b id="settings">—</b>Settings</div></div>
+      <div class="overview" aria-label="Collection size"><div><b id="total">—</b>Cases</div><div><b id="settings">—</b><span id="dimension">Settings</span></div></div>
     </div>
   </div>
   <div class="wrap body" id="explore">
+    <nav class="views" aria-label="Browse case studies">
+      <a data-view="settings" href="?view=settings">Settings</a>
+      <a data-view="objectives" href="?view=objectives">Objectives</a>
+      <a data-view="approaches" href="?view=approaches">Approaches</a>
+      <a data-view="periods" href="?view=periods">Time periods</a>
+      <a data-view="catalog" href="?view=catalog"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15.5 15.5 6 6"/></svg>Search catalog</a>
+    </nav>
+    <section id="directory" aria-labelledby="topic-title" hidden>
+      <div class="topic-intro">
+        <h2 id="topic-title" tabindex="-1"></h2>
+        <span id="topic-info"></span>
+      </div>
+      <div id="topics"></div>
+    </section>
+    <div id="catalog" hidden>
     <form id="controls" role="search" aria-label="Search and filter case studies">
       <div class="query">
         <label class="find">
@@ -48,7 +64,6 @@
         <button type="reset" class="clear">Clear all</button>
       </div>
     </form>
-    <div id="warning" role="alert" hidden>Some case studies couldn’t be loaded. <button type="button" id="retry">Try again</button></div>
     <div class="grid">
       <section id="browse" aria-label="Case results">
         <div class="result-head"><h2 id="hits" role="status" aria-live="polite" tabindex="-1">Loading cases…</h2><a id="skip-story" href="#story">Read case ↓</a></div>
@@ -57,40 +72,49 @@
       <article id="story" tabindex="-1" aria-label="Selected case" hidden></article>
       <section id="empty" hidden><h2>No matching cases</h2><p>Try a broader search or clear a filter.</p><button type="reset" form="controls">Clear all</button></section>
     </div>
+    </div>
+    <div id="warning" role="alert" hidden><span id="warning-label">Some case studies couldn’t be loaded.</span> <button type="button" id="retry">Try again</button></div>
     <noscript>Enable JavaScript to browse the collection and open sources.</noscript>
   </div>
 </main>
 <template id="case-actions">
-  <div class="case-utilities">
-    <div class="share-row" role="group" aria-label="Share this case">
-      <span class="meta">Share</span>
-      <a data-share="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn<span aria-hidden="true"> ↗</span></a>
-      <a data-share="x" target="_blank" rel="noopener noreferrer">X<span aria-hidden="true"> ↗</span></a>
-      <a data-share="bluesky" target="_blank" rel="noopener noreferrer">Bluesky<span aria-hidden="true"> ↗</span></a>
-      <button type="button" class="copy">Copy link</button>
-    </div>
-    <div class="case-export" role="group" aria-label="Copy this case for an AI assistant">
-      <div class="export-row">
-        <div class="export-label"><strong>Use this case with an AI assistant</strong>
-          <span>Both sections, numbered citations and source links.</span>
-        </div>
-        <button type="button" class="copy-case solid">Copy case study</button>
-      </div>
-      <div class="export-links">
-        <button type="button" class="ask" aria-expanded="false" aria-controls="context-entry">+ Add a question or context</button>
-        <button type="button" class="preview">Preview text</button>
-      </div>
-      <div id="context-entry" hidden>
-        <label for="case-context">Your question or context</label>
-        <textarea id="case-context" autocomplete="off" rows="5" spellcheck="false" aria-describedby="context-hint" placeholder="What evidence supports these explanations? What else might explain the outcome?"></textarea>
-        <div id="context-hint">Included in the copied text and text file only. Your notes stay in this tab until you reload or leave the page.</div>
-        <div class="export-row">
-          <button type="button" class="clear-note">Clear notes</button>
-        </div>
-      </div>
-    </div>
+  <div class="share-row" role="group" aria-label="Share this case">
+    <span class="meta">Share card</span>
+    <button type="button" data-share="linkedin" aria-haspopup="dialog">LinkedIn</button>
+    <button type="button" data-share="x" aria-haspopup="dialog">X</button>
+    <button type="button" data-share="bluesky" aria-haspopup="dialog">Bluesky</button>
+    <button type="button" class="copy">Copy link</button>
   </div>
+  <section class="case-export" aria-labelledby="export-title">
+    <h3 id="export-title">Explore this case further with your own LLM</h3>
+    <p>Add a question or explain what you’re working on. Copy the prompt and paste it into your preferred AI assistant. It includes the full case, possible mechanisms, numbered citations and source links.</p>
+    <label for="case-context">Your question or context <span>(optional)</span></label>
+    <textarea id="case-context" autocomplete="off" rows="5" spellcheck="false" aria-describedby="context-hint" placeholder="Which explanation fits the evidence best? What else might account for the outcome?"></textarea>
+    <div id="context-hint">Your notes stay in this page until you leave or reload. They’re included in your prompt and text file, never in the public card or share link.</div>
+    <div class="export-row">
+      <button type="button" class="copy-case solid">Copy prompt</button>
+      <button type="button" class="preview">Preview prompt</button>
+      <button type="button" class="clear-note">Clear notes</button>
+    </div>
+  </section>
 </template>
+<dialog id="card-dialog" aria-labelledby="card-title">
+  <div class="export-row"><h2 id="card-title">Share case card</h2><button type="button" id="close-card">Close</button></div>
+  <div id="picture-wrap">
+    <a id="open-picture" target="_blank" rel="noopener noreferrer" title="Open full-size image in a new tab" hidden>
+      <img id="picture" alt="">
+    </a>
+  </div>
+  <div id="card-message" role="status"></div>
+  <div id="card-buttons">
+    <button type="button" id="save-card" class="solid">Save PNG</button>
+    <button type="button" id="copy-card">Copy image</button>
+    <button type="button" id="native-card" hidden>Share image…</button>
+    <button type="button" id="caption">Copy caption</button>
+    <a id="compose" target="_blank" rel="noopener noreferrer"></a>
+  </div>
+  <textarea id="caption-text" aria-label="Caption to copy" readonly hidden></textarea>
+</dialog>
 <dialog id="copy-dialog" aria-labelledby="copy-title">
   <div class="export-row"><h2 id="copy-title">Copy preview</h2><button type="button" id="close-copy">Close</button></div>
   <textarea id="copy-text" readonly aria-label="Text to copy" spellcheck="false"></textarea>
