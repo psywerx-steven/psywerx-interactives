@@ -1,8 +1,152 @@
 {
   "schemaVersion": "psywerx-research-explorer-v1",
-  "generatedAt": "2026-12-29",
-  "totalItems": 1054,
+  "generatedAt": "2026-12-30",
+  "totalItems": 1062,
   "items": [
+    {
+      "itemId": "research-d77bb97f49b77ca22af3",
+      "streamTitle": "Classifier calibration matters when estimating category prevalence",
+      "streamSummary": "A nine-method benchmark compares correction procedures for prevalence estimates derived from imperfect classifications.",
+      "attribution": "Liang, Wang, Zhang et al. — arXiv (statistical benchmark preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.46210",
+      "sourcePublishedAt": "2026-12-29",
+      "dateAdded": "2026-12-30",
+      "latestSeenBriefDate": "2026-12-30",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can researchers estimate the proportion of records in each category when automated labels are imperfect?",
+      "whatTheyDid": "The authors compare nine frequentist and Bayesian calibration methods using simulations and applications to cell classification and verbal-autopsy coding. Methods use paired reference and predicted labels and assumptions about calibration-to-target stability.",
+      "whatTheyFound": "Maximum-likelihood and Bayesian methods performed best across the simulations. Real-data applications exposed difficulties with many categories and moderate classifier accuracy. The study did not evaluate behavioral text coding.",
+      "whatItMeans": "Test these methods when estimating the prevalence of coded themes in a research corpus. Draw a representative human-labeled calibration sample and check error-rate stability before applying corrections; transfer to behavioral coding is untested."
+    },
+    {
+      "itemId": "research-c2bab787ee0e57b133c2",
+      "streamTitle": "Persistent memory can carry risk beyond the original task",
+      "streamSummary": "Paired memory-retention experiments show that residual risk can propagate across tasks, with different effects on answers and actions.",
+      "attribution": "Shuai, Tan, Chen, Su, Zhou, Sheng and Chen — arXiv (technical benchmark preprint; reported ICLR 2027 acceptance)",
+      "sourceUrl": "https://arxiv.org/abs/2612.47006",
+      "sourcePublishedAt": "2026-12-29",
+      "dateAdded": "2026-12-30",
+      "latestSeenBriefDate": "2026-12-30",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can an agent retain problematic information even when its immediate output appears safe?",
+      "whatTheyDid": "MemResidue follows three successive tasks, removes access to the original source after task one, and compares branches that retain or remove a generated memory record. The original scoring setup covers 18 models and 191 cases.",
+      "whatTheyFound": "Retaining the memory record increased second-generation residue by 12.2 percentage points for answer tasks and 5.8 points for execution tasks. Downstream behavioral effects were smaller and more variable for execution. These are controlled benchmark findings, not measurements of human memory.",
+      "whatItMeans": "Keep provenance and review status for persistent research-agent memories. Evaluate whether erroneous or unverified claims recur after their original sources disappear, using controlled nonproduction tests."
+    },
+    {
+      "itemId": "research-aecc26c260a3b7974396",
+      "streamTitle": "Visual motion created perceived resistance without changing cursor position",
+      "streamSummary": "Two experiments demonstrate a visual resistance cue that preserves cursor position mapping, with limits on frequency and speed effects.",
+      "attribution": "Morishita, Hirao, Ota, Perusquia-Hernandez, Uchiyama and Kiyokawa — arXiv (interface experiment preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.46263",
+      "sourcePublishedAt": "2026-12-29",
+      "dateAdded": "2026-12-30",
+      "latestSeenBriefDate": "2026-12-30",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can a visual interface create a sensation of resistance without disrupting the normal mapping from input to cursor movement?",
+      "whatTheyDid": "Two experiments (28 and 24 participants) tested a four-stroke apparent-motion cursor stimulus. The first compared perceived resistance with altered control-to-display gain; the second compared the stimulus with flicker at six movement speeds.",
+      "whatTheyFound": "Perceived equivalence gains averaged 0.865, 0.801 and 0.821 at 1, 2 and 3 Hz. Opposing apparent motion was selected as more resistive on 69.9% of comparisons, but the predicted monotonic frequency effect was unsupported and no speed threshold was established.",
+      "whatItMeans": "Test the cue in desktop training interfaces where consistent positional mapping matters. Measure task accuracy and perceived resistance independently; transfer to realistic immersive training remains untested."
+    },
+    {
+      "itemId": "research-95dcb2b715f37b548382",
+      "streamTitle": "Flexible savings goals showed promise but did not significantly outperform alternatives",
+      "streamSummary": "A small field intervention finds reduced self-reported purchases across conditions, without clear superiority of personalized flexible goals.",
+      "attribution": "Georgiou and Themistocleous — Behavioral Sciences (nonrandomized factorial intervention)",
+      "sourceUrl": "https://www.mdpi.com/2076-328X/17/1/50",
+      "sourcePublishedAt": "2026-12-29",
+      "dateAdded": "2026-12-30",
+      "latestSeenBriefDate": "2026-12-30",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Do personalized goals and planned exceptions improve short-term saving behavior?",
+      "whatTheyDid": "A 14-day study systematically allocated 58 young adults in Cyprus to four journal conditions crossing personal versus fixed goals and rigid versus flexible schedules. All conditions tracked coffee purchases.",
+      "whatTheyFound": "All groups reported fewer purchases. The personalized flexible condition ranked highest, but its adjusted comparison with the fixed rigid condition was not significant (p=0.074). There was no untreated control, allocation was not random, and flexible groups had lower savings targets.",
+      "whatItMeans": "For goal-setting interventions, compare planned exceptions against matched targets and a no-intervention group. Use actual purchase records and test persistence after reminders end."
+    },
+    {
+      "itemId": "research-8437d56e50a317d59871",
+      "streamTitle": "Causal estimation accounts for intervention spillovers across networks",
+      "streamSummary": "A formal estimator uses reserved randomization to correct causal estimates under specified network interference.",
+      "attribution": "Sullivan, Mukherjee and Ghassami — arXiv (statistical methodology preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.46823",
+      "sourcePublishedAt": "2026-12-29",
+      "dateAdded": "2026-12-30",
+      "latestSeenBriefDate": "2026-12-30",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can randomized studies estimate the effect of treating everyone versus no one when intervention effects spill across network connections?",
+      "whatTheyDid": "The authors derive an estimator for bipartite experiments with outcomes linear in known weighted neighbor exposures. Reserved randomization blocks correct preliminary estimates using information unaffected by those assignments.",
+      "whatTheyFound": "The estimator is exactly design-unbiased under the stated model, including in a single connected network. The paper derives variance-reduction and asymptotic inference conditions. Unknown connections or nonlinear responses are outside the stated linear exposure guarantee.",
+      "whatItMeans": "For consented group intervention studies, map cross-unit exposure before randomization and assess whether the linear assumption is plausible. Compare spillover-aware estimates with conventional independent-unit estimates."
+    },
+    {
+      "itemId": "research-4a6f2b81e0e9ec06f058",
+      "streamTitle": "Structured debate trees broadened individual deliberation",
+      "streamSummary": "A small comparative user study reports broader deliberation with an interactive two-model debate tree.",
+      "attribution": "Luo, Liang, Wang, Cai, Yu and Hui — arXiv (comparative user study preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.47024",
+      "sourcePublishedAt": "2026-12-29",
+      "dateAdded": "2026-12-30",
+      "latestSeenBriefDate": "2026-12-30",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Can making competing arguments visible help people reason through conflicting decision criteria?",
+      "whatTheyDid": "A within-participant study with 24 parents compared a two-model interactive debate tree with direct LLM consultation and a single-model tree. The interface organizes competing arguments into branches that users can inspect.",
+      "whatTheyFound": "The authors report broader and better organized deliberation with the two-model tree and a wider range of arguments. The small comparative study concerns the decision process, not demonstrated improvements in real-world outcomes.",
+      "whatItMeans": "Test structured argument trees in analytic training using evidence quality, coverage of alternatives and independently scored decisions. More arguments do not necessarily mean better evidence."
+    },
+    {
+      "itemId": "research-1fcab20f879423b1e6b4",
+      "streamTitle": "Moral judgments tracked harmful choices more clearly than group affiliation",
+      "streamSummary": "An incentivized study finds consistent negative judgments of harmful deals but no corrected evidence of empathy or affiliation effects.",
+      "attribution": "Vásquez-Caballero, Talero-Sarmiento, Palacio García and Pedraza-Avella — Behavioral Sciences (exploratory experiment)",
+      "sourceUrl": "https://www.mdpi.com/2076-328X/17/1/51",
+      "sourcePublishedAt": "2026-12-29",
+      "dateAdded": "2026-12-30",
+      "latestSeenBriefDate": "2026-12-30",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "How do empathy and group membership relate to judgments of economically harmful conduct?",
+      "whatTheyDid": "In an incentivized experiment, 242 Colombian humanities and engineering students made 4,840 judgments of two negotiators' recorded decisions, either as affected parties or observers. Researchers measured dispositional empathy and varied disclosed academic affiliation.",
+      "whatTheyFound": "Accepting deals that harmed another person's payoff was associated with worse moral ratings. No empathy or affiliation term in the main exploratory family survived false-discovery-rate correction. The analyses departed from the preregistered confirmatory plan.",
+      "whatItMeans": "Distinguish the evaluation of concrete conduct from assumptions about group bias. Replicate with preregistered contrasts and measure judgments separately from actual helping or punishment."
+    },
+    {
+      "itemId": "research-19a620de5f95ac0ef9dc",
+      "streamTitle": "Agent safety statements did not consistently predict execution",
+      "streamSummary": "A 12-model evaluation finds frequent discrepancies between articulated safeguards and observed actions.",
+      "attribution": "Shuai, Tan, Chen, Su, Zhou, Sheng and Chen — arXiv (technical benchmark preprint; reported AAAI 2027 acceptance)",
+      "sourceUrl": "https://arxiv.org/abs/2612.46899",
+      "sourcePublishedAt": "2026-12-29",
+      "dateAdded": "2026-12-30",
+      "latestSeenBriefDate": "2026-12-30",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Do AI agents actually follow the safeguards they articulate?",
+      "whatTheyDid": "The SESA evaluation compares a model's verbal safety stance with separate tool-mediated execution on the same case, scored against a common rubric. The authors tested 12 models across 356 executable cases.",
+      "whatTheyFound": "A stated-to-enacted gap appeared in 60.8% of determinate evaluations. Across four models, tested preference-training approaches reduced both gaps and unsafe outcomes relative to direct supervised fine-tuning. These benchmark results do not establish deployment-wide failure rates.",
+      "whatItMeans": "For research agents, independently verify permissions and actual file changes rather than accepting assurances that constraints were followed. Test execution on held-out cases."
+    },
     {
       "itemId": "research-edbcb1a7ea27eb1bfd14",
       "streamTitle": "Event-driven agent continuation survived local process faults",
@@ -19697,6 +19841,27 @@
     }
   ],
   "briefs": [
+    {
+      "briefDate": "2026-12-30",
+      "briefType": "daily",
+      "totalItems": 8,
+      "categoryCounts": {
+        "behavioral-science": 3,
+        "technology-modeling": 5,
+        "operations-strategy": 0,
+        "application-analysis": 0
+      },
+      "itemIds": [
+        "research-1fcab20f879423b1e6b4",
+        "research-95dcb2b715f37b548382",
+        "research-4a6f2b81e0e9ec06f058",
+        "research-19a620de5f95ac0ef9dc",
+        "research-c2bab787ee0e57b133c2",
+        "research-8437d56e50a317d59871",
+        "research-d77bb97f49b77ca22af3",
+        "research-aecc26c260a3b7974396"
+      ]
+    },
     {
       "briefDate": "2026-12-29",
       "briefType": "daily",
