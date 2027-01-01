@@ -1,8 +1,188 @@
 {
   "schemaVersion": "psywerx-research-explorer-v1",
-  "generatedAt": "2026-12-31",
-  "totalItems": 1071,
+  "generatedAt": "2027-01-01",
+  "totalItems": 1081,
   "items": [
+    {
+      "itemId": "research-f06f2003fab7a7354f09",
+      "streamTitle": "Review cues increase suspicion of authentic video",
+      "streamSummary": "An experiment finds that highlighting suspicious video regions can improve fake detection while increasing false alarms.",
+      "attribution": "Sturtzkopf, Lyons and Zilka — arXiv (online experiment preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.50865",
+      "sourcePublishedAt": "2026-12-31",
+      "dateAdded": "2027-01-01",
+      "latestSeenBriefDate": "2027-01-01",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Can verdict-free guidance help viewers distinguish synthetic video from real footage?",
+      "whatTheyDid": "An online experiment with 680 participants collected 24,860 judgments. The interface highlighted up to three suspicious regions without labeling the video as fake; human-generated suggestions and two automated detectors were tested.",
+      "whatTheyFound": "Human suggestions raised accuracy for synthetic clips by 6.7 percentage points but reduced accuracy for authentic clips by 4.5 points. The main change was a greater tendency to answer fake, not better discrimination. Automated suggestions showed no reliable benefit; delayed cues reduced engagement without eliminating bias.",
+      "whatItMeans": "For cognitive-security training, report sensitivity and false alarms separately and use authentic clips as controls. A rise in fake detection alone is not evidence of improved discernment."
+    },
+    {
+      "itemId": "research-d4b3dfb3b36ed55655fb",
+      "streamTitle": "Unbiased adjustment need not outperform regression in paired experiments",
+      "streamSummary": "A theoretical comparison identifies conditions under which biased regression adjustment can be preferable to unbiased leave-one-out adjustment.",
+      "attribution": "Chen and Feng — arXiv (statistical methodology preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.50458",
+      "sourcePublishedAt": "2026-12-31",
+      "dateAdded": "2027-01-01",
+      "latestSeenBriefDate": "2027-01-01",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "When does removing bias from a covariate-adjusted estimator improve inference in matched-pair randomized experiments?",
+      "whatTheyDid": "The authors derive comparisons between regression with pair fixed effects and leave-one-out adjustment, examining treatment-effect heterogeneity and high-leverage pairs.",
+      "whatTheyFound": "Under stated moment and regularity conditions, regression has asymptotically no greater mean squared error and confidence intervals no longer than those from leave-one-out adjustment. Poorly matched influential pairs can increase leave-one-out variance; extreme effect heterogeneity can change the comparison. These are conditional mathematical results, not a universal finite-sample ranking.",
+      "whatItMeans": "When evaluating paired behavioral interventions, inspect leverage and matching quality, and predefine sensitivity analyses for heterogeneous treatment effects. Do not select an estimator solely because it is unbiased."
+    },
+    {
+      "itemId": "research-cb17ddd1f39ea6e0b319",
+      "streamTitle": "Benchmark scores can conceal unexpected generalization failures",
+      "streamSummary": "A benchmark framework measures unexpected failure relative to performance expectations derived from prior evaluations.",
+      "attribution": "Zhou et al. — arXiv (technical benchmark preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.51058",
+      "sourcePublishedAt": "2026-12-31",
+      "dateAdded": "2027-01-01",
+      "latestSeenBriefDate": "2027-01-01",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "Can AI evaluation identify models whose apparent competence fails to transfer to unfamiliar problems?",
+      "whatTheyDid": "The authors introduce a metric of generalization surprise based on a model of human expectations, evaluating five AI-system families across 81 benchmarks and constructing SurpriseBench from unexpected failures.",
+      "whatTheyFound": "The metric distinguished systems with similar conventional scores and identified inflated performance that did not transfer. On selected SurpriseBench problems, frontier systems scored at most 22%. This deliberately difficult collection is not a representative estimate of ordinary task performance, and the expectation model is an approximation.",
+      "whatItMeans": "For research-agent acceptance tests, include held-out task families and evaluate how accurately reported benchmark results predict performance on them. Use surprise failures to investigate coverage gaps rather than infer universal unreliability."
+    },
+    {
+      "itemId": "research-c851be1d41d310dae098",
+      "streamTitle": "Modular memory retrieval exposes where relevant evidence is lost",
+      "streamSummary": "A modular memory framework distinguishes candidate retrieval from evidence expansion and final selection, with reported benchmark improvements.",
+      "attribution": "Lin and Zhang — arXiv (technical evaluation preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.51072",
+      "sourcePublishedAt": "2026-12-31",
+      "dateAdded": "2027-01-01",
+      "latestSeenBriefDate": "2027-01-01",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can agent memory systems isolate evidence-retrieval failures from failures in selecting what to deliver?",
+      "whatTheyDid": "The RED framework separates initial retrieval, evidence expansion and final selection. The authors compare 18 cross-system configurations and evaluate a 469-question suite and an expanded 997-question LoCoMo benchmark.",
+      "whatTheyFound": "The three stages accounted for 88.8% of delivery variance in the tested configurations. A redesigned multi-hop system improved accuracy by 5.7–8.2 percentage points on 280 multi-hop items while reducing overall frontier-reader cost relative to SimpleMem by 56%. These are developer-reported memory benchmarks, not evidence of general research reliability.",
+      "whatItMeans": "Instrument research agents to measure candidate evidence completeness and final evidence delivery separately. Test expansion against deeper retrieval on held-out questions requiring multiple sources."
+    },
+    {
+      "itemId": "research-6c67c0aa4e57c7e23137",
+      "streamTitle": "Misattributed footage distorted accounts of the Cuba strikes",
+      "streamSummary": "A fact-checking report documents recycled and suspected synthetic video misrepresented as evidence of events in Cuba.",
+      "attribution": "Jairo Sarmiento — EFE Verifica (documentary fact-checking report)",
+      "sourceUrl": "https://verifica.efe.com/narrativas-desinformacion-ataque-eeuu-cuba",
+      "sourcePublishedAt": "2026-12-31",
+      "dateAdded": "2027-01-01",
+      "latestSeenBriefDate": "2027-01-01",
+      "primaryCategory": "operations-strategy",
+      "categories": [
+        "operations-strategy"
+      ],
+      "questionAndWhy": "How did misleading visual claims emerge around the December 28 US strike on Cuba, and what evidence could establish their authenticity?",
+      "whatTheyDid": "EFE Verifica compiled its case-level fact checks in a December 31 report, comparing viral claims with earlier recordings, reverse-search results and contemporaneous reporting.",
+      "whatTheyFound": "The report documented recycled footage from unrelated events, old Cuban gatherings described as reactions to the strike, and suspected synthetic crowd imagery. The checks establish particular misattributions, not the prevalence of misleading content, coordination among accounts or changes in public opinion.",
+      "whatItMeans": "For defensive crisis analysis, separate visual authenticity, event attribution and claims about public sentiment. Preserve time-stamped provenance and avoid interpreting viral footage as representative evidence of population attitudes."
+    },
+    {
+      "itemId": "research-488ba87df80a06525739",
+      "streamTitle": "Pairwise comparison rankings can express uncertainty without forcing a single order",
+      "streamSummary": "A conformal ranking method quantifies pairwise predictive uncertainty and reveals sensitivity to comparison frequencies.",
+      "attribution": "Tian and Lu — arXiv (statistical methodology preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.50293",
+      "sourcePublishedAt": "2026-12-31",
+      "dateAdded": "2027-01-01",
+      "latestSeenBriefDate": "2027-01-01",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can analysts quantify ranking uncertainty when observations consist of individual comparisons rather than full rankings?",
+      "whatTheyDid": "The authors construct sets of plausible ranks using a fitted Markov-chain path and split conformal calibration. They compare scoring methods in a controlled Bradley-Terry study and on Chatbot Arena.",
+      "whatTheyFound": "Under exchangeability, the calibrated sets can place the next observed winner above the loser with probability at least the nominal coverage. Spectral scores gave shorter rank spans for sparsely compared items in one sampling regime, but the advantage reversed when frequencies reversed. On Arena, smaller sets traded off against fewer resolved matchups.",
+      "whatItMeans": "For structured alternative comparison, report uncertainty sets and unresolved comparisons instead of treating an inferred ranking as definitive. Check whether the actual comparison process satisfies exchangeability; transfer to practitioner judgments remains untested."
+    },
+    {
+      "itemId": "research-422e607c1c2a404848fd",
+      "streamTitle": "AI decision authority reduced reported employee initiative",
+      "streamSummary": "A scenario experiment finds reduced self-reported initiative under AI decision authority alongside opposing perceptual pathways.",
+      "attribution": "Liu and Wang — Behavioral Sciences (scenario-based survey experiment)",
+      "sourceUrl": "https://www.mdpi.com/2076-328X/17/1/79",
+      "sourcePublishedAt": "2026-12-31",
+      "dateAdded": "2027-01-01",
+      "latestSeenBriefDate": "2027-01-01",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "How does assigning administrative decision authority to AI rather than people affect frontline employees' willingness to take initiative?",
+      "whatTheyDid": "A scenario-based survey experiment involved 1,029 street-level bureaucrats in China. The researchers examined competence- and warmth-related perceptions and AI literacy.",
+      "whatTheyFound": "Compared with human decision-making, AI decision-making reduced reported propensity to take charge while increasing perceived competence-related agency and decreasing perceived warmth-related experience. Estimated indirect paths opposed one another; higher AI literacy strengthened the positive path, weakened the negative indirect path and strengthened the negative conditional direct effect. Mediation estimates do not establish causal mechanisms, and the outcome was self-reported.",
+      "whatItMeans": "Assess organizational adoption using observed initiative and escalation behavior as well as perceived AI competence. Test whether preserving explicit human discretion changes those outcomes in real workflows."
+    },
+    {
+      "itemId": "research-3a265b885e4383e96661",
+      "streamTitle": "Self-kindness and prosocial behavior show small longitudinal links",
+      "streamSummary": "A longitudinal adolescent study identifies component-specific associations between self-compassion and prosocial behavior.",
+      "attribution": "Niu, Liu, Liu, Zhan and Zhao — Behavioral Sciences (longitudinal observational study)",
+      "sourceUrl": "https://www.mdpi.com/2076-328X/17/1/77",
+      "sourcePublishedAt": "2026-12-31",
+      "dateAdded": "2027-01-01",
+      "latestSeenBriefDate": "2027-01-01",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Do distinct components of self-compassion have different relationships with later prosocial behavior?",
+      "whatTheyDid": "A two-wave study followed 419 adolescents in southern China, mean age 15.17, over eight months. Cross-lagged panel network analysis examined six self-compassion components and prosocial behavior.",
+      "whatTheyFound": "Only self-kindness showed a small positive path to subsequent prosocial behavior under the authors' network visualization criterion. Prosocial behavior showed positive paths to later self-kindness and mindfulness. Two-wave observational associations cannot establish direction of causation or intervention effects.",
+      "whatItMeans": "In cooperation research, measure the components of self-compassion separately rather than assuming that a total score represents a uniform mechanism. Experimental work would be needed to establish whether changing self-kindness changes helping."
+    },
+    {
+      "itemId": "research-158b1a947805acd8aee5",
+      "streamTitle": "Visual causal inference review connects interface design with reasoning",
+      "streamSummary": "A systematic review maps three complementary strands of visual causal inference and highlights evaluation gaps.",
+      "attribution": "Wang, Borland and Gotz — IEEE Transactions on Visualization and Computer Graphics (systematic review; December 31 arXiv version)",
+      "sourceUrl": "https://arxiv.org/abs/2612.49780",
+      "sourcePublishedAt": "2026-12-31",
+      "dateAdded": "2027-01-01",
+      "latestSeenBriefDate": "2027-01-01",
+      "primaryCategory": "technology-modeling",
+      "categories": [
+        "technology-modeling"
+      ],
+      "questionAndWhy": "How can visualization systems support causal analysis without encouraging users to mistake associations for effects?",
+      "whatTheyDid": "A systematic review synthesized 57 research artifacts spanning visual analytics, causal modeling and human comprehension, organizing them by analytical problem, visual representation and intended user.",
+      "whatTheyFound": "The taxonomy distinguishes tools for interacting with causal graphs, visual approaches that use other representations to support effect estimation, and studies of how people understand causal graphics. The review identifies evaluation and integration gaps rather than establishing a single superior interface.",
+      "whatItMeans": "Use the taxonomy to specify requirements for causal-analysis dashboards: distinguish hypothesized structure, estimated effects and reader comprehension. Evaluate whether users understand assumptions and uncertainty before treating visualizations as decision aids."
+    },
+    {
+      "itemId": "research-0ca44d6ddefe66001eea",
+      "streamTitle": "Agreement and praise have different effects on conflict judgments",
+      "streamSummary": "A preregistered study distinguishes perceived flattery from the consequences of endorsing a user's position.",
+      "attribution": "Hernandez, Vennemeyer, Ye and Rathje — arXiv (preregistered experiment preprint)",
+      "sourceUrl": "https://arxiv.org/abs/2612.49626",
+      "sourcePublishedAt": "2026-12-31",
+      "dateAdded": "2027-01-01",
+      "latestSeenBriefDate": "2027-01-01",
+      "primaryCategory": "behavioral-science",
+      "categories": [
+        "behavioral-science"
+      ],
+      "questionAndWhy": "Does agreeing with someone's position have different consequences from praising their personal qualities?",
+      "whatTheyDid": "A preregistered experiment with 780 US adults asked participants to discuss a personal conflict with a chatbot that either agreed with their position or praised them.",
+      "whatTheyFound": "Praise was perceived as more sycophantic, less competent and less trustworthy. Compared with praise, agreement increased perceived rightness and certainty and decreased reported willingness to repair the relationship. This comparison does not establish actual reconciliation behavior or long-term effects.",
+      "whatItMeans": "In human-AI reasoning research, distinguish agreement with a claim from interpersonal warmth. Evaluate confidence calibration and willingness to reconsider, not merely whether the assistant sounds flattering."
+    },
     {
       "itemId": "research-f145f33b3a1e24a06c53",
       "streamTitle": "Apparent agent fixes can reflect ordinary run-to-run variation",
@@ -20003,6 +20183,29 @@
     }
   ],
   "briefs": [
+    {
+      "briefDate": "2027-01-01",
+      "briefType": "daily",
+      "totalItems": 10,
+      "categoryCounts": {
+        "behavioral-science": 4,
+        "technology-modeling": 5,
+        "operations-strategy": 1,
+        "application-analysis": 0
+      },
+      "itemIds": [
+        "research-f06f2003fab7a7354f09",
+        "research-0ca44d6ddefe66001eea",
+        "research-422e607c1c2a404848fd",
+        "research-3a265b885e4383e96661",
+        "research-6c67c0aa4e57c7e23137",
+        "research-cb17ddd1f39ea6e0b319",
+        "research-c851be1d41d310dae098",
+        "research-d4b3dfb3b36ed55655fb",
+        "research-488ba87df80a06525739",
+        "research-158b1a947805acd8aee5"
+      ]
+    },
     {
       "briefDate": "2026-12-31",
       "briefType": "daily",
